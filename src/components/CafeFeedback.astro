@@ -1,0 +1,269 @@
+---
+const rawPath =
+	Astro.url.pathname
+		.replace(/\/index\.html$/, '/')
+		.replace(/\.html$/, '')
+		.replace(/\/$/, '') || '/';
+
+let normalizedPath = rawPath;
+try {
+	normalizedPath = decodeURIComponent(rawPath);
+} catch {
+	normalizedPath = rawPath;
+}
+---
+
+<div class="cafe-feedback" data-feedback-root data-feedback-path={normalizedPath}>
+	<dialog
+		id="cafe-feedback-dialog"
+		aria-labelledby="cafe-feedback-title"
+		class="cafe-feedback__dialog"
+	>
+		<div class="cafe-feedback__head">
+			<h2 id="cafe-feedback-title" class="cafe-feedback__title">说点什么</h2>
+			<button
+				type="button"
+				class="cafe-feedback__close"
+				data-feedback-close
+				aria-label="关闭"
+			>
+				×
+			</button>
+		</div>
+
+		<form class="cafe-feedback__form" data-feedback-form>
+			<label class="cafe-feedback__field">
+				<span>内容</span>
+				<textarea
+					name="message"
+					required
+					minlength="3"
+					maxlength="2000"
+					rows="5"
+				></textarea>
+			</label>
+
+			<label class="cafe-feedback__field">
+				<span class="cafe-feedback__label-row">
+					<span>称呼</span>
+					<small>选填</small>
+				</span>
+				<input name="nickname" maxlength="40" autocomplete="nickname" />
+			</label>
+
+			<div class="cafe-feedback__trap" aria-hidden="true">
+				<label>
+					Website
+					<input name="website" tabindex="-1" autocomplete="off" />
+				</label>
+			</div>
+
+			<div class="cafe-feedback__foot">
+				<p
+					data-feedback-status
+					role="status"
+					aria-live="polite"
+					class="cafe-feedback__status"
+				></p>
+				<button
+					type="submit"
+					class="cafe-feedback__submit"
+					data-feedback-submit
+				>
+					发送
+				</button>
+			</div>
+		</form>
+	</dialog>
+</div>
+
+<script>
+	import { setupCafeFeedback } from '~/utils/feedback';
+
+	document.addEventListener('astro:page-load', setupCafeFeedback);
+	document.addEventListener('astro:before-swap', () => {
+		(
+			window as Window & { __cafeFeedbackCleanup?: () => void }
+		).__cafeFeedbackCleanup?.();
+	});
+	setupCafeFeedback();
+</script>
+
+<style>
+	.cafe-feedback__dialog {
+		margin: auto;
+		width: min(92vw, 30rem);
+		max-height: calc(100dvh - 2rem);
+		overflow: auto;
+		padding: 1.35rem 1.45rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-card);
+		background-color: var(--color-surface);
+		background-image: var(--paper-grain);
+		color: var(--color-text);
+		box-shadow:
+			0 2px 6px rgba(var(--color-shadow-rgb), 0.08),
+			0 20px 44px -16px rgba(var(--color-shadow-rgb), 0.28);
+	}
+
+	.cafe-feedback__dialog::backdrop {
+		background: rgb(23 22 20 / 0.48);
+		backdrop-filter: blur(4px);
+	}
+
+	.cafe-feedback__head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding-bottom: 0.7rem;
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.cafe-feedback__title {
+		margin: 0;
+		font-size: 1.35rem;
+		line-height: 1.25;
+		font-weight: 520;
+	}
+
+	.cafe-feedback__close {
+		display: grid;
+		place-items: center;
+		flex-shrink: 0;
+		width: 2rem;
+		height: 2rem;
+		padding: 0;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-card);
+		background: var(--color-surface-raised);
+		color: var(--color-muted);
+		font-family: var(--font-ui);
+		font-size: 1.15rem;
+		line-height: 1;
+		cursor: pointer;
+		transition:
+			border-color var(--motion-gentle),
+			color var(--motion-gentle);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.cafe-feedback__close:hover {
+			border-color: var(--color-leather);
+			color: var(--color-text);
+		}
+	}
+
+	.cafe-feedback__form {
+		margin-top: 0.2rem;
+	}
+
+	.cafe-feedback__field {
+		display: grid;
+		gap: 0.35rem;
+		margin-top: 0.85rem;
+		font-family: var(--font-ui);
+		font-size: 0.84rem;
+		color: var(--color-text);
+	}
+
+	.cafe-feedback__label-row {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.5rem;
+	}
+
+	.cafe-feedback__label-row small {
+		font-size: 0.74rem;
+		color: var(--color-muted);
+	}
+
+	.cafe-feedback__field input,
+	.cafe-feedback__field textarea {
+		display: block;
+		width: 100%;
+		min-width: 0;
+		box-sizing: border-box;
+		padding: 0.6rem 0.75rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-card);
+		background: var(--color-surface-raised);
+		color: var(--color-text);
+		font-family: var(--font-menu);
+		font-size: 0.95rem;
+		line-height: 1.6;
+		transition: border-color var(--motion-gentle);
+	}
+
+	.cafe-feedback__field textarea {
+		resize: vertical;
+		min-height: 7.2rem;
+	}
+
+	.cafe-feedback__field input:focus-visible,
+	.cafe-feedback__field textarea:focus-visible {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 1px;
+		border-color: var(--color-accent);
+	}
+
+	.cafe-feedback__trap {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	.cafe-feedback__foot {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-top: 1rem;
+	}
+
+	.cafe-feedback__status {
+		margin: 0;
+		font-family: var(--font-ui);
+		font-size: 0.84rem;
+		line-height: 1.5;
+		color: var(--color-accent);
+	}
+
+	.cafe-feedback__status[data-state='error'] {
+		color: var(--color-leather-ink);
+	}
+
+	.cafe-feedback__submit {
+		flex-shrink: 0;
+		padding: 0.55rem 1.05rem;
+		border: 1px solid var(--color-accent);
+		border-radius: var(--radius-card);
+		background: var(--color-accent);
+		color: var(--color-surface);
+		font-family: var(--font-ui);
+		font-size: 0.86rem;
+		font-weight: 500;
+		cursor: pointer;
+		transition: opacity var(--motion-gentle);
+	}
+
+	.cafe-feedback__submit:disabled {
+		opacity: 0.6;
+		cursor: wait;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.cafe-feedback__submit:not(:disabled):hover {
+			opacity: 0.92;
+		}
+	}
+
+	@media (max-width: 540px) {
+		.cafe-feedback__dialog {
+			padding: 1.1rem;
+		}
+	}
+</style>

@@ -1,6 +1,4 @@
 ---
-import FriendCard from '~/components/FriendCard.astro';
-import PageHeading from '~/components/PageHeading.astro';
 import { type FriendLink, friends } from '~/data/friends';
 import ScaffoldLayout from '~/layouts/ScaffoldLayout.astro';
 
@@ -15,133 +13,209 @@ const normalizedFriends = friends
 	}))
 	.filter((friend) => friend.id || friend.avatar || friend.bio || friend.link);
 
-const collator = new Intl.Collator(['zh-Hans-u-co-pinyin', 'zh', 'en'], {
-	numeric: true,
-	sensitivity: 'base',
-});
-
-const getSortKey = (friend: (typeof normalizedFriends)[number]) =>
-	friend.id || friend.link || friend.bio || '';
-
-const sortedFriends = [...normalizedFriends].sort((a, b) =>
-	collator.compare(getSortKey(a), getSortKey(b)),
-);
+const formatHost = (rawUrl: string) => {
+	if (!rawUrl) {
+		return '';
+	}
+	try {
+		return new URL(rawUrl).hostname.replace(/^www\./, '');
+	} catch {
+		return rawUrl;
+	}
+};
 ---
 
-<ScaffoldLayout title="友链" description="朋友们的链接" currentNav="Friends">
-	<PageHeading title="Friends" />
-	{
-		sortedFriends.length > 0 ? (
-			<div class="relative mt-4">
-				<ul
-					id="friends-track"
-					class="friends-grid grid w-full gap-4 px-2 py-3"
-				>
-					{
-						sortedFriends.map((friend, index) => (
-							<FriendCard {...friend} index={index} />
-						))
-					}
-				</ul>
-			</div>
-		) : (
-			<div class="mt-8 rounded-[var(--radius-card)] border border-dashed border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6 text-sm text-[var(--color-muted)]">
-				<p>
-					No friend links yet. Edit <code>src/data/friends.ts</code> to add avatar, ID, bio, and link.
-				</p>
-			</div>
-		)
-	}
+<ScaffoldLayout
+	title="邻座"
+	description="常来坐坐的朋友们与友链信息"
+	currentNav="Friends"
+>
+	<div class="paper-sheet paper-page friends-page">
+		<header class="subpage-head">
+			<h1 class="subpage-title">邻座</h1>
+		</header>
+
+		<section class="friends-sec" aria-label="邻座列表">
+			<ul class="friends-grid">
+				{
+					normalizedFriends.map((friend) => {
+						const host = formatHost(friend.link);
+						return (
+							<li>
+								<a
+									class="friend-item"
+									href={friend.link}
+									target="_blank"
+									rel="noopener noreferrer"
+								>
+									<span class="friend-item__avatar">
+										<span class="friend-item__initial">
+											{friend.id.slice(0, 1)}
+										</span>
+										{friend.avatar && (
+											<img
+												data-avatar-img
+												src={friend.avatar}
+												alt=""
+												loading="lazy"
+												decoding="async"
+											/>
+										)}
+									</span>
+									<span class="friend-item__body">
+										<span class="friend-item__top">
+											<span class="friend-item__name">{friend.id}</span>
+											{host && (
+												<span class="friend-item__host">{host} ↗</span>
+											)}
+										</span>
+										{friend.bio ? (
+											<span class="friend-item__bio">{friend.bio}</span>
+										) : (
+											<span class="friend-item__bio friend-item__bio--empty">
+												{friend.link}
+											</span>
+										)}
+									</span>
+								</a>
+							</li>
+						);
+					})
+				}
+			</ul>
+		</section>
+	</div>
 </ScaffoldLayout>
 
 <style>
-	.friends-grid {
-		scroll-behavior: smooth;
-		align-items: stretch;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-		overflow: visible;
+	.subpage-title {
+		margin: 0;
+		font-size: clamp(2rem, 5.2vw, 2.7rem);
+		line-height: 1.25;
+		font-weight: 520;
 	}
-</style>
 
-<script>
-	const setupFriendsTrack = () => {
-		const windowWithCleanup = window as Window & {
-			__friendsTrackCleanup?: () => void;
-		};
-		windowWithCleanup.__friendsTrackCleanup?.();
+	.friends-sec {
+		margin-top: 1.5rem;
+		padding-top: 1.1rem;
+		border-top: 2px solid var(--color-text);
+	}
 
-		const track = document.getElementById('friends-track');
-		if (!track) {
-			return;
+	.friends-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+		gap: 0.75rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		min-width: 0;
+	}
+
+	.friends-grid > li {
+		min-width: 0;
+	}
+
+	.friend-item {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.8rem;
+		width: 100%;
+		min-width: 0;
+		max-width: 100%;
+		height: 100%;
+		box-sizing: border-box;
+		padding: 0.8rem 0.9rem;
+		border: 1px solid var(--color-border);
+		border-radius: 0.375rem;
+		background: var(--color-surface-raised);
+		color: var(--color-text);
+		text-decoration: none;
+		transition:
+			border-color var(--motion-gentle),
+			background var(--motion-gentle);
+	}
+
+	.friend-item__avatar {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		width: 2.75rem;
+		height: 2.75rem;
+		margin-top: 0.1rem;
+		border-radius: 999px;
+		overflow: hidden;
+		border: 1px solid var(--color-border);
+		background: var(--color-surface-2);
+		font-size: 1rem;
+		color: var(--color-muted);
+	}
+
+	.friend-item__avatar img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		background: var(--color-surface-2);
+		opacity: 0;
+		transition: opacity 150ms ease;
+	}
+
+	.friend-item__avatar img[data-loaded='true'] {
+		opacity: 1;
+	}
+
+	.friend-item__body {
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+		min-width: 0;
+		flex: 1;
+	}
+
+	.friend-item__top {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.5rem;
+	}
+
+	.friend-item__name {
+		font-size: 1.1rem;
+		font-weight: 520;
+		line-height: 1.35;
+		transition: color var(--motion-gentle);
+	}
+
+	.friend-item__host {
+		font-family: var(--font-ui);
+		font-size: 0.76rem;
+		color: var(--color-muted);
+		white-space: nowrap;
+	}
+
+	.friend-item__bio {
+		color: var(--color-muted);
+		font-size: 0.9rem;
+		line-height: 1.55;
+		overflow-wrap: anywhere;
+	}
+
+	.friend-item__bio--empty {
+		font-family: var(--font-ui);
+		font-size: 0.8rem;
+		opacity: 0.75;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.friend-item:hover {
+			border-color: var(--color-leather);
 		}
 
-		const cards = () => Array.from(track.querySelectorAll('[data-friend-card]'));
-
-		const setCardOpen = (card: Element, open: boolean) => {
-			card.setAttribute('data-open', open ? 'true' : 'false');
-			const trigger = card.querySelector('[data-friend-toggle]');
-			if (trigger) {
-				trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
-			}
-		};
-
-		const closeAll = (exceptCard: Element | null = null) => {
-			for (const card of cards()) {
-				if (exceptCard && card === exceptCard) {
-					continue;
-				}
-				setCardOpen(card, false);
-			}
-		};
-
-		const handleTrackClick = (event: MouseEvent) => {
-			const target = event.target;
-			if (!(target instanceof Element)) {
-				return;
-			}
-
-			const trigger = target.closest('[data-friend-toggle]');
-			if (!trigger) {
-				return;
-			}
-
-			const card = trigger.closest('[data-friend-card]');
-			if (!card) {
-				return;
-			}
-
-			const willOpen = card.getAttribute('data-open') !== 'true';
-			closeAll(card);
-			setCardOpen(card, willOpen);
-		};
-
-		const handleDocumentClick = (event: MouseEvent) => {
-			const target = event.target;
-			if (!(target instanceof Node)) {
-				return;
-			}
-			if (!track.contains(target)) {
-				closeAll();
-			}
-		};
-
-		const handleKeydown = (event: KeyboardEvent) => {
-			if (event.key === 'Escape') {
-				closeAll();
-			}
-		};
-
-		track.addEventListener('click', handleTrackClick);
-		document.addEventListener('click', handleDocumentClick);
-		document.addEventListener('keydown', handleKeydown);
-
-		windowWithCleanup.__friendsTrackCleanup = () => {
-			track.removeEventListener('click', handleTrackClick);
-			document.removeEventListener('click', handleDocumentClick);
-			document.removeEventListener('keydown', handleKeydown);
-		};
-	};
-
-	setupFriendsTrack();
-	document.addEventListener('astro:page-load', setupFriendsTrack);
-</script>
+		.friend-item:hover .friend-item__name {
+			color: var(--color-accent);
+		}
+	}
+</style>

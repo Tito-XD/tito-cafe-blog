@@ -1,46 +1,479 @@
 ---
 import { Picture } from 'astro:assets';
-import img from '~/assets/tito_xd-cafe-manager-by-frankuwu.png';
-import SplitHero from '~/components/SplitHero.astro';
+import managerImg from '~/assets/tito_xd-cafe-manager-trimmed.png';
+import MenuPostRow from '~/components/MenuPostRow.astro';
+import MenuToolRow from '~/components/MenuToolRow.astro';
 import { SiteDescription, SiteTitle } from '~/config';
+import { friends } from '~/data/friends';
+import { tools } from '~/data/tools';
 import ScaffoldLayout from '~/layouts/ScaffoldLayout.astro';
+import { getPosts } from '~/utils/collection';
+import { isAnnualPost } from '~/utils/readingTime';
+
+const allPosts = await getPosts(false, 'desc');
+const annualPosts = allPosts.filter((post) => isAnnualPost(post)).slice(0, 2);
+const annualIds = new Set(annualPosts.map((post) => post.id));
+const recentRegularPosts = allPosts
+	.filter((post) => !annualIds.has(post.id))
+	.slice(0, 4);
+
+const featuredTools = tools.filter((tool) => tool.featured);
+
+const formatHost = (rawUrl?: string) => {
+	if (!rawUrl) {
+		return '';
+	}
+	try {
+		return new URL(rawUrl).hostname.replace(/^www\./, '');
+	} catch {
+		return rawUrl;
+	}
+};
 ---
 
 <ScaffoldLayout title={SiteTitle} description={SiteDescription} currentNav="Home">
-	<SplitHero title={`路上辛苦了\n喝点什么？`} className="home-intro">
-		<Picture
-			slot="art"
-			class="home-intro__art"
-			src={img}
-			formats={['avif', 'webp']}
-			alt="Tito_XD original character coffee master version by Frankuwu"
-			sizes="(max-width: 767px) 18rem, (max-width: 1023px) 20rem, 21rem"
-			loading="eager"
-		/>
-		<p>我是 Tito_XD，本店的店长，也可以叫我头头。</p>
-		<p>不知不觉已经走进春天了，生活又要这样继续往前走了。捡着空闲时间和摸鱼稍稍微装修了一下这里，看到这里不知道有没有觉得有点新意呢。</p>
-		<p>总归还是生活碎碎念。如果我的寥寥几字也能让你驻足停看，那也不错，谢谢。</p>
-		<p class="home-intro__links">
-			<a href="/posts/rewind-2025">2025 年的 REWIND 在这里</a>，
-			<a href="/posts/onward-2026">2026 年的 ONWARD 在这里</a>。
-		</p>
-		<p>欢迎光临，请开心。</p>
-	</SplitHero>
+	<div class="home-layout">
+		<aside class="home-counter">
+			<div class="home-counter__stage">
+				<Picture
+					class="home-counter__art"
+					src={managerImg}
+					formats={['avif', 'webp']}
+					alt="店长头头：蓝发灰狼，穿蓝衬衫和深色围裙，胸前别着 Tito 名牌"
+					sizes="(max-width: 735px) 8.5rem, 12.75rem"
+					loading="eager"
+				/>
+			</div>
+			<p class="home-counter__credit">
+				立绘{' '}
+				<a href="https://frankuwu.link/" target="_blank" rel="noopener">
+					Frank uwu
+				</a>
+			</p>
+		</aside>
+
+		<div class="home-sheet paper-sheet">
+			<section class="home-greet">
+				<h1>
+					路上辛苦了，
+					<br />
+					喝点什么？
+				</h1>
+				<p>我是 Tito_XD，本店的店长，也可以叫我头头。</p>
+				<p>
+					总归还是生活碎碎念。如果我的寥寥几字也能让你驻足停看，那也不错，谢谢。
+				</p>
+				<p>欢迎光临，请开心。</p>
+			</section>
+
+			<div class="home-menu">
+				<!-- 01 文章 -->
+				<section class="menu-sec" id="posts" aria-labelledby="sec-posts-h">
+					<div class="menu-sec-head">
+						<h2 class="menu-sec-title" id="sec-posts-h">
+							<span class="menu-sec-num">01</span>
+							<span>文章</span>
+						</h2>
+					</div>
+
+					{
+						annualPosts.length > 0 && (
+							<div class="annual-box">
+								<ul class="menu-list">
+									{annualPosts.map((post) => (
+										<MenuPostRow post={post} showAnnualBadge={true} />
+									))}
+								</ul>
+							</div>
+						)
+					}
+
+					<ul class="menu-list menu-list--regular">
+						{
+							recentRegularPosts.map((post) => (
+								<MenuPostRow post={post} showAnnualBadge={false} />
+							))
+						}
+					</ul>
+
+					<p class="menu-sec__more">
+						<a href="/blog">全部 {allPosts.length} 篇文章 →</a>
+					</p>
+				</section>
+
+				<!-- 02 Touls -->
+				<section class="menu-sec" id="touls" aria-labelledby="sec-touls-h">
+					<div class="menu-sec-head">
+						<h2 class="menu-sec-title" id="sec-touls-h">
+							<span class="menu-sec-num">02</span>
+							<span>Touls</span>
+						</h2>
+					</div>
+
+					<ul class="menu-list">
+						{featuredTools.map((tool) => <MenuToolRow tool={tool} />)}
+					</ul>
+
+					<p class="menu-sec__more">
+						<a href="/touls">全部 {tools.length} 个小工具 →</a>
+					</p>
+				</section>
+
+				<!-- 03 邻座 -->
+				<section
+					class="menu-sec"
+					id="neighbors"
+					aria-labelledby="sec-neighbors-h"
+				>
+					<div class="menu-sec-head">
+						<h2 class="menu-sec-title" id="sec-neighbors-h">
+							<span class="menu-sec-num">03</span>
+							<span>邻座</span>
+						</h2>
+					</div>
+
+					<ul class="neighbors-grid">
+						{
+							friends.map((friend) => {
+								const name = friend.id ?? 'Friend';
+								const host = formatHost(friend.link);
+								return (
+									<li>
+										<a
+											class="neighbor-card"
+											href={friend.link}
+											target="_blank"
+											rel="noopener"
+										>
+											<span class="neighbor-card__avatar">
+												<span class="neighbor-card__initial">
+													{name.slice(0, 1)}
+												</span>
+												{friend.avatar && (
+													<img
+														data-avatar-img
+														src={friend.avatar}
+														alt=""
+														loading="lazy"
+														decoding="async"
+													/>
+												)}
+											</span>
+											<span class="neighbor-card__body">
+												<span class="neighbor-card__head">
+													<span class="neighbor-card__name">{name}</span>
+													{host && (
+														<span class="neighbor-card__host">{host} ↗</span>
+													)}
+												</span>
+												{friend.bio && (
+													<span class="neighbor-card__bio">{friend.bio}</span>
+												)}
+											</span>
+										</a>
+									</li>
+								);
+							})
+						}
+					</ul>
+				</section>
+
+				<!-- 04 关于 -->
+				<section
+					class="menu-sec about-sec"
+					id="about"
+					aria-labelledby="sec-about-h"
+				>
+					<div class="menu-sec-head">
+						<h2 class="menu-sec-title" id="sec-about-h">
+							<span class="menu-sec-num">04</span>
+							<span>关于</span>
+						</h2>
+					</div>
+					<div class="about-sec__copy">
+						<p>nameless nobody but still exploring this world.</p>
+						<p>want to make 21 grams interesting.</p>
+						<p>
+							lives in Hubei, Wuhan and working as marketing, website
+							operator.
+						</p>
+					</div>
+					<p class="menu-sec__more">
+						<a href="/about">关于与分店 →</a>
+					</p>
+				</section>
+			</div>
+		</div>
+	</div>
 </ScaffoldLayout>
 
 <style>
-	.home-intro__links {
-		color: color-mix(in srgb, var(--color-text) 92%, var(--color-muted));
+	.home-layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1.15rem;
+		padding-block: 0.5rem 2rem;
 	}
 
-	.home-intro__links a {
-		color: var(--color-accent);
-		text-decoration-color: color-mix(in srgb, var(--color-accent) 54%, transparent);
-		text-underline-offset: 0.18em;
+	/* Narrow screens (<46rem): show full-body portrait completely without cropping */
+	.home-counter {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
 	}
 
-	.home-intro__links a:hover,
-	.home-intro__links a:focus-visible {
-		color: color-mix(in srgb, var(--color-accent) 84%, var(--color-text));
+	.home-counter__stage {
+		width: 100%;
+		display: flex;
+		justify-content: center;
+	}
+
+	.home-counter :global(picture) {
+		display: block;
+	}
+
+	.home-counter :global(img),
+	.home-counter__art {
+		display: block;
+		width: clamp(7.5rem, 30vw, 9rem);
+		height: auto;
+		margin-inline: auto;
+	}
+
+	.home-counter__credit {
+		margin: 0.35rem 0 0;
+		font-family: var(--font-ui);
+		font-size: 0.8rem;
+		color: var(--color-muted);
+		text-align: center;
+	}
+
+	.home-sheet {
+		min-width: 0;
+		width: 100%;
+		padding: clamp(1.35rem, 4vw, 2.75rem) clamp(1rem, 4.2vw, 2.85rem);
+	}
+
+	.home-greet {
+		padding-bottom: 2.1rem;
+	}
+
+	.home-greet h1 {
+		margin: 0;
+		font-size: clamp(1.9rem, 5.6vw, 2.95rem);
+		line-height: 1.25;
+		font-weight: 520;
+		text-wrap: balance;
+	}
+
+	.home-greet p {
+		max-width: 34em;
+		margin: 0.7rem 0 0;
+		text-wrap: pretty;
+	}
+
+	.home-greet h1 + p {
+		margin-top: 1.1rem;
+	}
+
+	.home-menu {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2.6rem;
+		min-width: 0;
+	}
+
+	@media (min-width: 46rem) {
+		.home-layout {
+			grid-template-columns: clamp(10rem, 22vw, 12.75rem) minmax(0, 44rem);
+			justify-content: center;
+			align-items: start;
+			column-gap: clamp(1.75rem, 4.5vw, 3.75rem);
+			padding-block: 1.5rem 2.75rem;
+		}
+
+		.home-counter {
+			position: sticky;
+			top: 2rem;
+			padding-top: 0.25rem;
+		}
+
+		.home-counter__stage {
+			display: block;
+		}
+
+		.home-counter :global(img),
+		.home-counter__art {
+			width: 100%;
+		}
+	}
+
+	.menu-sec {
+		min-width: 0;
+		scroll-margin-top: 1.5rem;
+	}
+
+	.menu-list {
+		margin: 0.4rem 0 0;
+		padding: 0;
+		list-style: none;
+		min-width: 0;
+	}
+
+	.annual-box {
+		min-width: 0;
+		max-width: 100%;
+		box-sizing: border-box;
+		margin-top: 0.85rem;
+		padding: 0.15rem clamp(0.65rem, 2.5vw, 0.95rem);
+		border: 1px solid var(--color-border);
+		border-radius: 0.375rem;
+		background: var(--color-surface-raised);
+	}
+
+	.annual-box .menu-list {
+		margin-top: 0;
+	}
+
+	.menu-list--regular {
+		margin-top: 0.5rem;
+	}
+
+	.menu-sec__more {
+		margin: 0.85rem 0 0;
+		font-size: 0.95rem;
+	}
+
+	/* 03 Neighbors compact cards — min-width: 0 on grid items prevents overflow! */
+	.neighbors-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+		gap: 0.6rem;
+		margin: 0.95rem 0 0;
+		padding: 0;
+		list-style: none;
+		min-width: 0;
+	}
+
+	.neighbors-grid > li {
+		min-width: 0;
+	}
+
+	.neighbor-card {
+		display: flex;
+		align-items: center;
+		gap: 0.68rem;
+		width: 100%;
+		min-width: 0;
+		max-width: 100%;
+		height: 100%;
+		box-sizing: border-box;
+		padding: 0.6rem 0.72rem;
+		border: 1px solid var(--color-border);
+		border-radius: 0.375rem;
+		background: var(--color-surface-raised);
+		color: var(--color-text);
+		text-decoration: none;
+		transition:
+			border-color var(--motion-gentle),
+			background var(--motion-gentle);
+	}
+
+	.neighbor-card__avatar {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		width: 2.2rem;
+		height: 2.2rem;
+		border-radius: 999px;
+		overflow: hidden;
+		border: 1px solid var(--color-border);
+		background: var(--color-surface-2);
+		font-size: 0.9rem;
+		color: var(--color-muted);
+	}
+
+	.neighbor-card__avatar img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		background: var(--color-surface-2);
+		opacity: 0;
+		transition: opacity 150ms ease;
+	}
+
+	.neighbor-card__avatar img[data-loaded='true'] {
+		opacity: 1;
+	}
+
+	.neighbor-card__body {
+		display: flex;
+		flex-direction: column;
+		gap: 0.08rem;
+		min-width: 0;
+		flex: 1;
+	}
+
+	.neighbor-card__head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.4rem;
+		min-width: 0;
+	}
+
+	.neighbor-card__name {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		font-size: 1.02rem;
+		font-weight: 520;
+		line-height: 1.35;
+		transition: color var(--motion-gentle);
+	}
+
+	.neighbor-card__host {
+		flex-shrink: 0;
+		font-family: var(--font-ui);
+		font-size: 0.73rem;
+		color: var(--color-muted);
+		white-space: nowrap;
+	}
+
+	.neighbor-card__bio {
+		min-width: 0;
+		color: var(--color-muted);
+		font-size: 0.84rem;
+		line-height: 1.45;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.neighbor-card:hover {
+			border-color: var(--color-leather);
+		}
+
+		.neighbor-card:hover .neighbor-card__name {
+			color: var(--color-accent);
+		}
+	}
+
+	.about-sec__copy {
+		margin-top: 0.85rem;
+	}
+
+	.about-sec__copy p {
+		margin: 0;
+	}
+
+	.about-sec__copy p + p {
+		margin-top: 0.35rem;
 	}
 </style>

@@ -1,53 +1,109 @@
 ---
-import { Icon } from 'astro-icon/components';
 ---
 
-<div transition:persist class="forced-colors:hidden">
-	<button
-		type="button"
-		data-theme-toggle
-		class="theme-toggler ui-pressable"
-		aria-label="Switch to dark theme"
-		title="Switch to dark theme"
-		data-theme="light"
+<button
+	type="button"
+	data-theme-toggle
+	class="lamp-btn forced-colors:hidden"
+	aria-label="关灯（切换到深色模式）"
+	title="关灯"
+	data-theme="light"
+>
+	<!-- Lit cafe pendant lamp (shown in light mode) -->
+	<svg
+		class="lamp-icon lamp-icon--on"
+		xmlns="http://www.w3.org/2000/svg"
+		width="19"
+		height="19"
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="currentColor"
+		stroke-width="1.75"
+		stroke-linecap="round"
+		stroke-linejoin="round"
+		aria-hidden="true"
 	>
-		<Icon name="ri:sun-fill" class="theme-icon-light size-5 fill-current" />
-		<Icon name="ri:moon-line" class="theme-icon-dark size-5 fill-current" />
-	</button>
-</div>
+		<path d="M12 2v3" />
+		<path d="M5.5 11.5a6.5 6.5 0 0 1 13 0Z" />
+		<path d="M10 11.5a2 2 0 1 0 4 0" />
+		<path class="lamp-rays" d="M12 16.5v2.5M7.5 15.2l-1.5 1.8M16.5 15.2l1.5 1.8" />
+	</svg>
+
+	<!-- Unlit night lamp with crescent (shown in dark mode) -->
+	<svg
+		class="lamp-icon lamp-icon--off"
+		xmlns="http://www.w3.org/2000/svg"
+		width="19"
+		height="19"
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="currentColor"
+		stroke-width="1.75"
+		stroke-linecap="round"
+		stroke-linejoin="round"
+		aria-hidden="true"
+	>
+		<path d="M12 2v3" />
+		<path d="M5.5 11.5a6.5 6.5 0 0 1 13 0Z" />
+		<path d="M10 11.5a2 2 0 1 0 4 0" opacity="0.45" />
+		<path class="lamp-moon" d="M14.5 16.2a3 3 0 1 1-3.2 3.2 2.4 2.4 0 0 0 3.2-3.2Z" />
+	</svg>
+</button>
 
 <style>
-	.theme-toggler {
+	.lamp-btn {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		height: 2.15rem;
-		width: 2.15rem;
+		width: 2.3rem;
+		height: 2.3rem;
+		padding: 0;
+		border: 1px solid var(--color-border);
+		border-radius: 999px;
+		background: var(--color-surface);
 		color: var(--color-text);
-		opacity: 0.88;
+		cursor: pointer;
+		touch-action: manipulation;
+		user-select: none;
+		-webkit-user-select: none;
 		transition:
-			transform var(--motion-gentle),
-			background var(--motion-gentle),
+			transform 140ms cubic-bezier(0.23, 1, 0.32, 1),
+			border-color var(--motion-gentle),
 			color var(--motion-gentle),
-			opacity var(--motion-gentle),
-			box-shadow var(--motion-gentle);
+			background var(--motion-gentle);
 	}
 
-	.theme-toggler:hover,
-	.theme-toggler:focus-visible {
-		opacity: 1;
+	.lamp-btn:active {
+		transform: scale(0.95);
 	}
 
-	.theme-toggler .theme-icon-dark {
+	.lamp-rays {
+		stroke: var(--color-leather);
+	}
+
+	.lamp-moon {
+		stroke: var(--color-leather);
+	}
+
+	.lamp-icon--off {
 		display: none;
 	}
 
-	.theme-toggler[data-theme='dark'] .theme-icon-light {
+	:global(:root.dark) .lamp-icon--on,
+	.lamp-btn[data-theme='dark'] .lamp-icon--on {
 		display: none;
 	}
 
-	.theme-toggler[data-theme='dark'] .theme-icon-dark {
+	:global(:root.dark) .lamp-icon--off,
+	.lamp-btn[data-theme='dark'] .lamp-icon--off {
 		display: block;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.lamp-btn:hover {
+			border-color: var(--color-leather);
+			color: var(--color-accent);
+		}
 	}
 </style>
 
@@ -69,36 +125,38 @@ import { Icon } from 'astro-icon/components';
 			: 'light';
 	};
 
-	const syncThemeButtons = (document: Document, resolvedTheme: 'dark' | 'light') => {
-		const buttons = Array.from(document.querySelectorAll(themeToggleSelector));
+	const syncThemeButtons = (doc: Document, resolvedTheme: 'dark' | 'light') => {
+		const buttons = Array.from(doc.querySelectorAll(themeToggleSelector));
 		for (const button of buttons) {
 			if (!(button instanceof HTMLButtonElement)) {
 				continue;
 			}
-
 			button.setAttribute('data-theme', resolvedTheme);
-			const nextTheme = resolvedTheme === 'dark' ? 'light' : 'dark';
-			button.setAttribute('aria-label', `Switch to ${nextTheme} theme`);
-			button.setAttribute('title', `Switch to ${nextTheme} theme`);
+			const shortTitle = resolvedTheme === 'dark' ? '开灯' : '关灯';
+			const ariaLabel =
+				resolvedTheme === 'dark'
+					? '开灯（切换到浅色模式）'
+					: '关灯（切换到深色模式）';
+			button.setAttribute('aria-label', ariaLabel);
+			button.setAttribute('title', shortTitle);
 		}
 	};
 
-	const applyTheme = (document: Document, rawTheme: string) => {
+	const applyTheme = (doc: Document, rawTheme: string) => {
 		const resolvedTheme = resolveTheme(rawTheme);
-		document.documentElement.classList.remove('dark', 'light', 'os-default');
-		document.documentElement.classList.add(resolvedTheme);
-		syncThemeButtons(document, resolvedTheme);
+		doc.documentElement.classList.remove('dark', 'light', 'os-default');
+		doc.documentElement.classList.add(resolvedTheme);
+		syncThemeButtons(doc, resolvedTheme);
 		return resolvedTheme;
 	};
 
-	const bindToggle = (document: Document) => {
-		applyTheme(document, theme.get());
-		const buttons = Array.from(document.querySelectorAll(themeToggleSelector));
+	const bindToggle = (doc: Document) => {
+		applyTheme(doc, theme.get());
+		const buttons = Array.from(doc.querySelectorAll(themeToggleSelector));
 		for (const button of buttons) {
 			if (!(button instanceof HTMLButtonElement)) {
 				continue;
 			}
-
 			button.onclick = () => {
 				const currentTheme =
 					button.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
@@ -116,14 +174,19 @@ import { Icon } from 'astro-icon/components';
 	}
 
 	bindToggle(document);
-	document.addEventListener('astro:before-swap', (ev) => bindToggle(ev.newDocument));
+	document.addEventListener('astro:before-swap', (ev) =>
+		bindToggle(ev.newDocument),
+	);
+	document.addEventListener('astro:page-load', () => bindToggle(document));
 
 	if (!themeWindow.__themeToggleMediaBound) {
-		window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-			if (theme.get() === 'os-default') {
-				applyTheme(document, 'os-default');
-			}
-		});
+		window
+			.matchMedia('(prefers-color-scheme: dark)')
+			.addEventListener('change', () => {
+				if (theme.get() === 'os-default') {
+					applyTheme(document, 'os-default');
+				}
+			});
 		themeWindow.__themeToggleMediaBound = true;
 	}
 </script>
