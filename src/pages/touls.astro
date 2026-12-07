@@ -12,17 +12,9 @@ import ScaffoldLayout from '~/layouts/ScaffoldLayout.astro';
 	<div class="paper-sheet paper-page touls-page">
 		<header class="subpage-head">
 			<h1 class="subpage-title">Touls</h1>
-			<p class="subpage-lead">店长写来自用的小工具。</p>
 		</header>
 
 		<section class="touls-sec" aria-label="小工具列表">
-			<div class="menu-sec-head">
-				<h2 class="menu-sec-title">
-					<span class="menu-sec-num">01</span>
-					<span>列表</span>
-				</h2>
-				<span class="menu-sec-note">类别</span>
-			</div>
 			<ul class="touls-rows">
 				{tools.map((tool) => <MenuToolRow tool={tool} />)}
 			</ul>
@@ -38,19 +30,15 @@ import ScaffoldLayout from '~/layouts/ScaffoldLayout.astro';
 		font-weight: 520;
 	}
 
-	.subpage-lead {
-		margin: 0.5rem 0 0;
-		color: var(--color-muted);
-		font-size: 0.98rem;
-	}
-
 	.touls-sec {
-		margin-top: 1.85rem;
+		margin-top: 1.5rem;
+		padding-top: 0.35rem;
+		border-top: 2px solid var(--color-text);
 		min-width: 0;
 	}
 
 	.touls-rows {
-		margin: 0.35rem 0 0;
+		margin: 0;
 		padding: 0;
 		list-style: none;
 	}

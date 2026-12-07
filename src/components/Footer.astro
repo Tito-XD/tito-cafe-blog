@@ -11,11 +11,17 @@ import { FooterDescription, Hide } from '~/config';
 		}
 		<span>
 			&copy; {new Date().getFullYear()} 头头咖啡屋 / Tito&apos;s Cafe ·{' '}
-			<a href="/rss.xml">RSS</a>
+			<a href="/rss.xml">RSS</a> ·{' '}
+			<button
+				type="button"
+				class="site-foot__trigger"
+				data-feedback-open
+			>
+				说点什么
+			</button>
 		</span>
 	</div>
 	<p class="site-foot__colophon">
-		Powered by <a href="https://astro.build" target="_blank" rel="noopener">Astro</a> ·
 		字体使用 <a href="https://github.com/lxgw/LxgwNeoZhiSong" target="_blank" rel="noopener">霞鹜新致宋</a>（IPA Font License 1.0）与 <a href="https://allo.joshpuckett.me" target="_blank" rel="noopener">Allo</a>（SIL OFL 1.1）
 	</p>
 </footer>
@@ -44,13 +50,29 @@ import { FooterDescription, Hide } from '~/config';
 		opacity: 0.85;
 	}
 
-	.site-foot a {
+	.site-foot a,
+	.site-foot__trigger {
 		color: inherit;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.22em;
 		text-decoration-color: var(--color-border);
 	}
 
+	.site-foot__trigger {
+		padding: 0;
+		border: 0;
+		background: transparent;
+		font: inherit;
+		cursor: pointer;
+		transition:
+			color var(--motion-gentle),
+			text-decoration-color var(--motion-gentle);
+	}
+
 	@media (hover: hover) and (pointer: fine) {
-		.site-foot a:hover {
+		.site-foot a:hover,
+		.site-foot__trigger:hover {
 			color: var(--color-accent);
 			text-decoration-color: var(--color-accent);
 		}

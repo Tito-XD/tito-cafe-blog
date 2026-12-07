@@ -1,5 +1,4 @@
 ---
-import { Site, SiteDescription, SiteTitle, Socials } from '~/config';
 import { type FriendLink, friends } from '~/data/friends';
 import ScaffoldLayout from '~/layouts/ScaffoldLayout.astro';
 
@@ -24,8 +23,6 @@ const formatHost = (rawUrl: string) => {
 		return rawUrl;
 	}
 };
-
-const mailHref = Socials.mail?.url;
 ---
 
 <ScaffoldLayout
@@ -36,18 +33,9 @@ const mailHref = Socials.mail?.url;
 	<div class="paper-sheet paper-page friends-page">
 		<header class="subpage-head">
 			<h1 class="subpage-title">邻座</h1>
-			<p class="subpage-lead">常来串门的朋友们。</p>
 		</header>
 
-		<section class="friends-sec" aria-labelledby="friends-list-h">
-			<div class="menu-sec-head">
-				<h2 class="menu-sec-title" id="friends-list-h">
-					<span class="menu-sec-num">01</span>
-					<span>朋友们</span>
-				</h2>
-				<span class="menu-sec-note">点击前往各自站点</span>
-			</div>
-
+		<section class="friends-sec" aria-label="邻座列表">
 			<ul class="friends-grid">
 				{
 					normalizedFriends.map((friend) => {
@@ -96,44 +84,6 @@ const mailHref = Socials.mail?.url;
 				}
 			</ul>
 		</section>
-
-		<section class="friends-sec" aria-labelledby="site-card-h">
-			<div class="menu-sec-head">
-				<h2 class="menu-sec-title" id="site-card-h">
-					<span class="menu-sec-num">02</span>
-					<span>本店名片</span>
-				</h2>
-				<span class="menu-sec-note">互换友链参考</span>
-			</div>
-
-			<dl class="site-card">
-				<div class="site-card__row">
-					<dt>名称</dt>
-					<dd>{SiteTitle}</dd>
-				</div>
-				<div class="site-card__row">
-					<dt>地址</dt>
-					<dd>{Site}</dd>
-				</div>
-				<div class="site-card__row">
-					<dt>简介</dt>
-					<dd>{SiteDescription}</dd>
-				</div>
-				<div class="site-card__row">
-					<dt>头像</dt>
-					<dd>{Site}/apple-touch-icon.png</dd>
-				</div>
-			</dl>
-
-			{
-				mailHref && (
-					<p class="friends-contact">
-						想留个位置或者更新友链信息，可以发信到{' '}
-						<a href={mailHref}>{mailHref.replace(/^mailto:/, '')}</a>。
-					</p>
-				)
-			}
-		</section>
 	</div>
 </ScaffoldLayout>
 
@@ -145,21 +95,17 @@ const mailHref = Socials.mail?.url;
 		font-weight: 520;
 	}
 
-	.subpage-lead {
-		margin: 0.5rem 0 0;
-		color: var(--color-muted);
-		font-size: 0.98rem;
-	}
-
 	.friends-sec {
-		margin-top: 2.2rem;
+		margin-top: 1.5rem;
+		padding-top: 1.1rem;
+		border-top: 2px solid var(--color-text);
 	}
 
 	.friends-grid {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
 		gap: 0.75rem;
-		margin: 1rem 0 0;
+		margin: 0;
 		padding: 0;
 		list-style: none;
 		min-width: 0;
@@ -271,40 +217,5 @@ const mailHref = Socials.mail?.url;
 		.friend-item:hover .friend-item__name {
 			color: var(--color-accent);
 		}
-	}
-
-	.site-card {
-		display: grid;
-		gap: 0.55rem;
-		margin: 1rem 0 0;
-		padding: 0.95rem 1.1rem;
-		border: 1px solid var(--color-border);
-		border-radius: 0.375rem;
-		background: var(--color-surface-raised);
-		font-size: 0.95rem;
-	}
-
-	.site-card__row {
-		display: grid;
-		grid-template-columns: 3.5rem minmax(0, 1fr);
-		gap: 0.75rem;
-		align-items: baseline;
-	}
-
-	.site-card dt {
-		font-family: var(--font-ui);
-		font-size: 0.82rem;
-		color: var(--color-muted);
-	}
-
-	.site-card dd {
-		margin: 0;
-		overflow-wrap: anywhere;
-	}
-
-	.friends-contact {
-		margin: 0.85rem 0 0;
-		color: var(--color-muted);
-		font-size: 0.94rem;
 	}
 </style>

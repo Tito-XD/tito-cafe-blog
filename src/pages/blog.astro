@@ -60,7 +60,7 @@ const tagChips = Array.from(tagCountMap.entries())
 
 		<div class="blog-years" id="blog-years">
 			{
-				yearGroups.map(([year, items], idx) => (
+				yearGroups.map(([year, items]) => (
 					<section class="year-sec" data-year-sec>
 						<div class="menu-sec-head">
 							<h2 class="menu-sec-title">
@@ -68,7 +68,6 @@ const tagChips = Array.from(tagCountMap.entries())
 							</h2>
 							<span class="menu-sec-note">
 								<span data-year-count>{items.length}</span> 篇
-								{idx === 0 ? ' · 读完大约' : ''}
 							</span>
 						</div>
 						<ul class="year-rows">
@@ -228,7 +227,7 @@ const tagChips = Array.from(tagCountMap.entries())
 
 			if (countEl) {
 				countEl.textContent = activeTag
-					? `「${activeTag}」下有 ${shownTotal} 篇，再点一次标签看全部`
+					? `「${activeTag}」 · ${shownTotal} 篇`
 					: `共 ${totalPosts} 篇`;
 			}
 

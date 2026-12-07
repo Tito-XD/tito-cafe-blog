@@ -5,12 +5,11 @@ import { Socials } from '~/config';
 import ScaffoldLayout from '~/layouts/ScaffoldLayout.astro';
 
 const socialRows: { key: string; label: string; note: string }[] = [
-	{ key: 'xiaohongshu', label: '小红书', note: '日常碎片与照片' },
+	{ key: 'xiaohongshu', label: '小红书', note: '↗' },
 	{ key: 'x', label: 'X / Twitter', note: '@Tito_XD2333' },
-	{ key: 'weibo', label: '微博', note: '偶尔冒泡' },
-	{ key: 'bilibili', label: 'bilibili', note: '视频与动态' },
+	{ key: 'weibo', label: '微博', note: '↗' },
+	{ key: 'bilibili', label: 'bilibili', note: '↗' },
 	{ key: 'telegram', label: 'Telegram', note: '@tito_xd' },
-	{ key: 'mail', label: '电子邮件', note: 'titow.xd@outlook.com' },
 	{ key: 'rss', label: 'RSS 订阅', note: '/rss.xml' },
 ].filter((item) => Boolean(Socials[item.key]?.url));
 ---
@@ -28,7 +27,7 @@ const socialRows: { key: string; label: string; note: string }[] = [
 				<p>nameless nobody but still exploring this world.</p>
 				<p>want to make 21 grams interesting.</p>
 				<p>
-					lives in Hubei, Wuhan and working as marketing, website maintainer.
+					lives in Hubei, Wuhan and working as marketing, website operator.
 				</p>
 			</div>
 
@@ -55,15 +54,13 @@ const socialRows: { key: string; label: string; note: string }[] = [
 					<span class="menu-sec-num">01</span>
 					<span>分店</span>
 				</h2>
-				<span class="menu-sec-note">联络与订阅</span>
 			</div>
 
 			<ul class="social-rows">
 				{
 					socialRows.map((item) => {
 						const href = Socials[item.key].url;
-						const isNewTab =
-							href.startsWith('http') && !href.startsWith('mailto:');
+						const isNewTab = href.startsWith('http');
 						return (
 							<li class="social-row">
 								<span class="social-row__name">
@@ -82,40 +79,6 @@ const socialRows: { key: string; label: string; note: string }[] = [
 					})
 				}
 			</ul>
-		</section>
-
-		<section class="about-sec" aria-labelledby="about-colophon-h">
-			<div class="menu-sec-head">
-				<h2 class="menu-sec-title" id="about-colophon-h">
-					<span class="menu-sec-num">02</span>
-					<span>关于小店</span>
-				</h2>
-			</div>
-
-			<div class="about-colophon">
-				<p>
-					这里用 <a href="https://astro.build" target="_blank" rel="noopener">Astro</a> 搭建，托管在 Netlify，主要放一些日常记录、年度回顾和顺手做的小工具。
-				</p>
-				<p>
-					站内中文排版使用开源字体{' '}
-					<a
-						href="https://github.com/lxgw/LxgwNeoZhiSong"
-						target="_blank"
-						rel="noopener"
-					>
-						霞鹜新致宋
-					</a>
-					（遵循 IPA Font License 1.0 协议），西文与数字混排使用{' '}
-					<a
-						href="https://allo.joshpuckett.me"
-						target="_blank"
-						rel="noopener"
-					>
-						Allo
-					</a>
-					（遵循 SIL Open Font License 1.1 协议）。
-				</p>
-			</div>
 		</section>
 	</div>
 </ScaffoldLayout>
@@ -242,19 +205,5 @@ const socialRows: { key: string; label: string; note: string }[] = [
 		.social-row:hover .social-row__dots {
 			border-color: var(--color-leather);
 		}
-	}
-
-	.about-colophon {
-		margin-top: 0.9rem;
-		color: var(--color-muted);
-		font-size: 0.96rem;
-	}
-
-	.about-colophon p {
-		margin: 0;
-	}
-
-	.about-colophon p + p {
-		margin-top: 0.6rem;
 	}
 </style>

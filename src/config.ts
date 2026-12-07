@@ -52,7 +52,6 @@ export const Socials: Record<string, Record<string, string>> = {
 	weibo: { url: 'https://weibo.com/u/2100498774' },
 	bilibili: { url: 'https://space.bilibili.com/5895560' },
 	telegram: { url: 'https://t.me/@tito_xd' },
-	mail: { url: 'mailto:titow.xd@outlook.com' },
 	rss: { url: '/rss.xml' },
 };
 
