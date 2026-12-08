@@ -1,7 +1,7 @@
 ---
-title: 周末出门 SOP 与天妇罗盖饭
+title: 周末出门吃天妇罗
 slug: weekend-sop-tempura
-description: 总觉得如果吃了一顿好的，这个周末就会很完整。
+description: 把选饭权交给虎，吃到一家新开的盖饭
 date: 2026-05-25 08:25:00
 lastmod: 2026-05-25 08:25:00
 tags:

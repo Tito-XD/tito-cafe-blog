@@ -1,7 +1,7 @@
 ---
-title: 黑莓 Q20 与八年的 Spotify 歌单
+title: 用了八年的 Spotify
 slug: blackberry-q20-and-spotify
-description: 能够到现在都被好好保留下来的记忆，也是很值得啊。
+description: 从高中的黑莓 Q20 一直听到现在
 date: 2026-05-25 09:27:00
 lastmod: 2026-05-25 09:27:00
 tags:
