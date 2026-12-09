@@ -10,9 +10,10 @@ export const PageSize = 15;
 
 export const FontConfig = {
 	latinFamily: 'Allo',
-	latinPath: '/fonts/AlloVariable.woff2',
+	latinPath: '/fonts/Allo-subset.woff2',
 	cjkSerifFamily: 'LXGW Neo ZhiSong',
-	cjkSerifCssPath: '/fonts/lxgw-neo-zhisong/font.css',
+	cjkHomeCorePath: '/fonts/lxgw-neo-zhisong/home-core.woff2',
+	cjkSerifCssPath: '/fonts/lxgw-neo-zhisong/font-v2.css',
 	sansLatinFamily: 'Inter',
 	sansLatinPath: '/fonts/Inter-Regular.woff2',
 	sansCjkFamily: 'Noto Sans SC',

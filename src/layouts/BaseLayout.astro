@@ -1,6 +1,17 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import { ClientRouter } from 'astro:transitions';
 import { FontConfig, SiteLanguage, SiteTitle } from '~/config';
+import { ALLO_UNICODE_RANGE, LXGW_HOME_UNICODE_RANGE } from '~/data/fontRanges';
+
+const readFontDataUri = (publicPath: string, mime: string) => {
+	const filePath = path.join(process.cwd(), 'public', publicPath.replace(/^\//, ''));
+	return `data:${mime};base64,${fs.readFileSync(filePath).toString('base64')}`;
+};
+
+const brandEnDataUri = readFontDataUri(FontConfig.brandEnPath, 'font/woff');
+const brandZhDataUri = readFontDataUri(FontConfig.brandZhPath, 'font/woff');
 
 export interface Props {
 	title?: string;
@@ -24,23 +35,32 @@ const fontFaceStyles = `
 		font-family: '${FontConfig.latinFamily}';
 		src: url('${FontConfig.latinPath}') format('woff2');
 		font-style: normal;
-		font-weight: 100 900;
+		font-weight: 400 700;
 		font-display: swap;
 		size-adjust: 102%;
+		unicode-range: ${ALLO_UNICODE_RANGE};
+	}
+	@font-face {
+		font-family: '${FontConfig.cjkSerifFamily}';
+		src: url('${FontConfig.cjkHomeCorePath}') format('woff2');
+		font-style: normal;
+		font-weight: 400;
+		font-display: swap;
+		unicode-range: ${LXGW_HOME_UNICODE_RANGE};
 	}
 	@font-face {
 		font-family: '${FontConfig.brandEnFamily}';
-		src: url('${FontConfig.brandEnPath}') format('woff');
+		src: url('${brandEnDataUri}') format('woff');
 		font-style: normal;
 		font-weight: 400;
-		font-display: block;
+		font-display: swap;
 	}
 	@font-face {
 		font-family: '${FontConfig.brandZhFamily}';
-		src: url('${FontConfig.brandZhPath}') format('woff');
+		src: url('${brandZhDataUri}') format('woff');
 		font-style: normal;
 		font-weight: 400;
-		font-display: block;
+		font-display: swap;
 	}
 `;
 ---
@@ -62,7 +82,23 @@ const fontFaceStyles = `
 			type="font/woff2"
 			crossorigin="anonymous"
 		/>
-		<link rel="stylesheet" href={FontConfig.cjkSerifCssPath} />
+		<link
+			rel="preload"
+			href={FontConfig.cjkHomeCorePath}
+			as="font"
+			type="font/woff2"
+			crossorigin="anonymous"
+		/>
+		<link
+			rel="stylesheet"
+			href={FontConfig.cjkSerifCssPath}
+			media="print"
+			data-async-font-css
+			onload="this.setAttribute('media','all')"
+		/>
+		<noscript>
+			<link rel="stylesheet" href={FontConfig.cjkSerifCssPath} />
+		</noscript>
 		<title>{title}</title>
 		<meta name="title" content={title} />
 		<meta name="description" content={description} />
@@ -324,6 +360,10 @@ const fontFaceStyles = `
 				}
 				syncAvatars();
 				document.addEventListener('astro:page-load', syncAvatars);
+				document.addEventListener('astro:after-swap', function () {
+					var link = document.querySelector('link[data-async-font-css]');
+					if (link) link.media = 'all';
+				});
 			})();
 		</script>
 	</body>

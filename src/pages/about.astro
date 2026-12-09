@@ -36,8 +36,11 @@ const socialRows: { key: string; label: string; note: string }[] = [
 					class="about-hero__art"
 					src={walkImg}
 					formats={['avif', 'webp']}
+					widths={[256, 384, 576]}
 					alt="Tito_XD 散步立绘 by Frank uwu"
 					sizes="(max-width: 639px) 10rem, 12rem"
+					loading="eager"
+					fetchpriority="high"
 				/>
 				<figcaption>
 					立绘{' '}

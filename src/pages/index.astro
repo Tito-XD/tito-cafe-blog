@@ -39,9 +39,11 @@ const formatHost = (rawUrl?: string) => {
 					class="home-counter__art"
 					src={managerImg}
 					formats={['avif', 'webp']}
+					widths={[256, 408, 612]}
 					alt="店长头头：蓝发灰狼，穿蓝衬衫和深色围裙，胸前别着 Tito 名牌"
-					sizes="(max-width: 735px) 8.5rem, 12.75rem"
+					sizes="(max-width: 735px) 9rem, 12.75rem"
 					loading="eager"
+					fetchpriority="high"
 				/>
 			</div>
 			<p class="home-counter__credit">
