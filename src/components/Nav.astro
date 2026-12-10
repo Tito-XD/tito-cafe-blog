@@ -22,7 +22,16 @@ const navs = [
 						class="site-nav__link"
 						aria-current={currentNav === nav.key ? 'page' : undefined}
 					>
-						{nav.label}
+						<span>{nav.label}</span>
+						{
+							currentNav === nav.key && (
+								<span
+									class="site-nav__indicator"
+									transition:name="nav-indicator"
+									aria-hidden="true"
+								/>
+							)
+						}
 					</a>
 				</li>
 			))
@@ -42,6 +51,7 @@ const navs = [
 	}
 
 	.site-nav__link {
+		position: relative;
 		display: inline-flex;
 		align-items: center;
 		min-height: 2.5rem;
@@ -51,11 +61,15 @@ const navs = [
 		transition: color var(--motion-gentle);
 	}
 
-	.site-nav__link[aria-current='page'] {
-		text-decoration: underline;
-		text-decoration-color: var(--color-leather);
-		text-decoration-thickness: 2px;
-		text-underline-offset: 0.42em;
+	.site-nav__indicator {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0.36rem;
+		height: 2px;
+		border-radius: 1px;
+		background-color: var(--color-leather);
+		pointer-events: none;
 	}
 
 	@media (hover: hover) and (pointer: fine) {

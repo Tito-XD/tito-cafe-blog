@@ -12,7 +12,7 @@ interface Props {
 const { currentNav } = Astro.props;
 ---
 
-<header class="site-top">
+<header class="site-top" transition:name="site-top">
 	<HeaderBrand />
 	<Nav currentNav={currentNav} />
 	<div class="site-top__actions">

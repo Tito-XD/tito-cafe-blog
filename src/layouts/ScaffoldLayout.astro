@@ -21,6 +21,7 @@ interface Props {
 		<main
 			id="main-content"
 			class="cafe-main"
+			transition:name="cafe-main"
 			data-pagefind-ignore={Astro.props.noindex ? 'all' : undefined}
 		>
 			<slot />
@@ -51,6 +52,8 @@ interface Props {
 	}
 
 	.cafe-shell {
+		position: relative;
+		z-index: 1;
 		display: flex;
 		min-height: 100dvh;
 		width: 100%;
