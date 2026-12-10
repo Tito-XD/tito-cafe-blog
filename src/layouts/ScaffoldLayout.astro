@@ -10,6 +10,7 @@ interface Props {
 	description?: string;
 	socialImage?: string;
 	currentNav?: string;
+	noindex?: boolean;
 }
 ---
 
@@ -17,7 +18,11 @@ interface Props {
 	<a class="skip-link" href="#main-content">跳到正文</a>
 	<div class="cafe-shell">
 		<Header currentNav={Astro.props.currentNav} />
-		<main id="main-content" class="cafe-main">
+		<main
+			id="main-content"
+			class="cafe-main"
+			data-pagefind-ignore={Astro.props.noindex ? 'all' : undefined}
+		>
 			<slot />
 		</main>
 		<Footer />

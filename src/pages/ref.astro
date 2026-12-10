@@ -1,0 +1,1706 @@
+---
+import {
+	REF_EXTRA_OUTFITS,
+	REF_IMAGE_TYPES,
+	REF_ITEMS,
+	REF_PRIMARY_OUTFITS,
+	REF_R2_BASE,
+	REF_SPECIES_LIST,
+	REF_SPECIES_PALETTES,
+	type RefItem,
+} from '~/data/ref';
+import ScaffoldLayout from '~/layouts/ScaffoldLayout.astro';
+
+const primaryItems = REF_ITEMS.filter((item) => item.anchor);
+const secondaryItems = REF_ITEMS.filter((item) => !item.anchor);
+
+const speciesCounts = new Map<string, number>();
+let bothSpeciesCount = 0;
+const outfitCounts = new Map<string, number>();
+const typeCounts = new Map<string, number>();
+const artistCounts = new Map<string, number>();
+
+for (const item of REF_ITEMS) {
+	for (const sp of item.species) {
+		speciesCounts.set(sp, (speciesCounts.get(sp) ?? 0) + 1);
+	}
+	if (item.speciesDisplay === '狼+鬣狗') {
+		bothSpeciesCount++;
+	}
+	for (const tag of item.outfitTags) {
+		outfitCounts.set(tag, (outfitCounts.get(tag) ?? 0) + 1);
+	}
+	typeCounts.set(item.imageType, (typeCounts.get(item.imageType) ?? 0) + 1);
+	artistCounts.set(item.artist, (artistCounts.get(item.artist) ?? 0) + 1);
+}
+
+const sortedArtists = Array.from(artistCounts.entries())
+	.map(([name, count]) => ({ name, count }))
+	.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'zh-CN'));
+
+const formatBytes = (bytes: number) => {
+	if (bytes >= 1024 * 1024) {
+		return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+	}
+	return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+};
+
+const formatCardSummary = (item: RefItem) =>
+	`${item.speciesDisplay} · ${item.outfitDisplay} · ${item.imageType}`;
+
+const getOriginalUrl = (item: RefItem) => `${REF_R2_BASE}/${item.originalKey}`;
+---
+
+<ScaffoldLayout
+	title="设定参考"
+	description="角色设定与委托参考"
+	noindex={true}
+>
+	<div
+		class="paper-sheet paper-page ref-page"
+		data-total-count={REF_ITEMS.length}
+	>
+		<header class="ref-head">
+			<h1 class="ref-title">设定参考</h1>
+			<p class="ref-thanks">感谢您接受委托！</p>
+		</header>
+
+		<details class="ref-palette" open>
+			<summary class="ref-palette__bar">
+				<span class="ref-palette__bar-main">
+					<span class="ref-palette__heading">色板</span>
+					<span class="ref-palette__hint">
+						颜色仅为取色参考，支持自由发挥
+					</span>
+				</span>
+				<span class="ref-palette__toggle" aria-hidden="true"></span>
+			</summary>
+
+			<div class="ref-species-palettes">
+				{
+					REF_SPECIES_PALETTES.map((spPalette) => (
+						<details
+							class="ref-sp-card"
+							data-palette-species={spPalette.species}
+							open
+						>
+							<summary class="ref-sp-card__head">
+								<span class="ref-sp-card__title">{spPalette.species}</span>
+								<span class="ref-sp-card__chevron" aria-hidden="true" />
+							</summary>
+
+							<div class="ref-sp-card__content">
+								<div class="ref-sp-card__body-grid">
+									{spPalette.bodyCells.map((cell) => (
+										<button
+											type="button"
+											class="ref-swatch ref-swatch--cell"
+											data-copy-hex={cell.hex}
+											aria-label={`${spPalette.species} ${cell.label} ${cell.hex}`}
+										>
+											<span
+												class="ref-swatch__chip"
+												style={`background-color: ${cell.hex};`}
+											/>
+											<span class="ref-swatch__meta">
+												<span class="ref-swatch__name">
+													{cell.label}
+													{cell.note && (
+														<small class="ref-swatch__note">
+															{cell.note}
+														</small>
+													)}
+												</span>
+												<span
+													class="ref-swatch__hex"
+													data-hex-label={cell.hex}
+												>
+													{cell.hex}
+												</span>
+											</span>
+										</button>
+									))}
+								</div>
+
+								<div class="ref-sp-card__features">
+									{spPalette.featureGroups.map((group) => (
+										<div class="ref-feature-col">
+											<span class="ref-feature-part">{group.part}</span>
+											<div class="ref-swatches">
+												{group.swatches.map((swatch) => (
+													<button
+														type="button"
+														class="ref-swatch"
+														data-copy-hex={swatch.hex}
+														aria-label={`${spPalette.species} ${group.part} ${swatch.label} ${swatch.hex}`}
+													>
+														<span
+															class="ref-swatch__chip"
+															style={`background-color: ${swatch.hex};`}
+														/>
+														<span class="ref-swatch__meta">
+															<span class="ref-swatch__name">
+																{swatch.label}
+															</span>
+															<span
+																class="ref-swatch__hex"
+																data-hex-label={swatch.hex}
+															>
+																{swatch.hex}
+															</span>
+														</span>
+													</button>
+												))}
+											</div>
+										</div>
+									))}
+								</div>
+							</div>
+						</details>
+					))
+				}
+			</div>
+		</details>
+
+		<section class="ref-controls" aria-label="筛选条件">
+			<div class="ref-filter-row" role="group" aria-label="按物种筛选">
+				<span class="ref-filter-label">物种</span>
+				<div class="ref-chips">
+					<button
+						type="button"
+						class="ref-chip"
+						data-filter-species=""
+						aria-pressed="true"
+					>
+						<span>全部</span>
+					</button>
+					{
+						REF_SPECIES_LIST.map((sp) => (
+							<button
+								type="button"
+								class="ref-chip"
+								data-filter-species={sp}
+								aria-pressed="false"
+							>
+								<span>{sp}</span>
+								<span class="ref-chip__count">{speciesCounts.get(sp) ?? 0}</span>
+							</button>
+						))
+					}
+					<button
+						type="button"
+						class="ref-chip"
+						data-filter-species="狼+鬣狗"
+						aria-pressed="false"
+					>
+						<span>狼+鬣狗</span>
+						<span class="ref-chip__count">{bothSpeciesCount}</span>
+					</button>
+				</div>
+			</div>
+
+			<div class="ref-filter-row" role="group" aria-label="按衣服筛选">
+				<span class="ref-filter-label">衣服</span>
+				<div class="ref-chips">
+					<button
+						type="button"
+						class="ref-chip"
+						data-filter-outfit=""
+						aria-pressed="true"
+					>
+						<span>全部</span>
+					</button>
+					{
+						REF_PRIMARY_OUTFITS.map((ofit) => (
+							<button
+								type="button"
+								class="ref-chip"
+								data-filter-outfit={ofit}
+								aria-pressed="false"
+							>
+								<span>{ofit}</span>
+								<span class="ref-chip__count">
+									{outfitCounts.get(ofit) ?? 0}
+								</span>
+							</button>
+						))
+					}
+					{
+						REF_EXTRA_OUTFITS.map((ofit) => (
+							<button
+								type="button"
+								class="ref-chip"
+								data-filter-outfit={ofit}
+								data-extra-outfit
+								aria-pressed="false"
+								hidden
+							>
+								<span>{ofit}</span>
+								<span class="ref-chip__count">
+									{outfitCounts.get(ofit) ?? 0}
+								</span>
+							</button>
+						))
+					}
+					{
+						REF_EXTRA_OUTFITS.length > 0 && (
+							<button
+								type="button"
+								class="ref-chip ref-chip--toggle"
+								id="ref-more-outfits"
+								aria-expanded="false"
+							>
+								+{REF_EXTRA_OUTFITS.length} 更多
+							</button>
+						)
+					}
+				</div>
+			</div>
+
+			<div class="ref-filter-row" role="group" aria-label="按画面类型筛选">
+				<span class="ref-filter-label">类型</span>
+				<div class="ref-chips">
+					<button
+						type="button"
+						class="ref-chip"
+						data-filter-type=""
+						aria-pressed="true"
+					>
+						<span>全部</span>
+					</button>
+					{
+						REF_IMAGE_TYPES.map((imgType) => (
+							<button
+								type="button"
+								class="ref-chip"
+								data-filter-type={imgType}
+								aria-pressed="false"
+							>
+								<span>{imgType}</span>
+								<span class="ref-chip__count">
+									{typeCounts.get(imgType) ?? 0}
+								</span>
+							</button>
+						))
+					}
+				</div>
+			</div>
+
+			<div class="ref-filter-row ref-filter-row--bar">
+				<div class="ref-artist-wrap">
+					<label class="ref-filter-label" for="ref-artist-select">画师</label>
+					<select id="ref-artist-select" class="ref-select">
+						<option value="">全部（{sortedArtists.length}）</option>
+						{
+							sortedArtists.map((artist) => (
+								<option value={artist.name}>
+									{artist.name}（{artist.count}）
+								</option>
+							))
+						}
+					</select>
+				</div>
+
+				<div class="ref-status">
+					<span id="ref-total-status" aria-live="polite">
+						共 {REF_ITEMS.length} 张
+					</span>
+					<button
+						type="button"
+						id="ref-reset-btn"
+						class="ref-reset-btn"
+						hidden
+					>
+						重置
+					</button>
+				</div>
+			</div>
+		</section>
+
+		<section class="ref-sec" data-ref-section="primary">
+			<div class="menu-sec-head">
+				<h2 class="menu-sec-title">
+					<span>首要参考</span>
+				</h2>
+				<span class="menu-sec-note">
+					<span data-section-count>{primaryItems.length}</span> 张
+				</span>
+			</div>
+
+			<ul class="ref-grid">
+				{
+					primaryItems.map((item, idx) => {
+						const origUrl = getOriginalUrl(item);
+						const sizeLabel = formatBytes(item.originalBytes);
+						const summary = formatCardSummary(item);
+						return (
+							<li
+								class="ref-card"
+								data-ref-item
+								data-id={item.id}
+								data-num={item.num}
+								data-species={item.species.join(',')}
+								data-species-display={item.speciesDisplay}
+								data-outfit-tags={item.outfitTags.join(',')}
+								data-image-type={item.imageType}
+								data-artist={item.artist}
+								data-summary={summary}
+								data-small-src={item.smallSrc}
+								data-orig-url={origUrl}
+								data-orig-label={`原图 ${item.originalExt} · ${sizeLabel}`}
+							>
+								<a
+									class="ref-card__stage"
+									href={origUrl}
+									target="_blank"
+									rel="noopener noreferrer nofollow"
+									data-card-preview={item.id}
+									aria-label={`预览 #${item.num}（${item.artist}）`}
+								>
+									<img
+										src={item.smallSrc}
+										alt={`#${item.num} · ${item.artist} · ${summary}`}
+										width={item.smallWidth}
+										height={item.smallHeight}
+										loading={idx < 6 ? 'eager' : 'lazy'}
+										fetchpriority={idx < 3 ? 'high' : undefined}
+										decoding={idx < 6 ? 'sync' : 'async'}
+									/>
+								</a>
+								<div class="ref-card__foot">
+									<div class="ref-card__top">
+										<span class="ref-card__who">
+											<span class="ref-card__num">#{item.num}</span>
+											<span class="ref-card__artist">{item.artist}</span>
+										</span>
+										<a
+											class="ref-card__orig"
+											href={origUrl}
+											target="_blank"
+											rel="noopener noreferrer nofollow"
+											title={`${item.originalExt} · ${item.originalWidth}×${item.originalHeight} · ${sizeLabel}`}
+										>
+											原图 ↗
+										</a>
+									</div>
+									<div class="ref-card__tags">{summary}</div>
+								</div>
+							</li>
+						);
+					})
+				}
+			</ul>
+		</section>
+
+		<section class="ref-sec" data-ref-section="secondary">
+			<div class="menu-sec-head">
+				<h2 class="menu-sec-title">
+					<span>更多参考</span>
+				</h2>
+				<span class="menu-sec-note">
+					<span data-section-count>{secondaryItems.length}</span> 张
+				</span>
+			</div>
+
+			<ul class="ref-grid">
+				{
+					secondaryItems.map((item) => {
+						const origUrl = getOriginalUrl(item);
+						const sizeLabel = formatBytes(item.originalBytes);
+						const summary = formatCardSummary(item);
+						return (
+							<li
+								class="ref-card"
+								data-ref-item
+								data-id={item.id}
+								data-num={item.num}
+								data-species={item.species.join(',')}
+								data-species-display={item.speciesDisplay}
+								data-outfit-tags={item.outfitTags.join(',')}
+								data-image-type={item.imageType}
+								data-artist={item.artist}
+								data-summary={summary}
+								data-small-src={item.smallSrc}
+								data-orig-url={origUrl}
+								data-orig-label={`原图 ${item.originalExt} · ${sizeLabel}`}
+							>
+								<a
+									class="ref-card__stage"
+									href={origUrl}
+									target="_blank"
+									rel="noopener noreferrer nofollow"
+									data-card-preview={item.id}
+									aria-label={`预览 #${item.num}（${item.artist}）`}
+								>
+									<img
+										src={item.smallSrc}
+										alt={`#${item.num} · ${item.artist} · ${summary}`}
+										width={item.smallWidth}
+										height={item.smallHeight}
+										loading="lazy"
+										decoding="async"
+									/>
+								</a>
+								<div class="ref-card__foot">
+									<div class="ref-card__top">
+										<span class="ref-card__who">
+											<span class="ref-card__num">#{item.num}</span>
+											<span class="ref-card__artist">{item.artist}</span>
+										</span>
+										<a
+											class="ref-card__orig"
+											href={origUrl}
+											target="_blank"
+											rel="noopener noreferrer nofollow"
+											title={`${item.originalExt} · ${item.originalWidth}×${item.originalHeight} · ${sizeLabel}`}
+										>
+											原图 ↗
+										</a>
+									</div>
+									<div class="ref-card__tags">{summary}</div>
+								</div>
+							</li>
+						);
+					})
+				}
+			</ul>
+		</section>
+
+		<div id="ref-empty" class="ref-empty" hidden>
+			<p>没有匹配的参考图</p>
+			<button type="button" class="ref-reset-btn" data-empty-reset>
+				显示全部
+			</button>
+		</div>
+	</div>
+
+	<dialog
+		id="ref-lightbox"
+		class="ref-lightbox"
+		closedby="any"
+		aria-labelledby="ref-lb-title"
+	>
+		<div class="ref-lightbox__shell" data-lb-shell data-bg="neutral">
+			<header class="ref-lightbox__bar">
+				<div class="ref-lightbox__meta">
+					<h2 id="ref-lb-title" class="ref-lightbox__title" data-lb-title>
+						#002
+					</h2>
+					<span class="ref-lightbox__sub" data-lb-sub></span>
+				</div>
+				<div class="ref-lightbox__actions">
+					<button
+						type="button"
+						class="ref-lightbox__btn"
+						data-lb-bg
+						title="切换画布底色"
+					>
+						底色
+					</button>
+					<a
+						class="ref-lightbox__orig"
+						href={REF_R2_BASE}
+						target="_blank"
+						rel="noopener noreferrer nofollow"
+						data-lb-orig
+					>
+						原图 ↗
+					</a>
+					<button
+						type="button"
+						class="ref-lightbox__close"
+						data-lb-close
+						aria-label="关闭预览"
+					>
+						×
+					</button>
+				</div>
+			</header>
+
+			<div class="ref-lightbox__body">
+				<button
+					type="button"
+					class="ref-lightbox__nav ref-lightbox__nav--prev"
+					data-lb-prev
+					aria-label="上一张"
+				>
+					‹
+				</button>
+
+				<a
+					class="ref-lightbox__figure"
+					href={REF_R2_BASE}
+					target="_blank"
+					rel="noopener noreferrer nofollow"
+					data-lb-img-link
+					title="点击打开 R2 完整原图"
+				>
+					<img class="ref-lightbox__img" data-lb-img src="" alt="" />
+				</a>
+
+				<button
+					type="button"
+					class="ref-lightbox__nav ref-lightbox__nav--next"
+					data-lb-next
+					aria-label="下一张"
+				>
+					›
+				</button>
+			</div>
+		</div>
+	</dialog>
+</ScaffoldLayout>
+
+<script>
+	function setupRefPage() {
+		const win = window as Window & { __refPageCleanup?: () => void };
+		win.__refPageCleanup?.();
+
+		const root = document.querySelector<HTMLElement>('.ref-page');
+		const dialog = document.getElementById(
+			'ref-lightbox',
+		) as HTMLDialogElement | null;
+		if (!root || !dialog) return;
+
+		const totalCount = Number(root.dataset.totalCount ?? '0');
+		const cards = Array.from(
+			root.querySelectorAll<HTMLElement>('[data-ref-item]'),
+		);
+		const sections = Array.from(
+			root.querySelectorAll<HTMLElement>('[data-ref-section]'),
+		);
+		const paletteBlocks = Array.from(
+			root.querySelectorAll<HTMLElement>('[data-palette-species]'),
+		);
+		const speciesBtns = Array.from(
+			root.querySelectorAll<HTMLButtonElement>('[data-filter-species]'),
+		);
+		const outfitBtns = Array.from(
+			root.querySelectorAll<HTMLButtonElement>('[data-filter-outfit]'),
+		);
+		const extraOutfitBtns = Array.from(
+			root.querySelectorAll<HTMLButtonElement>('[data-extra-outfit]'),
+		);
+		const moreOutfitsBtn = document.getElementById(
+			'ref-more-outfits',
+		) as HTMLButtonElement | null;
+		const typeBtns = Array.from(
+			root.querySelectorAll<HTMLButtonElement>('[data-filter-type]'),
+		);
+		const artistSelect = document.getElementById(
+			'ref-artist-select',
+		) as HTMLSelectElement | null;
+		const statusEl = document.getElementById('ref-total-status');
+		const resetBtn = document.getElementById(
+			'ref-reset-btn',
+		) as HTMLButtonElement | null;
+		const emptyEl = document.getElementById('ref-empty');
+		const emptyResetBtn = root.querySelector<HTMLButtonElement>(
+			'[data-empty-reset]',
+		);
+
+		let activeSpecies = '';
+		let activeOutfit = '';
+		let activeType = '';
+		let activeArtist = '';
+		let outfitsExpanded = false;
+
+		const setOutfitsExpanded = (expanded: boolean) => {
+			outfitsExpanded = expanded;
+			for (const btn of extraOutfitBtns) {
+				btn.hidden = !expanded;
+			}
+			if (moreOutfitsBtn) {
+				moreOutfitsBtn.setAttribute('aria-expanded', String(expanded));
+				moreOutfitsBtn.textContent = expanded
+					? '收起'
+					: `+${extraOutfitBtns.length} 更多`;
+			}
+		};
+
+		moreOutfitsBtn?.addEventListener('click', () => {
+			setOutfitsExpanded(!outfitsExpanded);
+		});
+
+		const readParams = () => {
+			const params = new URLSearchParams(window.location.search);
+			activeSpecies = params.get('species') ?? '';
+			activeOutfit = params.get('outfit') ?? '';
+			activeType = params.get('type') ?? '';
+			activeArtist = params.get('artist') ?? '';
+
+			if (
+				activeOutfit &&
+				extraOutfitBtns.some((b) => b.dataset.filterOutfit === activeOutfit)
+			) {
+				setOutfitsExpanded(true);
+			}
+		};
+
+		const syncUrl = () => {
+			const params = new URLSearchParams();
+			if (activeSpecies) params.set('species', activeSpecies);
+			if (activeOutfit) params.set('outfit', activeOutfit);
+			if (activeType) params.set('type', activeType);
+			if (activeArtist) params.set('artist', activeArtist);
+			const qs = params.toString();
+			const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
+			window.history.replaceState(null, '', nextUrl);
+		};
+
+		const applyFilters = (updateHistory = true) => {
+			for (const btn of speciesBtns) {
+				const val = btn.dataset.filterSpecies ?? '';
+				btn.setAttribute('aria-pressed', String(val === activeSpecies));
+			}
+			for (const btn of outfitBtns) {
+				const val = btn.dataset.filterOutfit ?? '';
+				btn.setAttribute('aria-pressed', String(val === activeOutfit));
+			}
+			for (const btn of typeBtns) {
+				const val = btn.dataset.filterType ?? '';
+				btn.setAttribute('aria-pressed', String(val === activeType));
+			}
+			if (artistSelect && artistSelect.value !== activeArtist) {
+				artistSelect.value = activeArtist;
+			}
+
+			for (const block of paletteBlocks) {
+				const blockSp = block.dataset.paletteSpecies ?? '';
+				block.hidden =
+					Boolean(activeSpecies) &&
+					activeSpecies !== '狼+鬣狗' &&
+					activeSpecies !== blockSp;
+			}
+
+			let matchedTotal = 0;
+			for (const card of cards) {
+				const spList = (card.dataset.species ?? '').split(',');
+				const spDisplay = card.dataset.speciesDisplay ?? '';
+				const ofList = (card.dataset.outfitTags ?? '').split(',');
+				const imgType = card.dataset.imageType ?? '';
+				const art = card.dataset.artist ?? '';
+
+				const okSp =
+					!activeSpecies ||
+					(activeSpecies === '狼+鬣狗'
+						? spDisplay === '狼+鬣狗'
+						: spList.includes(activeSpecies));
+				const okOf = !activeOutfit || ofList.includes(activeOutfit);
+				const okTy = !activeType || imgType === activeType;
+				const okAr = !activeArtist || art === activeArtist;
+
+				const visible = okSp && okOf && okTy && okAr;
+				card.hidden = !visible;
+				if (visible) matchedTotal++;
+			}
+
+			for (const sec of sections) {
+				const secCards = sec.querySelectorAll<HTMLElement>(
+					'[data-ref-item]:not([hidden])',
+				);
+				const countSpan = sec.querySelector<HTMLElement>('[data-section-count]');
+				if (countSpan) countSpan.textContent = String(secCards.length);
+				sec.hidden = secCards.length === 0;
+			}
+
+			const hasFilter = Boolean(
+				activeSpecies || activeOutfit || activeType || activeArtist,
+			);
+			if (statusEl) {
+				statusEl.textContent = hasFilter
+					? `${matchedTotal} / ${totalCount} 张`
+					: `共 ${totalCount} 张`;
+			}
+			if (resetBtn) {
+				resetBtn.hidden = !hasFilter;
+			}
+			if (emptyEl) {
+				emptyEl.hidden = matchedTotal > 0;
+			}
+
+			if (updateHistory) syncUrl();
+		};
+
+		for (const btn of speciesBtns) {
+			btn.addEventListener('click', () => {
+				const val = btn.dataset.filterSpecies ?? '';
+				activeSpecies = activeSpecies === val ? '' : val;
+				applyFilters();
+			});
+		}
+
+		for (const btn of outfitBtns) {
+			btn.addEventListener('click', () => {
+				const val = btn.dataset.filterOutfit ?? '';
+				activeOutfit = activeOutfit === val ? '' : val;
+				applyFilters();
+			});
+		}
+
+		for (const btn of typeBtns) {
+			btn.addEventListener('click', () => {
+				const val = btn.dataset.filterType ?? '';
+				activeType = activeType === val ? '' : val;
+				applyFilters();
+			});
+		}
+
+		artistSelect?.addEventListener('change', () => {
+			activeArtist = artistSelect.value;
+			applyFilters();
+		});
+
+		const resetAll = () => {
+			activeSpecies = '';
+			activeOutfit = '';
+			activeType = '';
+			activeArtist = '';
+			applyFilters();
+		};
+
+		resetBtn?.addEventListener('click', resetAll);
+		emptyResetBtn?.addEventListener('click', resetAll);
+
+		// Palette HEX copy
+		const copyTimers = new WeakMap<HTMLElement, number>();
+		const swatchBtns = Array.from(
+			root.querySelectorAll<HTMLButtonElement>('[data-copy-hex]'),
+		);
+		for (const btn of swatchBtns) {
+			btn.addEventListener('click', async () => {
+				const hex = btn.dataset.copyHex;
+				if (!hex) return;
+				try {
+					await navigator.clipboard.writeText(hex);
+					const label = btn.querySelector<HTMLElement>('[data-hex-label]');
+					if (!label) return;
+					const prevTimer = copyTimers.get(btn);
+					if (prevTimer) window.clearTimeout(prevTimer);
+					label.textContent = '已复制';
+					btn.dataset.copied = 'true';
+					const timer = window.setTimeout(() => {
+						label.textContent = label.dataset.hexLabel ?? hex;
+						delete btn.dataset.copied;
+					}, 1200);
+					copyTimers.set(btn, timer);
+				} catch {
+					// Clipboard unavailable
+				}
+			});
+		}
+
+		// Lightbox logic
+		const lbShell = dialog.querySelector<HTMLElement>('[data-lb-shell]');
+		const lbTitle = dialog.querySelector<HTMLElement>('[data-lb-title]');
+		const lbSub = dialog.querySelector<HTMLElement>('[data-lb-sub]');
+		const lbOrig = dialog.querySelector<HTMLAnchorElement>('[data-lb-orig]');
+		const lbImgLink =
+			dialog.querySelector<HTMLAnchorElement>('[data-lb-img-link]');
+		const lbImg = dialog.querySelector<HTMLImageElement>('[data-lb-img]');
+		const lbClose = dialog.querySelector<HTMLButtonElement>('[data-lb-close]');
+		const lbPrev = dialog.querySelector<HTMLButtonElement>('[data-lb-prev]');
+		const lbNext = dialog.querySelector<HTMLButtonElement>('[data-lb-next]');
+		const lbBgBtn = dialog.querySelector<HTMLButtonElement>('[data-lb-bg]');
+
+		const bgModes = ['neutral', 'light', 'dark'] as const;
+		let bgIdx = 0;
+		let currentId = '';
+
+		const getNavigableCards = () => {
+			const visible = cards.filter((c) => !c.hidden);
+			return visible.length > 0 ? visible : cards;
+		};
+
+		const renderLightboxItem = (card: HTMLElement) => {
+			currentId = card.dataset.id ?? '';
+			const num = card.dataset.num ?? '';
+			const artist = card.dataset.artist ?? '';
+			const summary = card.dataset.summary ?? '';
+			const smallSrc = card.dataset.smallSrc ?? '';
+			const origUrl = card.dataset.origUrl ?? '';
+			const origLabel = card.dataset.origLabel ?? '原图';
+
+			const list = getNavigableCards();
+			const idx = list.findIndex((c) => c.dataset.id === currentId);
+			const posText = idx >= 0 ? `${idx + 1} / ${list.length}` : '';
+
+			if (lbTitle) lbTitle.textContent = `#${num} · ${artist}`;
+			if (lbSub) {
+				lbSub.textContent = [summary, posText].filter(Boolean).join(' · ');
+			}
+			if (lbOrig) {
+				lbOrig.href = origUrl;
+				lbOrig.textContent = `${origLabel} ↗`;
+			}
+			if (lbImgLink) {
+				lbImgLink.href = origUrl;
+			}
+			if (lbImg) {
+				lbImg.src = smallSrc;
+				lbImg.alt = `#${num} · ${artist} · ${summary}`;
+			}
+
+			if (lbPrev) lbPrev.hidden = list.length <= 1;
+			if (lbNext) lbNext.hidden = list.length <= 1;
+
+			if (list.length > 1 && idx >= 0) {
+				const nextCard = list[(idx + 1) % list.length];
+				const nextSrc = nextCard?.dataset.smallSrc;
+				if (nextSrc) {
+					const preload = new Image();
+					preload.src = nextSrc;
+				}
+			}
+		};
+
+		const openLightboxById = (id: string) => {
+			const target = cards.find((c) => c.dataset.id === id);
+			if (!target) return;
+			renderLightboxItem(target);
+			if (!dialog.open) {
+				dialog.showModal();
+			}
+		};
+
+		const stepLightbox = (delta: number) => {
+			const list = getNavigableCards();
+			if (list.length <= 1) return;
+			const idx = list.findIndex((c) => c.dataset.id === currentId);
+			const base = idx >= 0 ? idx : 0;
+			const nextIdx = (base + delta + list.length) % list.length;
+			const nextCard = list[nextIdx];
+			if (nextCard) renderLightboxItem(nextCard);
+		};
+
+		for (const card of cards) {
+			const previewLink = card.querySelector<HTMLAnchorElement>(
+				'[data-card-preview]',
+			);
+			previewLink?.addEventListener('click', (e) => {
+				if (
+					e.button !== 0 ||
+					e.metaKey ||
+					e.ctrlKey ||
+					e.shiftKey ||
+					e.altKey
+				) {
+					return;
+				}
+				e.preventDefault();
+				const id = previewLink.dataset.cardPreview;
+				if (id) openLightboxById(id);
+			});
+		}
+
+		lbClose?.addEventListener('click', () => dialog.close());
+		lbPrev?.addEventListener('click', () => stepLightbox(-1));
+		lbNext?.addEventListener('click', () => stepLightbox(1));
+
+		lbBgBtn?.addEventListener('click', () => {
+			bgIdx = (bgIdx + 1) % bgModes.length;
+			if (lbShell) {
+				lbShell.dataset.bg = bgModes[bgIdx];
+			}
+		});
+
+		if (!('closedBy' in HTMLDialogElement.prototype)) {
+			dialog.addEventListener('click', (event) => {
+				if (event.target !== dialog) return;
+				const rect = dialog.getBoundingClientRect();
+				const inside =
+					rect.top <= event.clientY &&
+					event.clientY <= rect.top + rect.height &&
+					rect.left <= event.clientX &&
+					event.clientX <= rect.left + rect.width;
+				if (!inside) dialog.close();
+			});
+		}
+
+		let touchStartX = 0;
+		let touchStartY = 0;
+		dialog.addEventListener(
+			'touchstart',
+			(e) => {
+				const t = e.changedTouches[0];
+				if (!t) return;
+				touchStartX = t.clientX;
+				touchStartY = t.clientY;
+			},
+			{ passive: true },
+		);
+		dialog.addEventListener(
+			'touchend',
+			(e) => {
+				const t = e.changedTouches[0];
+				if (!t) return;
+				const dx = t.clientX - touchStartX;
+				const dy = t.clientY - touchStartY;
+				if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+					stepLightbox(dx < 0 ? 1 : -1);
+				}
+			},
+			{ passive: true },
+		);
+
+		const onKeyDown = (e: KeyboardEvent) => {
+			if (!dialog.open) return;
+			if (e.key === 'ArrowLeft') {
+				e.preventDefault();
+				stepLightbox(-1);
+			} else if (e.key === 'ArrowRight') {
+				e.preventDefault();
+				stepLightbox(1);
+			}
+		};
+		window.addEventListener('keydown', onKeyDown);
+
+		readParams();
+		applyFilters(false);
+
+		const rawHash = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+		if (rawHash) {
+			const matched = cards.find(
+				(c) => c.dataset.id === rawHash || c.dataset.num === rawHash,
+			);
+			if (matched?.dataset.id) {
+				openLightboxById(matched.dataset.id);
+			}
+		}
+
+		win.__refPageCleanup = () => {
+			window.removeEventListener('keydown', onKeyDown);
+		};
+	}
+
+	document.addEventListener('astro:page-load', setupRefPage);
+	document.addEventListener('astro:before-swap', () => {
+		(window as Window & { __refPageCleanup?: () => void }).__refPageCleanup?.();
+	});
+	setupRefPage();
+</script>
+
+<style>
+	.ref-page {
+		max-width: 64rem;
+		padding: clamp(1.25rem, 3.2vw, 2.35rem) clamp(0.95rem, 3.4vw, 2.5rem);
+	}
+
+	.ref-head {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+	}
+
+	.ref-title {
+		margin: 0;
+		font-size: clamp(2rem, 5.2vw, 2.65rem);
+		line-height: 1.22;
+		font-weight: 520;
+	}
+
+	.ref-thanks {
+		margin: 0;
+		font-size: 0.96rem;
+		line-height: 1.6;
+		color: var(--color-muted);
+	}
+
+	/* Palette Section */
+	.ref-palette {
+		min-width: 0;
+		max-width: 100%;
+		margin-top: 1.35rem;
+		padding-top: 0.75rem;
+		border-top: 2px solid var(--color-text);
+	}
+
+	.ref-palette__bar {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.75rem;
+		padding: 0.15rem 0;
+		list-style: none;
+		cursor: pointer;
+		user-select: none;
+	}
+
+	.ref-palette__bar::-webkit-details-marker {
+		display: none;
+	}
+
+	.ref-palette__bar-main {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.35rem 0.75rem;
+		min-width: 0;
+	}
+
+	.ref-palette__heading {
+		font-size: 1.1rem;
+		font-weight: 520;
+		line-height: 1.3;
+	}
+
+	.ref-palette__hint {
+		font-family: var(--font-ui);
+		font-size: 0.8rem;
+		color: var(--color-muted);
+	}
+
+	.ref-palette__toggle {
+		flex-shrink: 0;
+		font-family: var(--font-ui);
+		font-size: 0.78rem;
+		color: var(--color-muted);
+	}
+
+	.ref-palette__toggle::before {
+		content: '展开 ▾';
+	}
+
+	.ref-palette[open] .ref-palette__toggle::before {
+		content: '收起 ▴';
+	}
+
+	.ref-species-palettes {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.75rem;
+		min-width: 0;
+		margin-top: 0.65rem;
+	}
+
+	.ref-sp-card {
+		min-width: 0;
+		max-width: 100%;
+		box-sizing: border-box;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-card);
+		background: color-mix(in srgb, var(--color-surface-raised) 70%, var(--color-surface) 30%);
+	}
+
+	.ref-sp-card__head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+		padding: 0.55rem 0.8rem;
+		list-style: none;
+		cursor: pointer;
+		user-select: none;
+	}
+
+	.ref-sp-card__head::-webkit-details-marker {
+		display: none;
+	}
+
+	.ref-sp-card__title {
+		font-size: 0.96rem;
+		font-weight: 560;
+		line-height: 1.25;
+		color: var(--color-text);
+	}
+
+	.ref-sp-card__chevron {
+		font-family: var(--font-ui);
+		font-size: 0.75rem;
+		color: var(--color-muted);
+	}
+
+	.ref-sp-card__chevron::before {
+		content: '▾';
+	}
+
+	.ref-sp-card[open] .ref-sp-card__chevron::before {
+		content: '▴';
+	}
+
+	.ref-sp-card__content {
+		min-width: 0;
+		padding: 0 0.8rem 0.75rem;
+	}
+
+	.ref-sp-card__body-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+		gap: 0.42rem;
+		min-width: 0;
+	}
+
+	.ref-sp-card__features {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.15rem;
+		min-width: 0;
+		margin-top: 0.6rem;
+		padding-top: 0.6rem;
+		border-top: 1px dashed var(--color-border);
+	}
+
+	.ref-feature-col {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.4rem;
+		min-width: 0;
+	}
+
+	.ref-feature-part {
+		flex-shrink: 0;
+		font-family: var(--font-ui);
+		font-size: 0.78rem;
+		color: var(--color-muted);
+	}
+
+	.ref-swatches {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		min-width: 0;
+	}
+
+	.ref-swatch {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.44rem;
+		min-width: 0;
+		max-width: 100%;
+		box-sizing: border-box;
+		padding: 0.3rem 0.52rem 0.3rem 0.35rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-card);
+		background: var(--color-surface-raised);
+		color: var(--color-text);
+		text-align: left;
+		cursor: pointer;
+		touch-action: manipulation;
+		transition:
+			border-color var(--motion-gentle),
+			background var(--motion-gentle);
+	}
+
+	.ref-swatch--cell {
+		width: 100%;
+	}
+
+	.ref-swatch[data-copied='true'] {
+		border-color: var(--color-accent);
+		background: var(--color-accent-soft);
+	}
+
+	.ref-swatch__chip {
+		flex-shrink: 0;
+		width: 1.5rem;
+		height: 1.5rem;
+		border-radius: 0.25rem;
+		box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14);
+	}
+
+	.ref-swatch__meta {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		line-height: 1.24;
+	}
+
+	.ref-swatch__name {
+		display: inline-flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.22rem;
+		font-family: var(--font-ui);
+		font-size: 0.74rem;
+		color: var(--color-text);
+		overflow-wrap: anywhere;
+	}
+
+	.ref-swatch__note {
+		font-size: 0.66rem;
+		color: var(--color-muted);
+	}
+
+	.ref-swatch__hex {
+		font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+		font-size: 0.72rem;
+		color: var(--color-muted);
+		letter-spacing: 0.01em;
+	}
+
+	/* Filter Controls */
+	.ref-controls {
+		display: grid;
+		gap: 0.58rem;
+		margin-top: 1.2rem;
+		padding-top: 0.95rem;
+		border-top: 1px solid var(--color-border);
+	}
+
+	.ref-filter-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: 0.42rem 0.65rem;
+	}
+
+	.ref-filter-row--bar {
+		align-items: center;
+		justify-content: space-between;
+		padding-top: 0.15rem;
+	}
+
+	.ref-filter-label {
+		flex-shrink: 0;
+		min-width: 2.1rem;
+		line-height: 2rem;
+		font-family: var(--font-ui);
+		font-size: 0.8rem;
+		color: var(--color-muted);
+	}
+
+	.ref-chips {
+		display: flex;
+		flex-wrap: wrap;
+		flex: 1;
+		min-width: 0;
+		gap: 0.38rem;
+	}
+
+	.ref-chip {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.28rem;
+		min-height: 2rem;
+		padding: 0 0.68rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-chip);
+		background: none;
+		color: var(--color-text);
+		font-family: var(--font-ui);
+		font-size: 0.81rem;
+		cursor: pointer;
+		touch-action: manipulation;
+		transition:
+			border-color var(--motion-gentle),
+			background var(--motion-gentle),
+			color var(--motion-gentle);
+	}
+
+	.ref-chip--toggle {
+		border-style: dashed;
+		color: var(--color-muted);
+	}
+
+	.ref-chip__count {
+		font-size: 0.74rem;
+		color: var(--color-muted);
+	}
+
+	.ref-chip[aria-pressed='true'] {
+		border-color: var(--color-text);
+		background: var(--color-text);
+		color: var(--color-surface);
+	}
+
+	.ref-chip[aria-pressed='true'] .ref-chip__count {
+		color: var(--color-surface);
+		opacity: 0.82;
+	}
+
+	.ref-artist-wrap {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.65rem;
+		min-width: 0;
+	}
+
+	.ref-artist-wrap .ref-filter-label {
+		line-height: 1.2;
+	}
+
+	.ref-select {
+		min-height: 2.05rem;
+		max-width: min(62vw, 15rem);
+		padding: 0 0.65rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-card);
+		background-color: var(--color-surface-raised);
+		color: var(--color-text);
+		font-family: var(--font-ui);
+		font-size: 0.82rem;
+		cursor: pointer;
+	}
+
+	.ref-status {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.65rem;
+		font-family: var(--font-ui);
+		font-size: 0.82rem;
+		color: var(--color-muted);
+	}
+
+	.ref-reset-btn {
+		padding: 0.15rem 0.55rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-chip);
+		background: var(--color-surface-raised);
+		color: var(--color-text);
+		font-family: var(--font-ui);
+		font-size: 0.78rem;
+		cursor: pointer;
+	}
+
+	/* Sections & Grid */
+	.ref-sec {
+		margin-top: 1.5rem;
+	}
+
+	.ref-sec[hidden],
+	.ref-sp-card[hidden],
+	.ref-card[hidden],
+	.ref-chip[hidden],
+	.ref-empty[hidden],
+	.ref-reset-btn[hidden],
+	.ref-lightbox__nav[hidden] {
+		display: none !important;
+	}
+
+	.ref-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.75rem;
+		margin: 0.9rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	@media (min-width: 46rem) {
+		.ref-grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 0.95rem;
+		}
+	}
+
+	.ref-card {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-card);
+		background: var(--color-surface-raised);
+		overflow: hidden;
+		content-visibility: auto;
+		contain-intrinsic-size: auto 320px;
+		transition: border-color var(--motion-gentle);
+	}
+
+	.ref-card__stage {
+		position: relative;
+		display: block;
+		width: 100%;
+		aspect-ratio: 1 / 1.04;
+		padding: 0.45rem;
+		box-sizing: border-box;
+		background: var(--color-surface-2);
+		text-decoration: none;
+		overflow: hidden;
+		cursor: zoom-in;
+	}
+
+	:root:is(.dark) .ref-card__stage {
+		background: #33302b;
+	}
+
+	.ref-card__stage img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		border-radius: 2px;
+	}
+
+	.ref-card__foot {
+		display: flex;
+		flex-direction: column;
+		gap: 0.22rem;
+		padding: 0.46rem 0.6rem 0.5rem;
+		border-top: 1px solid var(--color-border);
+		font-family: var(--font-ui);
+		line-height: 1.35;
+	}
+
+	.ref-card__top {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.4rem;
+		min-width: 0;
+	}
+
+	.ref-card__who {
+		display: inline-flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.32rem;
+		min-width: 0;
+	}
+
+	.ref-card__num {
+		font-size: 0.73rem;
+		color: var(--color-muted);
+	}
+
+	.ref-card__artist {
+		font-size: 0.8rem;
+		font-weight: 500;
+		color: var(--color-text);
+		overflow-wrap: anywhere;
+	}
+
+	.ref-card__orig {
+		flex-shrink: 0;
+		font-size: 0.75rem;
+		color: var(--color-accent);
+		text-decoration: none;
+		white-space: nowrap;
+	}
+
+	.ref-card__tags {
+		font-size: 0.74rem;
+		color: var(--color-muted);
+		overflow-wrap: anywhere;
+	}
+
+	.ref-empty {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.75rem;
+		padding: 2.5rem 1rem;
+		font-family: var(--font-ui);
+		font-size: 0.9rem;
+		color: var(--color-muted);
+	}
+
+	.ref-empty p {
+		margin: 0;
+	}
+
+	/* Lightbox Modal Dialog */
+	.ref-lightbox {
+		margin: auto;
+		width: min(96vw, 68rem);
+		max-width: 96vw;
+		max-height: 94dvh;
+		padding: 0;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-card);
+		background: var(--color-surface);
+		color: var(--color-text);
+		box-shadow:
+			0 4px 12px rgba(var(--color-shadow-rgb), 0.14),
+			0 24px 56px -16px rgba(var(--color-shadow-rgb), 0.36);
+	}
+
+	.ref-lightbox:modal {
+		overscroll-behavior: contain;
+	}
+
+	.ref-lightbox::backdrop {
+		overflow: hidden;
+		overscroll-behavior: contain;
+		background: rgb(20 19 17 / 0.72);
+		backdrop-filter: blur(4px);
+	}
+
+	.ref-lightbox__shell {
+		display: flex;
+		flex-direction: column;
+		max-height: 94dvh;
+		box-sizing: border-box;
+	}
+
+	.ref-lightbox__bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem 0.85rem;
+		padding: 0.65rem 0.9rem;
+		border-bottom: 1px solid var(--color-border);
+		background: var(--color-surface);
+	}
+
+	.ref-lightbox__meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.3rem 0.65rem;
+		min-width: 0;
+	}
+
+	.ref-lightbox__title {
+		margin: 0;
+		font-size: 1rem;
+		font-weight: 520;
+		line-height: 1.3;
+	}
+
+	.ref-lightbox__sub {
+		font-family: var(--font-ui);
+		font-size: 0.8rem;
+		color: var(--color-muted);
+	}
+
+	.ref-lightbox__actions {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		margin-left: auto;
+	}
+
+	.ref-lightbox__btn,
+	.ref-lightbox__orig,
+	.ref-lightbox__close {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 1.95rem;
+		padding: 0 0.65rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-card);
+		background: var(--color-surface-raised);
+		color: var(--color-text);
+		font-family: var(--font-ui);
+		font-size: 0.8rem;
+		line-height: 1;
+		text-decoration: none;
+		cursor: pointer;
+		white-space: nowrap;
+	}
+
+	.ref-lightbox__orig {
+		border-color: var(--color-accent);
+		background: var(--color-accent);
+		color: var(--color-surface);
+		font-weight: 500;
+	}
+
+	.ref-lightbox__close {
+		width: 1.95rem;
+		padding: 0;
+		font-size: 1.15rem;
+		color: var(--color-muted);
+	}
+
+	.ref-lightbox__body {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 16rem;
+		height: calc(94dvh - 3.6rem);
+		max-height: calc(94dvh - 3.6rem);
+		padding: 0.75rem 2.75rem;
+		box-sizing: border-box;
+		background: #dbd5c9;
+		overflow: hidden;
+	}
+
+	:root:is(.dark) .ref-lightbox__body {
+		background: #33302b;
+	}
+
+	.ref-lightbox__shell[data-bg='light'] .ref-lightbox__body {
+		background: #f5f2eb;
+	}
+
+	.ref-lightbox__shell[data-bg='dark'] .ref-lightbox__body {
+		background: #181715;
+	}
+
+	.ref-lightbox__figure {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		height: 100%;
+		text-decoration: none;
+		cursor: alias;
+	}
+
+	.ref-lightbox__img {
+		display: block;
+		max-width: 100%;
+		max-height: 100%;
+		width: auto;
+		height: auto;
+		object-fit: contain;
+	}
+
+	.ref-lightbox__nav {
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		z-index: 2;
+		display: grid;
+		place-items: center;
+		width: 2.15rem;
+		height: 2.8rem;
+		padding: 0;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-card);
+		background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+		color: var(--color-text);
+		font-family: var(--font-ui);
+		font-size: 1.35rem;
+		line-height: 1;
+		cursor: pointer;
+	}
+
+	.ref-lightbox__nav--prev {
+		left: 0.45rem;
+	}
+
+	.ref-lightbox__nav--next {
+		right: 0.45rem;
+	}
+
+	@media (max-width: 36rem) {
+		.ref-card__foot {
+			padding: 0.4rem 0.48rem 0.45rem;
+		}
+
+		.ref-lightbox__body {
+			padding: 0.5rem 2.2rem;
+		}
+
+		.ref-lightbox__nav {
+			width: 1.85rem;
+			height: 2.4rem;
+		}
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.ref-swatch:hover,
+		.ref-chip:not([aria-pressed='true']):hover,
+		.ref-card:hover,
+		.ref-reset-btn:hover,
+		.ref-lightbox__btn:hover,
+		.ref-lightbox__close:hover,
+		.ref-lightbox__nav:hover {
+			border-color: var(--color-leather);
+		}
+
+		.ref-card__orig:hover {
+			text-decoration: underline;
+		}
+
+		.ref-lightbox__orig:hover {
+			opacity: 0.92;
+		}
+	}
+</style>

@@ -10,10 +10,10 @@ export function setupCafeFeedback() {
 	const dialog = root.querySelector<HTMLDialogElement>('dialog');
 	const form = root.querySelector<HTMLFormElement>('[data-feedback-form]');
 	const closeButton = root.querySelector<HTMLButtonElement>(
-		'[data-feedback-close]'
+		'[data-feedback-close]',
 	);
 	const submitButton = root.querySelector<HTMLButtonElement>(
-		'[data-feedback-submit]'
+		'[data-feedback-submit]',
 	);
 	const status = root.querySelector<HTMLElement>('[data-feedback-status]');
 
@@ -24,7 +24,7 @@ export function setupCafeFeedback() {
 	const controller = new AbortController();
 	const { signal } = controller;
 	const triggers = Array.from(
-		document.querySelectorAll<HTMLElement>('[data-feedback-open]')
+		document.querySelectorAll<HTMLElement>('[data-feedback-open]'),
 	);
 
 	let submitting = false;
@@ -40,7 +40,7 @@ export function setupCafeFeedback() {
 					{ opacity: 1, transform: 'translateY(0)' },
 					{ opacity: 0, transform: 'translateY(8px)' },
 				],
-				{ duration: 150, easing: 'ease-out' }
+				{ duration: 150, easing: 'ease-out' },
 			);
 			try {
 				await motion.finished;
@@ -64,7 +64,7 @@ export function setupCafeFeedback() {
 					{ opacity: 0, transform: 'translateY(10px)' },
 					{ opacity: 1, transform: 'translateY(0)' },
 				],
-				{ duration: 200, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+				{ duration: 200, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
 			);
 		}
 	};
@@ -75,7 +75,7 @@ export function setupCafeFeedback() {
 			() => {
 				open(trigger);
 			},
-			{ signal }
+			{ signal },
 		);
 	}
 
@@ -84,7 +84,7 @@ export function setupCafeFeedback() {
 		() => {
 			void close();
 		},
-		{ signal }
+		{ signal },
 	);
 
 	dialog.addEventListener(
@@ -93,7 +93,7 @@ export function setupCafeFeedback() {
 			event.preventDefault();
 			void close();
 		},
-		{ signal }
+		{ signal },
 	);
 
 	dialog.addEventListener(
@@ -110,7 +110,7 @@ export function setupCafeFeedback() {
 				void close();
 			}
 		},
-		{ signal }
+		{ signal },
 	);
 
 	form.addEventListener(
@@ -122,7 +122,7 @@ export function setupCafeFeedback() {
 				status.removeAttribute('data-state');
 			}
 		},
-		{ signal }
+		{ signal },
 	);
 
 	form.addEventListener(
@@ -140,8 +140,8 @@ export function setupCafeFeedback() {
 			const fields = new FormData(form);
 			const controls = Array.from(
 				form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
-					'input, textarea'
-				)
+					'input, textarea',
+				),
 			);
 			for (const control of controls) {
 				control.disabled = true;
@@ -189,7 +189,7 @@ export function setupCafeFeedback() {
 				submitButton.textContent = '发送';
 			}
 		},
-		{ signal }
+		{ signal },
 	);
 
 	host.__cafeFeedbackCleanup = () => {
