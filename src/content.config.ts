@@ -14,12 +14,16 @@ export type PostHideElements = (typeof hideElementValues)[number];
 const galleryCategoryValues = ['illustration', 'life', 'view'] as const;
 export type GalleryCategorySlug = (typeof galleryCategoryValues)[number];
 
+const localeValues = ['zh-cn', 'zh-tw', 'en', 'ja'] as const;
+
 const posts = defineCollection({
 	type: 'content',
 	schema: ({ image }) =>
 		z.object({
 			title: z.string(),
 			slug: z.string().optional(),
+			lang: z.enum(localeValues).optional(),
+			translationKey: z.string().optional(),
 			description: z.string().optional(),
 			image: image().optional(),
 			date: z.date().optional(),

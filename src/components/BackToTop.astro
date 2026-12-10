@@ -1,13 +1,22 @@
 ---
 import { Icon } from 'astro-icon/components';
+import { type Locale, getLocaleFromPath } from '~/i18n/config';
+import { getMessages } from '~/i18n/messages';
+
+interface Props {
+	locale?: Locale;
+}
+
+const locale = Astro.props.locale ?? getLocaleFromPath(Astro.url.pathname);
+const t = getMessages(locale);
 ---
 
 <button
 	transition:persist
 	id="back-to-top"
 	class="back-to-top hidden"
-	title="Back to top"
-	aria-label="Back to top"
+	title={t.backToTop.label}
+	aria-label={t.backToTop.label}
 >
 	<Icon name="ri:arrow-up-double-fill" class="size-8 self-center fill-current" />
 </button>

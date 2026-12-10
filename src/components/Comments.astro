@@ -1,5 +1,16 @@
+---
+import { LOCALE_META, type Locale, getLocaleFromPath } from '~/i18n/config';
+
+interface Props {
+	locale?: Locale;
+}
+
+const locale = Astro.props.locale ?? getLocaleFromPath(Astro.url.pathname);
+const giscusLang = LOCALE_META[locale].giscusLang;
+---
+
 <!-- the element will be created or not depends on parent -->
-<div class="giscus [&_main]:transition-colors"></div>
+<div class="giscus [&_main]:transition-colors" data-giscus-lang={giscusLang}></div>
 
 <!-- script below is bundled to <head> and excuted exactly once -->
 <script>
@@ -61,6 +72,10 @@
 		}
 		const giscusScript = giscusScriptTemplate.cloneNode(true) as HTMLScriptElement;
 		giscusScript.setAttribute('data-theme', giscusTheme(theme.get()));
+		const langAttr = giscusRoot.getAttribute('data-giscus-lang');
+		if (langAttr) {
+			giscusScript.setAttribute('data-lang', langAttr);
+		}
 		giscusScript.setAttribute('data-giscus-script', 'true');
 		giscusRoot.appendChild(giscusScript);
 	};

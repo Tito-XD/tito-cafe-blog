@@ -1,0 +1,272 @@
+---
+import { type FriendLink, friends } from '~/data/friends';
+import { DEFAULT_LOCALE, type Locale } from '~/i18n/config';
+import { getMessages } from '~/i18n/messages';
+import ScaffoldLayout from '~/layouts/ScaffoldLayout.astro';
+
+interface Props {
+	locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const t = getMessages(locale);
+
+const trim = (value?: string) => value?.trim() ?? '';
+
+const normalizedFriends = friends
+	.map((friend: FriendLink) => ({
+		id: trim(friend.id),
+		avatar: trim(friend.avatar),
+		bio: trim(friend.bio),
+		link: trim(friend.link),
+		group: friend.group ?? 'neighbor',
+	}))
+	.filter((friend) => friend.id || friend.avatar || friend.bio || friend.link);
+
+const neighborFriends = normalizedFriends.filter(
+	(friend) => friend.group !== 'guest',
+);
+const guestFriends = normalizedFriends.filter(
+	(friend) => friend.group === 'guest',
+);
+
+const formatHost = (rawUrl: string) => {
+	if (!rawUrl) {
+		return '';
+	}
+	try {
+		return new URL(rawUrl).hostname.replace(/^www\./, '');
+	} catch {
+		return rawUrl;
+	}
+};
+
+const groups = [
+	{ key: 'neighbor', title: t.friends.neighborsGroup, items: neighborFriends },
+	{ key: 'guest', title: t.friends.guestsGroup, items: guestFriends },
+] as const;
+---
+
+<ScaffoldLayout
+	title={t.friends.title}
+	description={t.friends.description}
+	currentNav="Friends"
+	locale={locale}
+>
+	<div class="paper-sheet paper-page friends-page">
+		<header class="subpage-head">
+			<h1 class="subpage-title">{t.friends.title}</h1>
+		</header>
+
+		<div class="friends-groups">
+			{
+				groups.map((section) => (
+					<section class="friends-sec" aria-labelledby={`sec-${section.key}`}>
+						<div class="menu-sec-head">
+							<h2 class="menu-sec-title" id={`sec-${section.key}`}>
+								<span>{section.title}</span>
+							</h2>
+							{section.items.length > 0 && (
+								<span class="menu-sec-note">{section.items.length}</span>
+							)}
+						</div>
+
+						{section.items.length > 0 ? (
+							<ul class="friends-grid">
+								{section.items.map((friend) => {
+									const host = formatHost(friend.link);
+									return (
+										<li>
+											<a
+												class="friend-item"
+												href={friend.link}
+												target="_blank"
+												rel="noopener noreferrer"
+											>
+												<span class="friend-item__avatar">
+													<span class="friend-item__initial">
+														{friend.id.slice(0, 1)}
+													</span>
+													{friend.avatar && (
+														<img
+															data-avatar-img
+															src={friend.avatar}
+															alt=""
+															loading="lazy"
+															decoding="async"
+														/>
+													)}
+												</span>
+												<span class="friend-item__body">
+													<span class="friend-item__top">
+														<span class="friend-item__name">{friend.id}</span>
+														{host && (
+															<span class="friend-item__host">{host} ↗</span>
+														)}
+													</span>
+													{friend.bio ? (
+														<span class="friend-item__bio">{friend.bio}</span>
+													) : (
+														<span class="friend-item__bio friend-item__bio--empty">
+															{host || friend.link}
+														</span>
+													)}
+												</span>
+											</a>
+										</li>
+									);
+								})}
+							</ul>
+						) : (
+							<p class="friends-empty">{t.friends.empty}</p>
+						)}
+					</section>
+				))
+			}
+		</div>
+	</div>
+</ScaffoldLayout>
+
+<style>
+	.subpage-title {
+		margin: 0;
+		font-size: clamp(2rem, 5.2vw, 2.7rem);
+		line-height: 1.25;
+		font-weight: 520;
+	}
+
+	.friends-groups {
+		display: grid;
+		gap: 2.25rem;
+		margin-top: 1.5rem;
+	}
+
+	.friends-sec {
+		min-width: 0;
+	}
+
+	.friends-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+		gap: 0.75rem;
+		margin: 0.95rem 0 0;
+		padding: 0;
+		list-style: none;
+		min-width: 0;
+	}
+
+	.friends-grid > li {
+		min-width: 0;
+	}
+
+	.friends-empty {
+		margin: 0.85rem 0 0;
+		font-family: var(--font-ui);
+		font-size: 0.86rem;
+		color: var(--color-muted);
+	}
+
+	.friend-item {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.8rem;
+		width: 100%;
+		min-width: 0;
+		max-width: 100%;
+		height: 100%;
+		box-sizing: border-box;
+		padding: 0.8rem 0.9rem;
+		border: 1px solid var(--color-border);
+		border-radius: 0.375rem;
+		background: var(--color-surface-raised);
+		color: var(--color-text);
+		text-decoration: none;
+		transition:
+			border-color var(--motion-gentle),
+			background var(--motion-gentle);
+	}
+
+	.friend-item__avatar {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		width: 2.75rem;
+		height: 2.75rem;
+		margin-top: 0.1rem;
+		border-radius: 999px;
+		overflow: hidden;
+		border: 1px solid var(--color-border);
+		background: var(--color-surface-2);
+		font-size: 1rem;
+		color: var(--color-muted);
+	}
+
+	.friend-item__avatar img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		background: var(--color-surface-2);
+		opacity: 0;
+		transition: opacity 150ms ease;
+	}
+
+	.friend-item__avatar img[data-loaded='true'] {
+		opacity: 1;
+	}
+
+	.friend-item__body {
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+		min-width: 0;
+		flex: 1;
+	}
+
+	.friend-item__top {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.5rem;
+	}
+
+	.friend-item__name {
+		font-size: 1.1rem;
+		font-weight: 520;
+		line-height: 1.35;
+		transition: color var(--motion-gentle);
+	}
+
+	.friend-item__host {
+		font-family: var(--font-ui);
+		font-size: 0.76rem;
+		color: var(--color-muted);
+		white-space: nowrap;
+	}
+
+	.friend-item__bio {
+		color: var(--color-muted);
+		font-size: 0.9rem;
+		line-height: 1.55;
+		overflow-wrap: anywhere;
+	}
+
+	.friend-item__bio--empty {
+		font-family: var(--font-ui);
+		font-size: 0.8rem;
+		opacity: 0.75;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.friend-item:hover {
+			border-color: var(--color-leather);
+		}
+
+		.friend-item:hover .friend-item__name {
+			color: var(--color-accent);
+		}
+	}
+</style>

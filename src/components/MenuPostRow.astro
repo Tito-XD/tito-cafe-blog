@@ -1,5 +1,7 @@
 ---
-import { type PostEntry, getPostRouteSlug } from '~/utils/collection';
+import { type Locale, getLocaleFromPath } from '~/i18n/config';
+import { getMessages } from '~/i18n/messages';
+import { type PostEntry, getPostHref, getPostLocale } from '~/utils/collection';
 import {
 	formatDotDate,
 	getDisplayTags,
@@ -10,10 +12,16 @@ import {
 interface Props {
 	post: PostEntry;
 	showAnnualBadge?: boolean;
+	locale?: Locale;
+	isFallback?: boolean;
 }
 
 const { post, showAnnualBadge = true } = Astro.props;
-const slug = getPostRouteSlug(post);
+const locale = Astro.props.locale ?? getLocaleFromPath(Astro.url.pathname);
+const t = getMessages(locale);
+const href = getPostHref(post);
+const postLocale = getPostLocale(post);
+const isFallback = Astro.props.isFallback ?? postLocale !== locale;
 const minutes = getPostMinutes(post);
 const annual = showAnnualBadge && isAnnualPost(post);
 const displayDate = post.data.date ?? post.data.lastmod;
@@ -25,11 +33,18 @@ const hasSub = Boolean(post.data.description || displayDate);
 <li class="menu-row" data-tags={tags.join(',')}>
 	<div class="menu-row__top">
 		<span class="menu-row__name">
-			<a href={`/posts/${slug}`}>{post.data.title}</a>
-			{annual && <span class="menu-row__badge">年度</span>}
+			<a href={href}>{post.data.title}</a>
+			{annual && <span class="menu-row__badge">{t.post.annualBadge}</span>}
+			{
+				isFallback && (
+					<span class="menu-row__badge menu-row__badge--lang">
+						{t.post.sourceLangBadge}
+					</span>
+				)
+			}
 		</span>
 		<span class="menu-row__dots" aria-hidden="true"></span>
-		<span class="menu-row__price">{minutes} 分钟</span>
+		<span class="menu-row__price">{t.post.minutes(minutes)}</span>
 	</div>
 	{
 		hasSub && (
@@ -107,6 +122,13 @@ const hasSub = Boolean(post.data.description || displayDate);
 		line-height: 1.45;
 		white-space: nowrap;
 		vertical-align: 0.12em;
+	}
+
+	.menu-row__badge--lang {
+		border-color: var(--color-border);
+		color: var(--color-muted);
+		font-size: 0.68rem;
+		letter-spacing: 0.04em;
 	}
 
 	.menu-row__dots {

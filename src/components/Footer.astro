@@ -1,5 +1,18 @@
 ---
 import { FooterDescription, Hide } from '~/config';
+import { type Locale, getLocaleFromPath } from '~/i18n/config';
+import { getMessages } from '~/i18n/messages';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+
+interface Props {
+	locale?: Locale;
+	alternatePaths?: Partial<Record<Locale, string>>;
+}
+
+const { alternatePaths } = Astro.props;
+const locale = Astro.props.locale ?? getLocaleFromPath(Astro.url.pathname);
+const t = getMessages(locale);
+const colophon = t.footer.colophon;
 ---
 
 <footer class="site-foot">
@@ -10,20 +23,31 @@ import { FooterDescription, Hide } from '~/config';
 			)
 		}
 		<span>
-			&copy; {new Date().getFullYear()} 头头咖啡屋 / Tito&apos;s Cafe ·{' '}
-			<a href="/rss.xml">RSS</a> ·{' '}
+			&copy; {new Date().getFullYear()} {t.footer.copyrightName} ·{' '}
+			<a href="/rss.xml">{t.footer.rss}</a> ·{' '}
 			<button
 				type="button"
 				class="site-foot__trigger"
 				data-feedback-open
 			>
-				说点什么
+				{t.footer.feedbackTrigger}
 			</button>
 		</span>
 	</div>
-	<p class="site-foot__colophon">
-		字体使用 <a href="https://github.com/lxgw/LxgwNeoZhiSong" target="_blank" rel="noopener">霞鹜新致宋</a>（IPA Font License 1.0）与 <a href="https://allo.joshpuckett.me" target="_blank" rel="noopener">Allo</a>（SIL OFL 1.1）
-	</p>
+	<div class="site-foot__meta">
+		<p class="site-foot__colophon">
+			{colophon.prefix}<a
+				href="https://github.com/lxgw/LxgwNeoZhiSong"
+				target="_blank"
+				rel="noopener">{colophon.cjkFontName}</a
+			>{colophon.cjkLicense}{colophon.conjunction}<a
+				href="https://allo.joshpuckett.me"
+				target="_blank"
+				rel="noopener">{colophon.latinFontName}</a
+			>{colophon.latinLicense}
+		</p>
+		<LanguageSwitcher locale={locale} alternatePaths={alternatePaths} />
+	</div>
 </footer>
 
 <style>
@@ -42,12 +66,21 @@ import { FooterDescription, Hide } from '~/config';
 		gap: 0.35rem 1.5rem;
 	}
 
+	.site-foot__meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.35rem 1.5rem;
+		margin-top: 0.5rem;
+		opacity: 0.85;
+	}
+
 	.site-foot__colophon {
-		margin: 0.5rem 0 0;
+		margin: 0;
 		font-family: var(--font-ui);
 		font-size: 0.78rem;
 		line-height: 1.6;
-		opacity: 0.85;
 	}
 
 	.site-foot a,

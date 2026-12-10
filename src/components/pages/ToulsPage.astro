@@ -1,0 +1,56 @@
+---
+import MenuToolRow from '~/components/MenuToolRow.astro';
+import { DEFAULT_LOCALE, type Locale } from '~/i18n/config';
+import { getMessages } from '~/i18n/messages';
+import { getLocalizedTools } from '~/i18n/tools';
+import ScaffoldLayout from '~/layouts/ScaffoldLayout.astro';
+
+interface Props {
+	locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const t = getMessages(locale);
+const tools = getLocalizedTools(locale);
+---
+
+<ScaffoldLayout
+	title={t.touls.title}
+	description={t.touls.description}
+	currentNav="Touls"
+	locale={locale}
+>
+	<div class="paper-sheet paper-page touls-page">
+		<header class="subpage-head">
+			<h1 class="subpage-title">{t.touls.title}</h1>
+		</header>
+
+		<section class="touls-sec" aria-label={t.touls.listAriaLabel}>
+			<ul class="touls-rows">
+				{tools.map((tool) => <MenuToolRow tool={tool} />)}
+			</ul>
+		</section>
+	</div>
+</ScaffoldLayout>
+
+<style>
+	.subpage-title {
+		margin: 0;
+		font-size: clamp(2rem, 5.2vw, 2.7rem);
+		line-height: 1.25;
+		font-weight: 520;
+	}
+
+	.touls-sec {
+		margin-top: 1.5rem;
+		padding-top: 0.35rem;
+		border-top: 2px solid var(--color-text);
+		min-width: 0;
+	}
+
+	.touls-rows {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+</style>

@@ -1,0 +1,167 @@
+---
+import {
+	LOCALES,
+	LOCALE_META,
+	LOCALE_STORAGE_KEY,
+	type Locale,
+	getLocaleFromPath,
+	localizePath,
+	stripLocalePrefix,
+} from '~/i18n/config';
+import { getMessages } from '~/i18n/messages';
+
+interface Props {
+	locale?: Locale;
+	alternatePaths?: Partial<Record<Locale, string>>;
+}
+
+const rawPath =
+	Astro.url.pathname
+		.replace(/\/index\.html$/, '/')
+		.replace(/\.html$/, '')
+		.replace(/\/+$/, '') || '/';
+const locale = Astro.props.locale ?? getLocaleFromPath(rawPath);
+const { alternatePaths } = Astro.props;
+const t = getMessages(locale);
+const basePath = stripLocalePrefix(rawPath);
+const isPostRoute = basePath.startsWith('/posts/');
+
+const options = LOCALES.map((code) => {
+	let href = alternatePaths?.[code];
+	if (!href) {
+		if (isPostRoute && code !== locale) {
+			href = localizePath('/blog', code);
+		} else {
+			href = localizePath(basePath, code);
+		}
+	}
+	return {
+		code,
+		label: LOCALE_META[code].label,
+		href,
+		active: code === locale,
+	};
+});
+---
+
+<nav
+	class="lang-inline"
+	aria-label={t.nav.languageSwitcherLabel}
+	data-lang-switch
+	data-storage-key={LOCALE_STORAGE_KEY}
+>
+	{
+		options.map((opt, idx) => (
+			<>
+				{idx > 0 && (
+					<span class="lang-inline__sep" aria-hidden="true">
+						/
+					</span>
+				)}
+				{opt.active ? (
+					<span class="lang-inline__current" aria-current="true">
+						{opt.label}
+					</span>
+				) : (
+					<a
+						href={opt.href}
+						class="lang-inline__link"
+						data-lang-choice={opt.code}
+						hreflang={LOCALE_META[opt.code].htmlLang}
+					>
+						{opt.label}
+					</a>
+				)}
+			</>
+		))
+	}
+</nav>
+
+<script>
+	function setupLanguageSwitcher() {
+		const win = window as Window & { __langSwitchCleanup?: () => void };
+		win.__langSwitchCleanup?.();
+
+		const switches = Array.from(
+			document.querySelectorAll<HTMLElement>('[data-lang-switch]'),
+		);
+		if (switches.length === 0) return;
+
+		const controller = new AbortController();
+		const { signal } = controller;
+
+		for (const el of switches) {
+			const storageKey = el.dataset.storageKey ?? 'tito-cafe-locale';
+			const links = el.querySelectorAll<HTMLAnchorElement>('[data-lang-choice]');
+			for (const link of links) {
+				link.addEventListener(
+					'click',
+					() => {
+						const choice = link.dataset.langChoice;
+						if (choice) {
+							try {
+								localStorage.setItem(storageKey, choice);
+							} catch {
+								// Storage unavailable
+							}
+						}
+					},
+					{ signal },
+				);
+			}
+		}
+
+		win.__langSwitchCleanup = () => {
+			controller.abort();
+		};
+	}
+
+	setupLanguageSwitcher();
+	document.addEventListener('astro:page-load', setupLanguageSwitcher);
+	document.addEventListener('astro:before-swap', () => {
+		(
+			window as Window & { __langSwitchCleanup?: () => void }
+		).__langSwitchCleanup?.();
+	});
+</script>
+
+<style>
+	.lang-inline {
+		display: inline-flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.2rem 0.4rem;
+		font-family: var(--font-ui);
+		font-size: 0.78rem;
+		line-height: 1.6;
+		color: var(--color-muted);
+	}
+
+	.lang-inline__sep {
+		opacity: 0.5;
+		user-select: none;
+	}
+
+	.lang-inline__current {
+		color: var(--color-text);
+		opacity: 0.85;
+	}
+
+	.lang-inline__link {
+		color: inherit;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.22em;
+		text-decoration-color: var(--color-border);
+		transition:
+			color var(--motion-gentle),
+			text-decoration-color var(--motion-gentle);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.lang-inline__link:hover {
+			color: var(--color-accent);
+			text-decoration-color: var(--color-accent);
+		}
+	}
+</style>

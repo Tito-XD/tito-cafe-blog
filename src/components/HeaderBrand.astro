@@ -1,25 +1,37 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { Hide, SiteBrand, SiteTitle } from '~/config';
+import { Hide, SiteBrand } from '~/config';
+import { type Locale, getLocaleFromPath, localizePath } from '~/i18n/config';
+import { getMessages } from '~/i18n/messages';
+
+interface Props {
+	locale?: Locale;
+}
+
+const locale = Astro.props.locale ?? getLocaleFromPath(Astro.url.pathname);
+const t = getMessages(locale);
+const homeHref = localizePath('/', locale);
 ---
 
 {
 	!Hide.includes('logo') ? (
-		<a
-			href="/"
-			aria-label={`${SiteTitle} 首页`}
-			class="site-brand"
-		>
+		<a href={homeHref} aria-label={t.site.homeAriaLabel} class="site-brand">
 			{
 				SiteBrand.variant === 'wordmark' ? (
 					<span class="site-brand__wordmark">
-						<span class="site-brand__en">{SiteBrand.enText}</span>
-						<span class="site-brand__zh">{SiteBrand.zhText}</span>
+						<span class="site-brand__en">{t.site.brandEn}</span>
+						{t.site.brandLocal && (
+							<span class="site-brand__zh">{t.site.brandLocal}</span>
+						)}
 					</span>
 				) : SiteBrand.variant === 'icon' ? (
-					<Icon name={SiteBrand.icon} title="首页" class="site-brand__icon" />
+					<Icon
+						name={SiteBrand.icon}
+						title={t.site.homeShort}
+						class="site-brand__icon"
+					/>
 				) : (
-					SiteTitle
+					t.site.title
 				)
 			}
 		</a>
@@ -57,7 +69,7 @@ import { Hide, SiteBrand, SiteTitle } from '~/config';
 	}
 
 	.site-brand__zh {
-		font-family: 'Tito Brand Zh', sans-serif;
+		font-family: 'Tito Brand Zh', 'LXGW Neo ZhiSong', serif;
 		font-size: clamp(1.06rem, 1.85vw, 1.3rem);
 		line-height: 1;
 	}

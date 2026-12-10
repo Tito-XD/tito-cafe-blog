@@ -3,6 +3,8 @@ import BackToTop from '~/components/BackToTop.astro';
 import CafeFeedback from '~/components/CafeFeedback.astro';
 import Footer from '~/components/Footer.astro';
 import Header from '~/components/Header.astro';
+import { type Locale, getLocaleFromPath } from '~/i18n/config';
+import { getMessages } from '~/i18n/messages';
 import BaseLayout from './BaseLayout.astro';
 
 interface Props {
@@ -11,13 +13,19 @@ interface Props {
 	socialImage?: string;
 	currentNav?: string;
 	noindex?: boolean;
+	locale?: Locale;
+	alternatePaths?: Partial<Record<Locale, string>>;
+	enableRootAutoRedirect?: boolean;
 }
+
+const locale = Astro.props.locale ?? getLocaleFromPath(Astro.url.pathname);
+const t = getMessages(locale);
 ---
 
-<BaseLayout {...Astro.props} bodyClass="cafe-body">
-	<a class="skip-link" href="#main-content">跳到正文</a>
+<BaseLayout {...Astro.props} locale={locale} bodyClass="cafe-body">
+	<a class="skip-link" href="#main-content">{t.site.skipToContent}</a>
 	<div class="cafe-shell">
-		<Header currentNav={Astro.props.currentNav} />
+		<Header currentNav={Astro.props.currentNav} locale={locale} />
 		<main
 			id="main-content"
 			class="cafe-main"
@@ -26,10 +34,10 @@ interface Props {
 		>
 			<slot />
 		</main>
-		<Footer />
+		<Footer locale={locale} alternatePaths={Astro.props.alternatePaths} />
 	</div>
-	<CafeFeedback />
-	<BackToTop />
+	<CafeFeedback locale={locale} />
+	<BackToTop locale={locale} />
 </BaseLayout>
 
 <style>

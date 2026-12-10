@@ -48,8 +48,9 @@ export default defineConfig({
 		pagefind(),
 		sitemap({
 			filter: (page) =>
-				!new URL(page).pathname.startsWith('/ref') &&
-				!excludeSitemapFiles.some((entry) => entry.url.href === page),
+				!/^\/(?:(?:zh-tw|en|ja)\/)?ref(?:\/|\.html|$)/.test(
+					new URL(page).pathname,
+				) && !excludeSitemapFiles.some((entry) => entry.url.href === page),
 		}),
 		compress({
 			Exclude: [(file) => /[/\\]ref[/\\]/.test(file)],

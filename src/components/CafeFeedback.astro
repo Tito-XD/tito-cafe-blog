@@ -1,4 +1,14 @@
 ---
+import { type Locale, getLocaleFromPath } from '~/i18n/config';
+import { getMessages } from '~/i18n/messages';
+
+interface Props {
+	locale?: Locale;
+}
+
+const locale = Astro.props.locale ?? getLocaleFromPath(Astro.url.pathname);
+const t = getMessages(locale);
+
 const rawPath =
 	Astro.url.pathname
 		.replace(/\/index\.html$/, '/')
@@ -13,19 +23,29 @@ try {
 }
 ---
 
-<div class="cafe-feedback" data-feedback-root data-feedback-path={normalizedPath}>
+<div
+	class="cafe-feedback"
+	data-feedback-root
+	data-feedback-path={normalizedPath}
+	data-msg-submit={t.feedback.submit}
+	data-msg-sending={t.feedback.sending}
+	data-msg-sent={t.feedback.sent}
+	data-msg-failed={t.feedback.failed}
+>
 	<dialog
 		id="cafe-feedback-dialog"
 		aria-labelledby="cafe-feedback-title"
 		class="cafe-feedback__dialog"
 	>
 		<div class="cafe-feedback__head">
-			<h2 id="cafe-feedback-title" class="cafe-feedback__title">说点什么</h2>
+			<h2 id="cafe-feedback-title" class="cafe-feedback__title">
+				{t.feedback.title}
+			</h2>
 			<button
 				type="button"
 				class="cafe-feedback__close"
 				data-feedback-close
-				aria-label="关闭"
+				aria-label={t.feedback.closeAriaLabel}
 			>
 				×
 			</button>
@@ -33,7 +53,7 @@ try {
 
 		<form class="cafe-feedback__form" data-feedback-form>
 			<label class="cafe-feedback__field">
-				<span>内容</span>
+				<span>{t.feedback.messageLabel}</span>
 				<textarea
 					name="message"
 					required
@@ -45,8 +65,8 @@ try {
 
 			<label class="cafe-feedback__field">
 				<span class="cafe-feedback__label-row">
-					<span>称呼</span>
-					<small>选填</small>
+					<span>{t.feedback.nicknameLabel}</span>
+					<small>{t.feedback.optional}</small>
 				</span>
 				<input name="nickname" maxlength="40" autocomplete="nickname" />
 			</label>
@@ -70,7 +90,7 @@ try {
 					class="cafe-feedback__submit"
 					data-feedback-submit
 				>
-					发送
+					{t.feedback.submit}
 				</button>
 			</div>
 		</form>

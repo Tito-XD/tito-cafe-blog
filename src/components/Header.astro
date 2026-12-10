@@ -1,35 +1,40 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { Hide } from '~/config';
+import { type Locale, getLocaleFromPath, localizePath } from '~/i18n/config';
+import { getMessages } from '~/i18n/messages';
 import HeaderBrand from './HeaderBrand.astro';
 import Nav from './Nav.astro';
 import ThemeToggler from './ThemeToggler.astro';
 
 interface Props {
 	currentNav?: string;
+	locale?: Locale;
 }
 
 const { currentNav } = Astro.props;
+const locale = Astro.props.locale ?? getLocaleFromPath(Astro.url.pathname);
+const t = getMessages(locale);
 ---
 
 <header class="site-top" transition:name="site-top">
-	<HeaderBrand />
-	<Nav currentNav={currentNav} />
+	<HeaderBrand locale={locale} />
+	<Nav currentNav={currentNav} locale={locale} />
 	<div class="site-top__actions">
 		{
 			!Hide.includes('search') && (
 				<a
-					href="/search"
+					href={localizePath('/search', locale)}
 					class="site-top__icon-btn"
 					aria-current={currentNav === 'Search' ? 'page' : undefined}
-					aria-label="搜索文章"
-					title="搜索"
+					aria-label={t.nav.searchAriaLabel}
+					title={t.nav.search}
 				>
 					<Icon name="ri:search-line" class="size-[1.1rem]" aria-hidden="true" />
 				</a>
 			)
 		}
-		{!Hide.includes('themeToggler') && <ThemeToggler />}
+		{!Hide.includes('themeToggler') && <ThemeToggler locale={locale} />}
 	</div>
 </header>
 

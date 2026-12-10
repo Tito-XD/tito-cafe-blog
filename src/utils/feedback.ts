@@ -21,6 +21,11 @@ export function setupCafeFeedback() {
 		return;
 	}
 
+	const msgSubmit = root.dataset.msgSubmit ?? '发送';
+	const msgSending = root.dataset.msgSending ?? '发送中…';
+	const msgSent = root.dataset.msgSent ?? '已发送。';
+	const msgFailed = root.dataset.msgFailed ?? '发送失败，请稍后重试。';
+
 	const controller = new AbortController();
 	const { signal } = controller;
 	const triggers = Array.from(
@@ -133,7 +138,7 @@ export function setupCafeFeedback() {
 
 			submitting = true;
 			submitButton.disabled = true;
-			submitButton.textContent = '发送中…';
+			submitButton.textContent = msgSending;
 			status.textContent = '';
 			status.removeAttribute('data-state');
 
@@ -166,10 +171,10 @@ export function setupCafeFeedback() {
 					error?: string;
 				};
 				if (!response.ok || !result.ok) {
-					throw new Error(result.error || '发送失败，请稍后重试。');
+					throw new Error(result.error || msgFailed);
 				}
 				status.dataset.state = 'success';
-				status.textContent = '已发送。';
+				status.textContent = msgSent;
 				form.reset();
 				id = crypto.randomUUID();
 			} catch (error) {
@@ -179,14 +184,14 @@ export function setupCafeFeedback() {
 					error instanceof Error &&
 					!['TypeError', 'TimeoutError'].includes(error.name)
 						? error.message
-						: '发送失败，请稍后重试。';
+						: msgFailed;
 			} finally {
 				submitting = false;
 				for (const control of controls) {
 					control.disabled = false;
 				}
 				submitButton.disabled = false;
-				submitButton.textContent = '发送';
+				submitButton.textContent = msgSubmit;
 			}
 		},
 		{ signal },

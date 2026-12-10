@@ -1,44 +1,55 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { DEFAULT_LOCALE, type Locale } from '~/i18n/config';
 import MarkdownLayout from '~/layouts/MarkdownLayout.astro';
 import {
 	type PostEntry,
+	getPostAlternatePaths,
+	getPostLocale,
 	getPostRouteSlug,
 	getPosts,
 	render,
 } from '~/utils/collection';
 
 export async function getStaticPaths() {
-	const allPosts = await getPosts();
-	const visibleDesc = await getPosts(false, 'desc');
+	const allPosts = (await getPosts()).filter(
+		(post) => getPostLocale(post) === DEFAULT_LOCALE,
+	);
+	const visibleDesc = (await getPosts(false, 'desc')).filter(
+		(post) => getPostLocale(post) === DEFAULT_LOCALE,
+	);
 	const visibleIndexById = new Map(
 		visibleDesc.map((entry, idx) => [entry.id, idx]),
 	);
 
-	return allPosts.map((post) => {
-		const visIdx = visibleIndexById.get(post.id);
-		const nearPosts: PostEntry[] = [];
-		if (visIdx !== undefined) {
-			if (visibleDesc[visIdx - 1]) {
-				nearPosts.push(visibleDesc[visIdx - 1]);
+	return Promise.all(
+		allPosts.map(async (post) => {
+			const visIdx = visibleIndexById.get(post.id);
+			const nearPosts: PostEntry[] = [];
+			if (visIdx !== undefined) {
+				if (visibleDesc[visIdx - 1]) {
+					nearPosts.push(visibleDesc[visIdx - 1]);
+				}
+				if (visibleDesc[visIdx + 1]) {
+					nearPosts.push(visibleDesc[visIdx + 1]);
+				}
 			}
-			if (visibleDesc[visIdx + 1]) {
-				nearPosts.push(visibleDesc[visIdx + 1]);
-			}
-		}
-		return {
-			params: { slug: getPostRouteSlug(post) },
-			props: { post, nearPosts },
-		};
-	});
+			const alternatePaths = await getPostAlternatePaths(post);
+			return {
+				params: { slug: getPostRouteSlug(post) },
+				props: { post, nearPosts, alternatePaths },
+			};
+		}),
+	);
 }
 
 type Props = {
 	post: CollectionEntry<'posts'>;
 	nearPosts: PostEntry[];
+	alternatePaths: Partial<Record<Locale, string>>;
 };
 
-const { post, nearPosts } = Astro.props;
+const { post, nearPosts, alternatePaths } = Astro.props;
 const socialImage = post.data.image?.src ?? `${Astro.url.pathname}.png`;
 const { Content, remarkPluginFrontmatter } = await render(post);
 
@@ -56,6 +67,8 @@ post.data.readingTime = remarkPluginFrontmatter.readingTime;
 	nearPosts={nearPosts}
 	socialImage={socialImage}
 	currentNav="Blog"
+	locale="zh-cn"
+	alternatePaths={alternatePaths}
 >
 	<Content />
 </MarkdownLayout>

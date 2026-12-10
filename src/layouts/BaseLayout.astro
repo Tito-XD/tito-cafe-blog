@@ -2,8 +2,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ClientRouter } from 'astro:transitions';
-import { FontConfig, SiteLanguage, SiteTitle } from '~/config';
+import { FontConfig } from '~/config';
 import { ALLO_UNICODE_RANGE, LXGW_HOME_UNICODE_RANGE } from '~/data/fontRanges';
+import {
+	LOCALE_META,
+	LOCALE_STORAGE_KEY,
+	type Locale,
+	getAlternateLinks,
+	getLocaleFromPath,
+} from '~/i18n/config';
+import { getMessages } from '~/i18n/messages';
 
 const readFontDataUri = (publicPath: string, mime: string) => {
 	const filePath = path.join(
@@ -22,6 +30,9 @@ export interface Props {
 	description?: string;
 	socialImage?: string;
 	noindex?: boolean;
+	locale?: Locale;
+	alternatePaths?: Partial<Record<Locale, string>>;
+	enableRootAutoRedirect?: boolean;
 	rootClass?:
 		| Iterable<
 				string | Record<string, boolean> | string[] | false | null | undefined
@@ -33,9 +44,38 @@ export interface Props {
 		  >
 		| string;
 }
-const { title, description, socialImage, noindex, rootClass, bodyClass } =
-	Astro.props;
+const {
+	title,
+	description,
+	socialImage,
+	noindex,
+	alternatePaths,
+	enableRootAutoRedirect = false,
+	rootClass,
+	bodyClass,
+} = Astro.props;
+const locale = Astro.props.locale ?? getLocaleFromPath(Astro.url.pathname);
+const localeMeta = LOCALE_META[locale];
+const t = getMessages(locale);
 const socialImg = new URL(socialImage ?? '/og.png', Astro.url).href;
+const normalizedPathname =
+	Astro.url.pathname
+		.replace(/\/index\.html$/, '/')
+		.replace(/\.html$/, '')
+		.replace(/\/+$/, '') || '/';
+const alternateLinks = !noindex
+	? alternatePaths
+		? Object.entries(alternatePaths)
+				.filter(([, href]) => Boolean(href))
+				.map(([code, href]) => ({
+					hreflang: LOCALE_META[code as Locale].htmlLang,
+					href: new URL(href as string, Astro.site ?? Astro.url).href,
+				}))
+		: getAlternateLinks(
+				normalizedPathname,
+				Astro.site?.href ?? Astro.url.origin,
+			)
+	: [];
 const fontFaceStyles = `
 	@font-face {
 		font-family: '${FontConfig.latinFamily}';
@@ -71,7 +111,7 @@ const fontFaceStyles = `
 `;
 ---
 
-<html lang={SiteLanguage} class:list={rootClass}>
+<html lang={localeMeta.htmlLang} data-locale={locale} class:list={rootClass}>
 	<head>
 		<meta charset="utf-8" />
 		<link rel="canonical" href={Astro.url.href} />
@@ -116,20 +156,80 @@ const fontFaceStyles = `
 				/>
 			)
 		}
-		<link rel="alternate" type="application/rss+xml" title={`${SiteTitle} RSS Feed`} href="/rss.xml" />
-		<link rel="sitemap" type="application/xml" title={`${SiteTitle} site map`} href="/sitemap-index.xml" />
+		<link rel="alternate" type="application/rss+xml" title={`${t.site.title} RSS Feed`} href="/rss.xml" />
+		<link rel="sitemap" type="application/xml" title={`${t.site.title} site map`} href="/sitemap-index.xml" />
+		{
+			alternateLinks.map((alt) => (
+				<link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+			))
+		}
 		<meta property="og:url" content={Astro.url.href} />
 		<meta property="og:title" content={title} />
 		<meta property="og:type" content="website" />
+		<meta property="og:locale" content={localeMeta.ogLocale} />
 		<meta property="og:description" content={description} />
 		<meta property="og:image" content={socialImg} />
-		<meta property="og:site_name" content={SiteTitle} />
+		<meta property="og:site_name" content={t.site.title} />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:url" content={Astro.url.href} />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={socialImg} />
 		<ClientRouter />
+
+		{
+			enableRootAutoRedirect && (
+				<script is:inline define:vars={{ storageKey: LOCALE_STORAGE_KEY }}>
+					// First-visit browser language redirect on root homepage `/` only.
+					(function () {
+						try {
+							var path = window.location.pathname;
+							if (path !== '/' && path !== '/index.html') return;
+							if (localStorage.getItem(storageKey)) return;
+							var langs =
+								Array.isArray(navigator.languages) && navigator.languages.length > 0
+									? navigator.languages
+									: [navigator.language || ''];
+							var matched = 'zh-cn';
+							for (var i = 0; i < langs.length; i++) {
+								var raw = String(langs[i] || '').toLowerCase();
+								if (!raw) continue;
+								if (
+									raw.indexOf('zh-tw') === 0 ||
+									raw.indexOf('zh-hk') === 0 ||
+									raw.indexOf('zh-mo') === 0 ||
+									raw.indexOf('zh-hant') === 0
+								) {
+									matched = 'zh-tw';
+									break;
+								}
+								if (raw === 'zh' || raw.indexOf('zh-') === 0) {
+									matched = 'zh-cn';
+									break;
+								}
+								if (raw === 'ja' || raw.indexOf('ja-') === 0) {
+									matched = 'ja';
+									break;
+								}
+								if (raw === 'en' || raw.indexOf('en-') === 0) {
+									matched = 'en';
+									break;
+								}
+							}
+							localStorage.setItem(storageKey, matched);
+							if (matched !== 'zh-cn') {
+								var target =
+									'/' +
+									matched +
+									(window.location.search || '') +
+									(window.location.hash || '');
+								window.location.replace(target);
+							}
+						} catch (_) {}
+					})();
+				</script>
+			)
+		}
 
 		<script is:inline>
 			// Blocking theme init — runs before first paint to prevent FOUC.
@@ -233,6 +333,16 @@ const fontFaceStyles = `
 					-webkit-text-size-adjust: 100%;
 				}
 
+				html[data-locale='zh-tw'] {
+					--font-menu: 'Allo', 'LXGW Neo ZhiSong', 'Songti TC', 'Noto Serif TC', 'PMingLiU', serif;
+					--font-ui: 'Allo', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
+				}
+
+				html[data-locale='ja'] {
+					--font-menu: 'Allo', 'LXGW Neo ZhiSong', 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', serif;
+					--font-ui: 'Allo', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', system-ui, sans-serif;
+				}
+
 				body {
 					position: relative;
 					min-height: 100dvh;
@@ -317,57 +427,6 @@ const fontFaceStyles = `
 						1
 					);
 					will-change: opacity, transform;
-				}
-
-				@keyframes paper-canvas-spread {
-					from {
-						opacity: 0;
-					}
-					to {
-						opacity: 1;
-					}
-				}
-
-				@keyframes paper-edge-dissolve {
-					from {
-						opacity: 1;
-						transform: scale3d(1, 1, 1);
-					}
-					to {
-						opacity: 0;
-						transform: scale3d(1.032, 1.004, 1);
-					}
-				}
-
-				@keyframes paper-edge-fade-only {
-					from {
-						opacity: 1;
-					}
-					to {
-						opacity: 0;
-					}
-				}
-
-				@supports ((animation-timeline: scroll()) and (animation-range: 0px 200px)) {
-					body::before {
-						animation: paper-canvas-spread linear both;
-						animation-timeline: scroll(root block);
-						animation-range: 0px 200px;
-					}
-
-					.paper-sheet::before {
-						animation: paper-edge-fade-only linear both;
-						animation-timeline: scroll(root block);
-						animation-range: 0px 200px;
-					}
-
-					@media (prefers-reduced-motion: no-preference) {
-						.paper-sheet::before {
-							animation: paper-edge-dissolve linear both;
-							animation-timeline: scroll(root block);
-							animation-range: 0px 200px;
-						}
-					}
 				}
 
 				@media (prefers-reduced-motion: reduce) {
@@ -558,37 +617,55 @@ const fontFaceStyles = `
 					if (link) link.media = 'all';
 				});
 
-				if (
-					typeof CSS === 'undefined' ||
-					!CSS.supports('animation-range', '0px 200px')
-				) {
-					var spreadTicking = false;
-					function syncPaperSpread() {
-						spreadTicking = false;
-						var y = window.scrollY;
-						var p = Math.max(0, Math.min(1, y / 200));
-						var h = Math.max(0, Math.min(1, y / 340));
-						var bc = Math.max(0, Math.min(1, y / 220));
-						var bp = Math.max(0, Math.min(1, y / 380));
+				if (!window.__cafeScrollSync) {
+					var scrollTicking = false;
+					var lastScrollY = -1;
+
+					function syncScrollVars(force) {
+						scrollTicking = false;
+						var rawY = window.scrollY || document.documentElement.scrollTop || 0;
+						var y = Math.max(0, rawY);
+						var clampedY = Math.min(380, y);
+						if (!force && clampedY === lastScrollY) return;
+						lastScrollY = clampedY;
+
+						var p = Math.min(1, y / 200);
+						var h = Math.min(1, y / 340);
+						var bc = Math.min(1, y / 220);
+						var bp = Math.min(1, y / 380);
+						var bf = Math.max(0, Math.min(1, (y - 220) / 160));
 						var rootStyle = document.documentElement.style;
 						rootStyle.setProperty('--paper-spread', p.toFixed(3));
 						rootStyle.setProperty('--hero-fade', h.toFixed(3));
 						rootStyle.setProperty('--bio-crop', bc.toFixed(3));
 						rootStyle.setProperty('--bio-pan', bp.toFixed(3));
+						rootStyle.setProperty('--bio-fade', bf.toFixed(3));
 					}
-					window.addEventListener(
-						'scroll',
-						function () {
-							if (!spreadTicking) {
-								spreadTicking = true;
-								requestAnimationFrame(syncPaperSpread);
-							}
-						},
-						{ passive: true },
-					);
-					syncPaperSpread();
-					document.addEventListener('astro:page-load', syncPaperSpread);
+
+					function scheduleScrollSync() {
+						if (!scrollTicking) {
+							scrollTicking = true;
+							requestAnimationFrame(function () {
+								syncScrollVars(false);
+							});
+						}
+					}
+
+					function forceScrollSync() {
+						lastScrollY = -1;
+						syncScrollVars(true);
+					}
+
+					window.__cafeScrollSync = forceScrollSync;
+					window.addEventListener('scroll', scheduleScrollSync, {
+						passive: true,
+					});
+					window.addEventListener('resize', forceScrollSync, { passive: true });
+					window.addEventListener('pageshow', forceScrollSync);
+					document.addEventListener('astro:after-swap', forceScrollSync);
+					document.addEventListener('astro:page-load', forceScrollSync);
 				}
+				window.__cafeScrollSync();
 			})();
 		</script>
 	</body>

@@ -1,0 +1,36 @@
+---
+import Search from 'astro-pagefind/components/Search';
+import { DEFAULT_LOCALE, type Locale } from '~/i18n/config';
+import { getMessages } from '~/i18n/messages';
+import ScaffoldLayout from '~/layouts/ScaffoldLayout.astro';
+
+interface Props {
+	locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const t = getMessages(locale);
+---
+
+<ScaffoldLayout
+	title={t.search.title}
+	description={t.search.description}
+	currentNav="Search"
+	locale={locale}
+>
+	<div class="paper-sheet paper-page search-page">
+		<h1 class="search-title">{t.search.title}</h1>
+		<div class="search-box">
+			<Search id="searcher" />
+		</div>
+	</div>
+</ScaffoldLayout>
+
+<style>
+	.search-title {
+		margin: 0 0 1.25rem;
+		font-size: clamp(2rem, 5.5vw, 2.75rem);
+		line-height: 1.25;
+		font-weight: 520;
+	}
+</style>

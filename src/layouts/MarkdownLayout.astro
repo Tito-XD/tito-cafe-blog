@@ -4,6 +4,8 @@ import Comments from '~/components/Comments.astro';
 import MenuPostRow from '~/components/MenuPostRow.astro';
 import { Hide, type HideElements } from '~/config';
 import type { PostHideElements } from '~/content.config';
+import { type Locale, getLocaleFromPath, localizePath } from '~/i18n/config';
+import { getMessages } from '~/i18n/messages';
 import type { PostEntry } from '~/utils/collection';
 import { formatDotDate, getDisplayTags } from '~/utils/readingTime';
 import ScaffoldLayout from './ScaffoldLayout.astro';
@@ -13,6 +15,8 @@ type Props = CollectionEntry<'posts'>['data'] & {
 	currentNav?: string;
 	socialImage?: string;
 	nearPosts?: PostEntry[];
+	locale?: Locale;
+	alternatePaths?: Partial<Record<Locale, string>>;
 };
 
 const {
@@ -23,7 +27,10 @@ const {
 	readingTime,
 	hide,
 	nearPosts = [],
+	alternatePaths,
 } = Astro.props;
+const locale = Astro.props.locale ?? getLocaleFromPath(Astro.url.pathname);
+const t = getMessages(locale);
 
 const show = (key: string) =>
 	!(
@@ -38,13 +45,17 @@ const showLastmod = Boolean(
 	lastmod && show('lastmod') && lastmodStr && lastmodStr !== dateStr,
 );
 const showReadingTime = Boolean(readingTime && show('readingTime'));
+const readingMinutes = readingTime
+	? Math.max(1, Math.round(readingTime.minutes))
+	: 0;
 const displayTags = show('tags') ? getDisplayTags(tags) : [];
+const blogHref = localizePath('/blog', locale);
 ---
 
-<ScaffoldLayout {...Astro.props}>
+<ScaffoldLayout {...Astro.props} locale={locale} alternatePaths={alternatePaths}>
 	<article class="paper-sheet paper-page post-page">
 		<p class="post-back">
-			<a href="/blog">← 全部文章</a>
+			<a href={blogHref}>{t.post.backToPosts}</a>
 		</p>
 
 		{title && show('title') && <h1 class="post-title">{title}</h1>}
@@ -56,13 +67,12 @@ const displayTags = show('tags') ? getDisplayTags(tags) : [];
 						<time datetime={date.toISOString()}>{dateStr}</time>
 					)}
 					{showLastmod && lastmod && (
-						<span>
-							（更新于{' '}
-							<time datetime={lastmod.toISOString()}>{lastmodStr}</time>）
-						</span>
+						<span>{t.post.formatUpdated(lastmodStr)}</span>
 					)}
 					{showDate && showReadingTime && ' · '}
-					{showReadingTime && readingTime && <span>{readingTime.text}</span>}
+					{showReadingTime && readingMinutes > 0 && (
+						<span>{t.post.minutes(readingMinutes)}</span>
+					)}
 				</p>
 			)
 		}
@@ -73,10 +83,10 @@ const displayTags = show('tags') ? getDisplayTags(tags) : [];
 
 		{
 			displayTags.length > 0 && (
-				<ul class="post-tags" aria-label="文章标签">
+				<ul class="post-tags" aria-label={t.post.tagsAriaLabel}>
 					{displayTags.map((tag) => (
 						<li>
-							<a href={`/blog?tag=${encodeURIComponent(tag)}`}>#{tag}</a>
+							<a href={`${blogHref}?tag=${encodeURIComponent(tag)}`}>#{tag}</a>
 						</li>
 					))}
 				</ul>
@@ -88,12 +98,12 @@ const displayTags = show('tags') ? getDisplayTags(tags) : [];
 				<section class="post-near" aria-labelledby="near-posts-h">
 					<div class="menu-sec-head">
 						<h2 class="menu-sec-title" id="near-posts-h">
-							<span>接着看</span>
+							<span>{t.post.readNext}</span>
 						</h2>
 					</div>
 					<ul class="post-near__rows">
 						{nearPosts.map((near) => (
-							<MenuPostRow post={near} />
+							<MenuPostRow post={near} locale={locale} />
 						))}
 					</ul>
 				</section>
@@ -103,7 +113,7 @@ const displayTags = show('tags') ? getDisplayTags(tags) : [];
 		{
 			show('comments') && (
 				<div class="post-comments">
-					<Comments />
+					<Comments locale={locale} />
 				</div>
 			)
 		}

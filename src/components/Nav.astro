@@ -1,18 +1,29 @@
 ---
+import { type Locale, getLocaleFromPath, localizePath } from '~/i18n/config';
+import { getMessages } from '~/i18n/messages';
+
 interface Props {
 	currentNav?: string;
+	locale?: Locale;
 }
+
 const { currentNav } = Astro.props;
+const locale = Astro.props.locale ?? getLocaleFromPath(Astro.url.pathname);
+const t = getMessages(locale);
 
 const navs = [
-	{ key: 'Blog', label: '文章', href: '/blog' },
-	{ key: 'Touls', label: 'Touls', href: '/touls' },
-	{ key: 'Friends', label: '邻座', href: '/friends' },
-	{ key: 'About', label: '关于', href: '/about' },
+	{ key: 'Blog', label: t.nav.blog, href: localizePath('/blog', locale) },
+	{ key: 'Touls', label: t.nav.touls, href: localizePath('/touls', locale) },
+	{
+		key: 'Friends',
+		label: t.nav.friends,
+		href: localizePath('/friends', locale),
+	},
+	{ key: 'About', label: t.nav.about, href: localizePath('/about', locale) },
 ];
 ---
 
-<nav class="site-nav" aria-label="主导航">
+<nav class="site-nav" aria-label={t.nav.ariaLabel}>
 	<ul class="site-nav__list">
 		{
 			navs.map((nav) => (

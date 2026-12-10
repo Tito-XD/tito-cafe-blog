@@ -1,0 +1,19 @@
+---
+import BlogPage from '~/components/pages/BlogPage.astro';
+import { NON_DEFAULT_LOCALES, type NonDefaultLocale } from '~/i18n/config';
+
+export function getStaticPaths() {
+	return NON_DEFAULT_LOCALES.map((locale) => ({
+		params: { locale },
+		props: { locale },
+	}));
+}
+
+interface Props {
+	locale: NonDefaultLocale;
+}
+
+const { locale } = Astro.props;
+---
+
+<BlogPage locale={locale} />

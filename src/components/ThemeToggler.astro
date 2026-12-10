@@ -1,13 +1,26 @@
 ---
+import { type Locale, getLocaleFromPath } from '~/i18n/config';
+import { getMessages } from '~/i18n/messages';
+
+interface Props {
+	locale?: Locale;
+}
+
+const locale = Astro.props.locale ?? getLocaleFromPath(Astro.url.pathname);
+const t = getMessages(locale);
 ---
 
 <button
 	type="button"
 	data-theme-toggle
 	class="lamp-btn forced-colors:hidden"
-	aria-label="关灯（切换到深色模式）"
-	title="关灯"
+	aria-label={t.theme.darkAriaLabel}
+	title={t.theme.darkTitle}
 	data-theme="light"
+	data-light-title={t.theme.lightTitle}
+	data-light-aria={t.theme.lightAriaLabel}
+	data-dark-title={t.theme.darkTitle}
+	data-dark-aria={t.theme.darkAriaLabel}
 >
 	<!-- Lit cafe pendant lamp (shown in light mode) -->
 	<svg
@@ -132,11 +145,14 @@
 				continue;
 			}
 			button.setAttribute('data-theme', resolvedTheme);
-			const shortTitle = resolvedTheme === 'dark' ? '开灯' : '关灯';
+			const shortTitle =
+				resolvedTheme === 'dark'
+					? (button.dataset.lightTitle ?? '开灯')
+					: (button.dataset.darkTitle ?? '关灯');
 			const ariaLabel =
 				resolvedTheme === 'dark'
-					? '开灯（切换到浅色模式）'
-					: '关灯（切换到深色模式）';
+					? (button.dataset.lightAria ?? '开灯（切换到浅色模式）')
+					: (button.dataset.darkAria ?? '关灯（切换到深色模式）');
 			button.setAttribute('aria-label', ariaLabel);
 			button.setAttribute('title', shortTitle);
 		}
