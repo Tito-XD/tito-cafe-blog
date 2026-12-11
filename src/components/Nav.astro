@@ -65,7 +65,7 @@ const navs = [
 		position: relative;
 		display: inline-flex;
 		align-items: center;
-		min-height: 2.5rem;
+		min-height: 2.15rem;
 		color: var(--color-text);
 		text-decoration: none;
 		font-size: 1.0625rem;
@@ -76,7 +76,7 @@ const navs = [
 		position: absolute;
 		left: 0;
 		right: 0;
-		bottom: 0.36rem;
+		bottom: 0.24rem;
 		height: 2px;
 		border-radius: 1px;
 		background-color: var(--color-leather);
@@ -92,6 +92,14 @@ const navs = [
 	@media (min-width: 48rem) {
 		.site-nav__list {
 			gap: 0 1.85rem;
+		}
+
+		.site-nav__link {
+			min-height: 2.5rem;
+		}
+
+		.site-nav__indicator {
+			bottom: 0.36rem;
 		}
 	}
 </style>

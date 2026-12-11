@@ -438,8 +438,14 @@ const fontFaceStyles = `
 				.paper-page {
 					width: 100%;
 					max-width: 46rem;
-					margin: 0.75rem auto 2rem;
-					padding: clamp(1.35rem, 4vw, 2.75rem) clamp(1rem, 4.5vw, 3rem);
+					margin: 0.3rem auto 2rem;
+					padding: clamp(1.2rem, 4vw, 2.75rem) clamp(1rem, 4.5vw, 3rem);
+				}
+
+				@media (min-width: 44rem) {
+					.paper-page {
+						margin-top: 0.75rem;
+					}
 				}
 
 				/* Shared menu typography primitives */
@@ -621,23 +627,26 @@ const fontFaceStyles = `
 					var scrollTicking = false;
 					var lastScrollY = -1;
 
+					function smoothstep(t) {
+						var c = Math.max(0, Math.min(1, t));
+						return c * c * (3 - 2 * c);
+					}
+
 					function syncScrollVars(force) {
 						scrollTicking = false;
 						var rawY = window.scrollY || document.documentElement.scrollTop || 0;
 						var y = Math.max(0, rawY);
-						var clampedY = Math.min(380, y);
+						var clampedY = Math.min(440, y);
 						if (!force && clampedY === lastScrollY) return;
 						lastScrollY = clampedY;
 
-						var p = Math.min(1, y / 200);
-						var h = Math.min(1, y / 340);
-						var bc = Math.min(1, y / 220);
-						var bp = Math.min(1, y / 380);
-						var bf = Math.max(0, Math.min(1, (y - 220) / 160));
+						var p = smoothstep(y / 210);
+						var h = smoothstep(y / 340);
+						var bp = smoothstep((y - 50) / 360);
+						var bf = smoothstep((y - 230) / 190);
 						var rootStyle = document.documentElement.style;
 						rootStyle.setProperty('--paper-spread', p.toFixed(3));
 						rootStyle.setProperty('--hero-fade', h.toFixed(3));
-						rootStyle.setProperty('--bio-crop', bc.toFixed(3));
 						rootStyle.setProperty('--bio-pan', bp.toFixed(3));
 						rootStyle.setProperty('--bio-fade', bf.toFixed(3));
 					}

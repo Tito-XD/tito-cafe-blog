@@ -17,37 +17,200 @@ const locale = Astro.props.locale ?? getLocaleFromPath(Astro.url.pathname);
 const t = getMessages(locale);
 ---
 
-<header class="site-top" transition:name="site-top">
-	<HeaderBrand locale={locale} />
-	<Nav currentNav={currentNav} locale={locale} />
-	<div class="site-top__actions">
-		{
-			!Hide.includes('search') && (
-				<a
-					href={localizePath('/search', locale)}
-					class="site-top__icon-btn"
-					aria-current={currentNav === 'Search' ? 'page' : undefined}
-					aria-label={t.nav.searchAriaLabel}
-					title={t.nav.search}
-				>
-					<Icon name="ri:search-line" class="size-[1.1rem]" aria-hidden="true" />
-				</a>
-			)
-		}
-		{!Hide.includes('themeToggler') && <ThemeToggler locale={locale} />}
-	</div>
-</header>
+<div class="site-top-slot" data-header-slot>
+	<header class="site-top" data-site-header transition:name="site-top">
+		<div class="site-top__inner">
+			<HeaderBrand locale={locale} />
+			<Nav currentNav={currentNav} locale={locale} />
+			<div class="site-top__actions">
+				{
+					!Hide.includes('search') && (
+						<a
+							href={localizePath('/search', locale)}
+							class="site-top__icon-btn"
+							aria-current={currentNav === 'Search' ? 'page' : undefined}
+							aria-label={t.nav.searchAriaLabel}
+							title={t.nav.search}
+						>
+							<Icon
+								name="ri:search-line"
+								class="size-[1.1rem]"
+								aria-hidden="true"
+							/>
+						</a>
+					)
+				}
+				{!Hide.includes('themeToggler') && <ThemeToggler locale={locale} />}
+			</div>
+		</div>
+	</header>
+</div>
+
+<script>
+	function setupMobileSmartHeader() {
+		const win = window as Window & { __mobileHeaderCleanup?: () => void };
+		win.__mobileHeaderCleanup?.();
+
+		const slot = document.querySelector<HTMLElement>('[data-header-slot]');
+		const header = document.querySelector<HTMLElement>('[data-site-header]');
+		if (!slot || !header) return;
+
+		const mq = window.matchMedia('(max-width: 47.99rem)');
+		const controller = new AbortController();
+		const { signal } = controller;
+
+		let baseHeight = 0;
+		let isFloating = false;
+		let isRevealed = false;
+		let lastY = Math.max(0, window.scrollY);
+		let upAccum = 0;
+		let downAccum = 0;
+		let ticking = false;
+
+		const measureBaseHeight = () => {
+			if (!isFloating) {
+				baseHeight = header.offsetHeight;
+			}
+		};
+
+		const resetToInFlow = () => {
+			if (!isFloating && !isRevealed) return;
+			isFloating = false;
+			isRevealed = false;
+			upAccum = 0;
+			downAccum = 0;
+			delete header.dataset.floating;
+			delete header.dataset.revealed;
+			slot.style.minHeight = '';
+			measureBaseHeight();
+		};
+
+		const enterFloating = (revealed: boolean) => {
+			if (!baseHeight) measureBaseHeight();
+			slot.style.minHeight = `${baseHeight}px`;
+			if (!isFloating) {
+				isFloating = true;
+				header.dataset.floating = 'true';
+				// Force initial hidden transform before sliding in if revealing immediately
+				if (revealed) {
+					void header.offsetHeight;
+				}
+			}
+			if (isRevealed !== revealed) {
+				isRevealed = revealed;
+				header.dataset.revealed = revealed ? 'true' : 'false';
+			}
+		};
+
+		const update = () => {
+			ticking = false;
+			if (!mq.matches) {
+				resetToInFlow();
+				return;
+			}
+
+			const y = Math.max(0, window.scrollY);
+			const maxY = Math.max(
+				0,
+				document.documentElement.scrollHeight - window.innerHeight,
+			);
+			const dy = y - lastY;
+			lastY = y;
+
+			if (!baseHeight) measureBaseHeight();
+			const floatThreshold = Math.max(96, baseHeight + 32);
+
+			// Back at very top: return cleanly to normal in-flow header (zero jump)
+			if (y <= 6) {
+				resetToInFlow();
+				return;
+			}
+
+			// Ignore iOS bottom rubber-band bounce so bouncing at bottom doesn't pop the header open
+			if (maxY > 0 && y >= maxY - 4 && dy < 0) {
+				return;
+			}
+
+			if (y < floatThreshold) {
+				if (isFloating && isRevealed && dy < 0) {
+					// Keep smooth continuity while scrolling all the way back to top
+					return;
+				}
+				if (dy > 0) {
+					resetToInFlow();
+				}
+				return;
+			}
+
+			if (dy < 0) {
+				upAccum += -dy;
+				downAccum = 0;
+				if (!isRevealed && upAccum >= 26) {
+					enterFloating(true);
+				}
+			} else if (dy > 0) {
+				downAccum += dy;
+				upAccum = 0;
+				if (!isFloating) {
+					enterFloating(false);
+				} else if (isRevealed && downAccum >= 10) {
+					enterFloating(false);
+				}
+			}
+		};
+
+		const onScroll = () => {
+			if (!ticking) {
+				ticking = true;
+				window.requestAnimationFrame(update);
+			}
+		};
+
+		const onResize = () => {
+			if (!mq.matches) {
+				resetToInFlow();
+			} else if (!isFloating) {
+				measureBaseHeight();
+			}
+		};
+
+		measureBaseHeight();
+		window.addEventListener('scroll', onScroll, { passive: true, signal });
+		window.addEventListener('resize', onResize, { passive: true, signal });
+		mq.addEventListener('change', onResize, { signal });
+
+		win.__mobileHeaderCleanup = () => {
+			controller.abort();
+		};
+	}
+
+	setupMobileSmartHeader();
+	document.addEventListener('astro:page-load', setupMobileSmartHeader);
+	document.addEventListener('astro:before-swap', () => {
+		(
+			window as Window & { __mobileHeaderCleanup?: () => void }
+		).__mobileHeaderCleanup?.();
+	});
+</script>
 
 <style>
+	.site-top-slot {
+		width: 100%;
+	}
+
 	.site-top {
+		width: 100%;
+	}
+
+	.site-top__inner {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) auto;
 		align-items: center;
-		gap: 0.35rem 1rem;
-		padding-block: max(1rem, env(safe-area-inset-top)) 0.75rem;
+		gap: 0.12rem 0.75rem;
+		padding-block: max(0.65rem, env(safe-area-inset-top)) 0.35rem;
 	}
 
-	.site-top :global(.site-nav) {
+	.site-top__inner :global(.site-nav) {
 		grid-column: 1 / -1;
 	}
 
@@ -80,6 +243,70 @@ const t = getMessages(locale);
 		color: var(--color-leather-ink);
 	}
 
+	/* Mobile smart floating header (scroll down hides, scroll up glides in smoothly) */
+	@media (max-width: 47.99rem) {
+		.site-top[data-floating='true'] {
+			position: fixed;
+			top: 0;
+			left: 0;
+			right: 0;
+			z-index: 35;
+			background-color: var(--color-surface-raised);
+			background-image: var(--paper-grain);
+			border-bottom: 1px solid var(--color-border);
+			box-shadow:
+				0 1px 2px rgba(var(--color-shadow-rgb), 0.05),
+				0 10px 24px -16px rgba(var(--color-shadow-rgb), 0.22);
+			transform: translate3d(0, -108%, 0);
+			opacity: 0;
+			pointer-events: none;
+			transition:
+				transform 280ms cubic-bezier(0.4, 0, 0.2, 1),
+				opacity 220ms ease;
+			will-change: transform, opacity;
+		}
+
+		.site-top[data-floating='true'][data-revealed='true'] {
+			transform: translate3d(0, 0, 0);
+			opacity: 1;
+			pointer-events: auto;
+			transition:
+				transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+				opacity 260ms ease;
+		}
+
+		.site-top[data-floating='true'] .site-top__inner {
+			max-width: 64rem;
+			margin-inline: auto;
+			padding: max(0.5rem, env(safe-area-inset-top))
+				max(0.9rem, env(safe-area-inset-right)) 0.3rem
+				max(0.9rem, env(safe-area-inset-left));
+			gap: 0.04rem 0.75rem;
+		}
+
+		.site-top[data-floating='true'] :global(.site-brand__zh) {
+			display: none;
+		}
+
+		.site-top[data-floating='true'] :global(.site-brand__en) {
+			font-size: 1.32rem;
+		}
+
+		.site-top[data-floating='true'] .site-top__icon-btn,
+		.site-top[data-floating='true'] :global(.lamp-btn) {
+			width: 2.05rem;
+			height: 2.05rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.site-top[data-floating='true'],
+		.site-top[data-floating='true'][data-revealed='true'] {
+			transition: opacity 150ms ease;
+			transform: translate3d(0, 0, 0);
+		}
+	}
+
 	@media (hover: hover) and (pointer: fine) {
 		.site-top__icon-btn:hover {
 			border-color: var(--color-leather);
@@ -88,13 +315,13 @@ const t = getMessages(locale);
 	}
 
 	@media (min-width: 48rem) {
-		.site-top {
+		.site-top__inner {
 			grid-template-columns: auto 1fr auto;
 			gap: 0.35rem 1.5rem;
 			padding-block: 1.5rem 1rem;
 		}
 
-		.site-top :global(.site-nav) {
+		.site-top__inner :global(.site-nav) {
 			grid-row: 1;
 			grid-column: 2;
 			justify-self: end;
