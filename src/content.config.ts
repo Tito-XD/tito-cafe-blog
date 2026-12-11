@@ -1,4 +1,5 @@
 import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const hideElementValues = [
@@ -17,7 +18,11 @@ export type GalleryCategorySlug = (typeof galleryCategoryValues)[number];
 const localeValues = ['zh-cn', 'zh-tw', 'en', 'ja'] as const;
 
 const posts = defineCollection({
-	type: 'content',
+	loader: glob({
+		pattern: '**/*.{md,mdx}',
+		base: './src/content/posts',
+		generateId: ({ entry }) => entry.replace(/\.[^.]+$/, ''),
+	}),
 	schema: ({ image }) =>
 		z.object({
 			title: z.string(),
@@ -29,7 +34,9 @@ const posts = defineCollection({
 			date: z.date().optional(),
 			lastmod: z.date().optional(),
 			hidden: z.boolean().optional(),
-			tags: z.array(z.string()).optional(),
+			tags: z
+				.array(z.union([z.string(), z.number()]).transform(String))
+				.optional(),
 			readingTime: z
 				.object({
 					text: z.string(),
@@ -43,7 +50,10 @@ const posts = defineCollection({
 });
 
 const gallery = defineCollection({
-	type: 'content',
+	loader: glob({
+		pattern: '**/*.{md,mdx}',
+		base: './src/content/gallery',
+	}),
 	schema: ({ image }) =>
 		z.object({
 			title: z.string(),

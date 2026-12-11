@@ -10,7 +10,7 @@ export interface LocalizedPostItem {
 }
 
 export function getPostRouteSlug(post: PostEntry) {
-	return post.data.slug ?? post.id;
+	return post.data.slug ?? post.id.replace(/^(?:zh-tw|en|ja)\//, '');
 }
 
 export function getPostLocale(post: PostEntry): Locale {

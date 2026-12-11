@@ -44,38 +44,38 @@ const options = LOCALES.map((code) => {
 });
 ---
 
-<nav
-	class="lang-inline"
-	aria-label={t.nav.languageSwitcherLabel}
+<details
+	class="lang-pop"
 	data-lang-switch
 	data-storage-key={LOCALE_STORAGE_KEY}
 >
-	{
-		options.map((opt, idx) => (
-			<>
-				{idx > 0 && (
-					<span class="lang-inline__sep" aria-hidden="true">
-						/
-					</span>
-				)}
-				{opt.active ? (
-					<span class="lang-inline__current" aria-current="true">
-						{opt.label}
-					</span>
-				) : (
+	<summary
+		class="lang-pop__trigger"
+		aria-label={t.nav.languageSwitcherLabel}
+		title={t.nav.languageSwitcherLabel}
+	>
+		<span>{LOCALE_META[locale].label}</span>
+		<span class="lang-pop__caret" aria-hidden="true">▾</span>
+	</summary>
+	<ul class="lang-pop__menu" role="list">
+		{
+			options.map((opt) => (
+				<li>
 					<a
 						href={opt.href}
-						class="lang-inline__link"
+						class="lang-pop__item"
 						data-lang-choice={opt.code}
+						aria-current={opt.active ? 'true' : undefined}
 						hreflang={LOCALE_META[opt.code].htmlLang}
 					>
-						{opt.label}
+						<span>{opt.label}</span>
+						{opt.active && <span class="lang-pop__dot" aria-hidden="true" />}
 					</a>
-				)}
-			</>
-		))
-	}
-</nav>
+				</li>
+			))
+		}
+	</ul>
+</details>
 
 <script>
 	function setupLanguageSwitcher() {
@@ -83,15 +83,31 @@ const options = LOCALES.map((code) => {
 		win.__langSwitchCleanup?.();
 
 		const switches = Array.from(
-			document.querySelectorAll<HTMLElement>('[data-lang-switch]'),
+			document.querySelectorAll<HTMLDetailsElement>('[data-lang-switch]'),
 		);
 		if (switches.length === 0) return;
 
 		const controller = new AbortController();
 		const { signal } = controller;
 
+		const closeAll = (except?: HTMLDetailsElement) => {
+			for (const el of switches) {
+				if (el !== except && el.open) {
+					el.open = false;
+				}
+			}
+		};
+
 		for (const el of switches) {
 			const storageKey = el.dataset.storageKey ?? 'tito-cafe-locale';
+			el.addEventListener(
+				'toggle',
+				() => {
+					if (el.open) closeAll(el);
+				},
+				{ signal },
+			);
+
 			const links = el.querySelectorAll<HTMLAnchorElement>('[data-lang-choice]');
 			for (const link of links) {
 				link.addEventListener(
@@ -105,11 +121,36 @@ const options = LOCALES.map((code) => {
 								// Storage unavailable
 							}
 						}
+						el.open = false;
 					},
 					{ signal },
 				);
 			}
 		}
+
+		document.addEventListener(
+			'click',
+			(event) => {
+				const target = event.target;
+				if (!(target instanceof Node)) return;
+				for (const el of switches) {
+					if (el.open && !el.contains(target)) {
+						el.open = false;
+					}
+				}
+			},
+			{ signal },
+		);
+
+		document.addEventListener(
+			'keydown',
+			(event) => {
+				if (event.key === 'Escape') {
+					closeAll();
+				}
+			},
+			{ signal },
+		);
 
 		win.__langSwitchCleanup = () => {
 			controller.abort();
@@ -126,29 +167,28 @@ const options = LOCALES.map((code) => {
 </script>
 
 <style>
-	.lang-inline {
-		display: inline-flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		gap: 0.2rem 0.4rem;
+	.lang-pop {
+		position: relative;
+		display: inline-block;
 		font-family: var(--font-ui);
 		font-size: 0.78rem;
 		line-height: 1.6;
 		color: var(--color-muted);
 	}
 
-	.lang-inline__sep {
-		opacity: 0.5;
-		user-select: none;
-	}
-
-	.lang-inline__current {
-		color: var(--color-text);
-		opacity: 0.85;
-	}
-
-	.lang-inline__link {
+	.lang-pop__trigger {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 0.22rem;
+		padding: 0;
+		border: 0;
+		background: transparent;
 		color: inherit;
+		font: inherit;
+		list-style: none;
+		cursor: pointer;
+		user-select: none;
+		-webkit-user-select: none;
 		text-decoration: underline;
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.22em;
@@ -158,10 +198,93 @@ const options = LOCALES.map((code) => {
 			text-decoration-color var(--motion-gentle);
 	}
 
+	.lang-pop__trigger::-webkit-details-marker {
+		display: none;
+	}
+
+	.lang-pop__caret {
+		display: inline-block;
+		font-size: 0.72em;
+		text-decoration: none;
+		opacity: 0.75;
+		transition: transform var(--motion-gentle);
+	}
+
+	.lang-pop[open] .lang-pop__caret {
+		transform: rotate(180deg);
+	}
+
+	.lang-pop[open] .lang-pop__trigger {
+		color: var(--color-accent);
+		text-decoration-color: var(--color-accent);
+	}
+
+	.lang-pop__menu {
+		position: absolute;
+		bottom: calc(100% + 0.45rem);
+		right: 0;
+		z-index: 40;
+		min-width: 7.4rem;
+		margin: 0;
+		padding: 0.3rem;
+		list-style: none;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-card);
+		background-color: var(--color-surface-raised);
+		background-image: var(--paper-grain);
+		box-shadow:
+			0 2px 6px rgba(var(--color-shadow-rgb), 0.07),
+			0 14px 28px -12px rgba(var(--color-shadow-rgb), 0.22);
+	}
+
+	@media (max-width: 40rem) {
+		.lang-pop__menu {
+			left: 0;
+			right: auto;
+		}
+	}
+
+	.lang-pop__item {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.6rem;
+		padding: 0.42rem 0.62rem;
+		border-radius: 0.28rem;
+		color: var(--color-text);
+		font-family: var(--font-ui);
+		font-size: 0.84rem;
+		line-height: 1.3;
+		text-decoration: none !important;
+		white-space: nowrap;
+		transition:
+			background-color var(--motion-gentle),
+			color var(--motion-gentle);
+	}
+
+	.lang-pop__item[aria-current='true'] {
+		color: var(--color-leather-ink);
+		font-weight: 560;
+		background: color-mix(in srgb, var(--color-surface-2) 70%, transparent);
+	}
+
+	.lang-pop__dot {
+		width: 0.36rem;
+		height: 0.36rem;
+		border-radius: 999px;
+		background: var(--color-leather);
+		flex-shrink: 0;
+	}
+
 	@media (hover: hover) and (pointer: fine) {
-		.lang-inline__link:hover {
+		.lang-pop__trigger:hover {
 			color: var(--color-accent);
 			text-decoration-color: var(--color-accent);
+		}
+
+		.lang-pop__item:hover {
+			background: var(--color-surface-2);
+			color: var(--color-accent);
 		}
 	}
 </style>
