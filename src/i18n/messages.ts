@@ -553,7 +553,7 @@ export const messages: Record<Locale, SiteMessages> = {
 			greeting: {
 				headingLine1: 'Winter is here,',
 				headingLine2: 'has it snowed yet?',
-				intro: "I'm Tito_XD, the shopkeeper here — feel free to call me Tito.",
+				intro: "I'm Tito_XD, your host here — feel free to call me Tito.",
 				snowLine:
 					'If you opened the door to a wide blanket of snow, wouldn’t you want to sprawl out just like this?',
 				rewindLine: "This year's REWIND is in the works.",
@@ -611,9 +611,9 @@ export const messages: Record<Locale, SiteMessages> = {
 		},
 		about: {
 			title: 'About',
-			description: "About Tito's Cafe and shopkeeper Tito_XD",
+			description: "About Tito's Cafe and its host, Tito_XD",
 			bio: [
-				"I'm Tito_XD, the shopkeeper here — feel free to call me Tito.",
+				"I'm Tito_XD, your host here — feel free to call me Tito.",
 				'nameless nobody but still exploring this world.',
 				'want to make 21 grams interesting.',
 				'Based in Wuhan, Hubei, working in marketing and web operations.',
