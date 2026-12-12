@@ -62,10 +62,18 @@ const t = getMessages(locale);
 		let baseHeight = 0;
 		let isFloating = false;
 		let isRevealed = false;
+		let readyRafId = 0;
 		let lastY = Math.max(0, window.scrollY);
 		let upAccum = 0;
 		let downAccum = 0;
 		let ticking = false;
+
+		const cancelReadyRaf = () => {
+			if (readyRafId) {
+				window.cancelAnimationFrame(readyRafId);
+				readyRafId = 0;
+			}
+		};
 
 		const measureBaseHeight = () => {
 			if (!isFloating) {
@@ -74,12 +82,14 @@ const t = getMessages(locale);
 		};
 
 		const resetToInFlow = () => {
+			cancelReadyRaf();
 			if (!isFloating && !isRevealed) return;
 			isFloating = false;
 			isRevealed = false;
 			upAccum = 0;
 			downAccum = 0;
 			delete header.dataset.floating;
+			delete header.dataset.ready;
 			delete header.dataset.revealed;
 			slot.style.minHeight = '';
 			measureBaseHeight();
@@ -89,15 +99,29 @@ const t = getMessages(locale);
 			if (!baseHeight) measureBaseHeight();
 			slot.style.minHeight = `${baseHeight}px`;
 			if (!isFloating) {
+				cancelReadyRaf();
 				isFloating = true;
+				isRevealed = false;
+				// Enter off-screen WITHOUT transition so switching static -> fixed never flashes
+				delete header.dataset.ready;
+				header.dataset.revealed = 'false';
 				header.dataset.floating = 'true';
-				// Force initial hidden transform before sliding in if revealing immediately
-				if (revealed) {
-					void header.offsetHeight;
-				}
+				// Force off-screen layout commit before enabling transitions on the next frame
+				void header.offsetHeight;
+				readyRafId = window.requestAnimationFrame(() => {
+					readyRafId = 0;
+					if (!isFloating) return;
+					header.dataset.ready = 'true';
+					if (revealed) {
+						isRevealed = true;
+						header.dataset.revealed = 'true';
+					}
+				});
+				return;
 			}
 			if (isRevealed !== revealed) {
 				isRevealed = revealed;
+				header.dataset.ready = 'true';
 				header.dataset.revealed = revealed ? 'true' : 'false';
 			}
 		};
@@ -118,10 +142,10 @@ const t = getMessages(locale);
 			lastY = y;
 
 			if (!baseHeight) measureBaseHeight();
-			const floatThreshold = Math.max(96, baseHeight + 32);
+			const floatThreshold = Math.max(120, baseHeight + 56);
 
 			// Back at very top: return cleanly to normal in-flow header (zero jump)
-			if (y <= 6) {
+			if (y <= 4) {
 				resetToInFlow();
 				return;
 			}
@@ -136,7 +160,8 @@ const t = getMessages(locale);
 					// Keep smooth continuity while scrolling all the way back to top
 					return;
 				}
-				if (dy > 0) {
+				if (!isRevealed) {
+					// Once header is hidden and back near top, restore in-flow so it glides back in naturally
 					resetToInFlow();
 				}
 				return;
@@ -180,6 +205,7 @@ const t = getMessages(locale);
 		mq.addEventListener('change', onResize, { signal });
 
 		win.__mobileHeaderCleanup = () => {
+			cancelReadyRaf();
 			controller.abort();
 		};
 	}
@@ -260,13 +286,17 @@ const t = getMessages(locale);
 			transform: translate3d(0, -108%, 0);
 			opacity: 0;
 			pointer-events: none;
-			transition:
-				transform 280ms cubic-bezier(0.4, 0, 0.2, 1),
-				opacity 220ms ease;
+			transition: none;
 			will-change: transform, opacity;
 		}
 
-		.site-top[data-floating='true'][data-revealed='true'] {
+		.site-top[data-floating='true'][data-ready='true'] {
+			transition:
+				transform 280ms cubic-bezier(0.4, 0, 0.2, 1),
+				opacity 220ms ease;
+		}
+
+		.site-top[data-floating='true'][data-ready='true'][data-revealed='true'] {
 			transform: translate3d(0, 0, 0);
 			opacity: 1;
 			pointer-events: auto;
@@ -300,8 +330,8 @@ const t = getMessages(locale);
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.site-top[data-floating='true'],
-		.site-top[data-floating='true'][data-revealed='true'] {
+		.site-top[data-floating='true'][data-ready='true'],
+		.site-top[data-floating='true'][data-ready='true'][data-revealed='true'] {
 			transition: opacity 150ms ease;
 			transform: translate3d(0, 0, 0);
 		}
