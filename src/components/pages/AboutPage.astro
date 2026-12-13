@@ -1,7 +1,9 @@
 ---
 import { Picture } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
 import walkImg from '~/assets/tito_xd-walk-by-frankuwu.png';
 import { Socials } from '~/config';
+import { socialConfig } from '~/data/socials';
 import { DEFAULT_LOCALE, type Locale } from '~/i18n/config';
 import { getMessages } from '~/i18n/messages';
 import ScaffoldLayout from '~/layouts/ScaffoldLayout.astro';
@@ -68,10 +70,16 @@ const socialRows: { key: string; label: string; note: string }[] = [
 				{
 					socialRows.map((item) => {
 						const href = Socials[item.key].url;
+						const iconName = socialConfig[item.key]?.icon;
 						const isNewTab = href.startsWith('http');
 						return (
 							<li class="social-row">
 								<span class="social-row__name">
+									{iconName && (
+										<span class="social-row__icon" aria-hidden="true">
+											<Icon name={iconName} class="size-[1.08rem]" />
+										</span>
+									)}
 									<a
 										href={href}
 										target={isNewTab ? '_blank' : undefined}
@@ -166,8 +174,22 @@ const socialRows: { key: string; label: string; note: string }[] = [
 	}
 
 	.social-row__name {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
 		font-size: 1.08rem;
 		font-weight: 520;
+	}
+
+	.social-row__icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 1.35rem;
+		height: 1.35rem;
+		color: var(--color-muted);
+		flex-shrink: 0;
+		transition: color var(--motion-gentle);
 	}
 
 	.social-row__name a {
@@ -206,6 +228,7 @@ const socialRows: { key: string; label: string; note: string }[] = [
 	}
 
 	@media (hover: hover) and (pointer: fine) {
+		.social-row:hover .social-row__icon,
 		.social-row:hover .social-row__name a {
 			color: var(--color-accent);
 		}

@@ -153,7 +153,11 @@ const formatHost = (rawUrl?: string) => {
 				</div>
 
 				<ul class="menu-list">
-					{featuredTools.map((tool) => <MenuToolRow tool={tool} />)}
+					{
+						featuredTools.map((tool) => (
+							<MenuToolRow tool={tool} showSubLinks={false} />
+						))
+					}
 				</ul>
 
 				<p class="menu-sec__more">
@@ -241,7 +245,6 @@ const formatHost = (rawUrl?: string) => {
 
 <style>
 	.home-sheet {
-		max-width: 48rem;
 		padding-top: 0;
 	}
 

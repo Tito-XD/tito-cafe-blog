@@ -1,62 +1,100 @@
 ---
+import { Icon } from 'astro-icon/components';
 import type { ToolLink } from '~/data/tools';
 
 interface Props {
 	tool: ToolLink;
+	showSubLinks?: boolean;
 }
 
-const { tool } = Astro.props;
+const { tool, showSubLinks = true } = Astro.props;
 const isExternal = tool.href.startsWith('http');
 ---
 
 <li class="tool-row">
-	<div class="tool-row__top">
-		<span class="tool-row__name">
-			<a
-				href={tool.href}
-				target={isExternal ? '_blank' : undefined}
-				rel={isExternal ? 'noopener' : undefined}
-			>
-				{tool.title}
-			</a>
-		</span>
-		<span class="tool-row__dots" aria-hidden="true"></span>
-		{tool.tag && <span class="tool-row__tag">{tool.tag}</span>}
-	</div>
+	<span class="tool-row__icon" aria-hidden="true">
+		<Icon name={tool.icon} class="size-[1.2rem]" />
+	</span>
 
-	<div class="tool-row__sub">
-		<span class="tool-row__desc">{tool.description}</span>
-		{tool.externalHost && <span class="tool-row__host">{tool.externalHost}</span>}
-	</div>
+	<div class="tool-row__body">
+		<div class="tool-row__top">
+			<span class="tool-row__name">
+				<a
+					href={tool.href}
+					target={isExternal ? '_blank' : undefined}
+					rel={isExternal ? 'noopener noreferrer' : undefined}
+				>
+					{tool.title}
+				</a>
+				{
+					isExternal && (
+						<span class="tool-row__ext" aria-hidden="true">
+							↗
+						</span>
+					)
+				}
+			</span>
+			<span class="tool-row__dots" aria-hidden="true"></span>
+			{tool.tag && <span class="tool-row__tag">{tool.tag}</span>}
+		</div>
 
-	{
-		tool.subLinks && tool.subLinks.length > 0 && (
-			<div class="tool-row__subs">
-				{tool.subLinks.map((sub) => {
-					const subExt = sub.href.startsWith('http');
-					return (
-						<a
-							href={sub.href}
-							target={subExt ? '_blank' : undefined}
-							rel={subExt ? 'noopener' : undefined}
-						>
-							{sub.label}
-						</a>
-					);
-				})}
-			</div>
-		)
-	}
+		<p class="tool-row__desc">{tool.description}</p>
+
+		{
+			showSubLinks && tool.subLinks && tool.subLinks.length > 0 && (
+				<div class="tool-row__subs">
+					{tool.subLinks.map((sub) => {
+						const subExt = sub.href.startsWith('http');
+						return (
+							<a
+								href={sub.href}
+								target={subExt ? '_blank' : undefined}
+								rel={subExt ? 'noopener noreferrer' : undefined}
+							>
+								{sub.label}
+							</a>
+						);
+					})}
+				</div>
+			)
+		}
+	</div>
 </li>
 
 <style>
 	.tool-row {
 		position: relative;
 		display: flex;
+		align-items: flex-start;
+		gap: 0.85rem;
+		min-width: 0;
+		padding-block: 0.72rem;
+	}
+
+	.tool-row__icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		width: 2.5rem;
+		height: 2.5rem;
+		margin-top: 0.1rem;
+		border: 1px solid var(--color-border);
+		border-radius: 0.45rem;
+		background-color: var(--color-surface-raised);
+		color: var(--color-leather-ink);
+		transition:
+			border-color var(--motion-gentle),
+			color var(--motion-gentle),
+			background-color var(--motion-gentle);
+	}
+
+	.tool-row__body {
+		display: flex;
 		flex-direction: column;
 		gap: 0.16rem;
+		flex: 1;
 		min-width: 0;
-		padding-block: 0.65rem;
 	}
 
 	.tool-row__top {
@@ -68,10 +106,13 @@ const isExternal = tool.href.startsWith('http');
 	}
 
 	.tool-row__name {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 0.28rem;
 		min-width: 0;
-		font-size: 1.12rem;
+		font-size: 1.1rem;
 		font-weight: 520;
-		line-height: 1.48;
+		line-height: 1.42;
 		overflow-wrap: anywhere;
 	}
 
@@ -96,6 +137,13 @@ const isExternal = tool.href.startsWith('http');
 		outline: 2px solid var(--color-accent);
 	}
 
+	.tool-row__ext {
+		font-family: var(--font-ui);
+		font-size: 0.76rem;
+		font-weight: 400;
+		color: var(--color-muted);
+	}
+
 	.tool-row__dots {
 		min-width: 0.75rem;
 		height: 0;
@@ -107,34 +155,17 @@ const isExternal = tool.href.startsWith('http');
 	.tool-row__tag {
 		justify-self: end;
 		white-space: nowrap;
-		font-size: 0.98rem;
-	}
-
-	.tool-row__sub {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: 0.1rem 0.75rem;
-		min-width: 0;
+		font-family: var(--font-ui);
+		font-size: 0.85rem;
+		color: var(--color-muted);
 	}
 
 	.tool-row__desc {
-		min-width: 0;
-		flex: 1 1 11rem;
+		margin: 0;
 		color: var(--color-muted);
-		font-size: 0.94rem;
-		line-height: 1.58;
+		font-size: 0.92rem;
+		line-height: 1.55;
 		overflow-wrap: anywhere;
-	}
-
-	.tool-row__host {
-		margin-left: auto;
-		flex-shrink: 0;
-		font-family: var(--font-ui);
-		font-size: 0.8rem;
-		color: var(--color-muted);
-		white-space: nowrap;
 	}
 
 	.tool-row__subs {
@@ -143,17 +174,22 @@ const isExternal = tool.href.startsWith('http');
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0 1rem;
-		font-size: 0.9rem;
-		margin-top: 0.1rem;
+		font-size: 0.88rem;
+		margin-top: 0.14rem;
 	}
 
 	.tool-row__subs a {
 		display: inline-flex;
 		align-items: center;
-		min-height: 1.95rem;
+		min-height: 1.9rem;
 	}
 
 	@media (hover: hover) and (pointer: fine) {
+		.tool-row:hover .tool-row__icon {
+			border-color: var(--color-leather);
+			color: var(--color-accent);
+		}
+
 		.tool-row:hover .tool-row__name a {
 			color: var(--color-accent);
 		}

@@ -13,18 +13,20 @@ interface Props {
 	socialImage?: string;
 	currentNav?: string;
 	noindex?: boolean;
+	wide?: boolean;
 	locale?: Locale;
 	alternatePaths?: Partial<Record<Locale, string>>;
 	enableRootAutoRedirect?: boolean;
 }
 
 const locale = Astro.props.locale ?? getLocaleFromPath(Astro.url.pathname);
+const { wide = false } = Astro.props;
 const t = getMessages(locale);
 ---
 
 <BaseLayout {...Astro.props} locale={locale} bodyClass="cafe-body">
 	<a class="skip-link" href="#main-content">{t.site.skipToContent}</a>
-	<div class="cafe-shell">
+	<div class:list={['cafe-shell', wide && 'cafe-shell--wide']}>
 		<Header currentNav={Astro.props.currentNav} locale={locale} />
 		<main
 			id="main-content"
@@ -65,12 +67,16 @@ const t = getMessages(locale);
 		display: flex;
 		min-height: 100dvh;
 		width: 100%;
-		max-width: 64rem;
+		max-width: 52rem;
 		box-sizing: border-box;
 		flex-direction: column;
 		margin-inline: auto;
 		padding: 0 max(0.9rem, env(safe-area-inset-right)) 0
 			max(0.9rem, env(safe-area-inset-left));
+	}
+
+	.cafe-shell--wide {
+		max-width: 64rem;
 	}
 
 	@media (min-width: 40rem) {
