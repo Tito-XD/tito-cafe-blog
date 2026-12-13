@@ -28,7 +28,7 @@ export const tools: ToolLink[] = [
 		title: 'TitoDex',
 		href: 'https://dex.tito.cafe',
 		description: '宝可梦网页图鉴、关都 151 测验与 1025 MV 拼贴。',
-		icon: 'ri:book-open-line',
+		icon: 'pokeball',
 		tag: '宝可梦',
 		externalHost: 'dex.tito.cafe ↗',
 		featured: true,
