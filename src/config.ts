@@ -25,13 +25,23 @@ export const FontConfig = {
 };
 
 export const OpenGraphConfig = {
-	fontFamily: FontConfig.sansCjkFamily,
-	fontPath: 'public/fonts/NotoSansSC-Regular.otf',
+	version: '2',
+	fontFamily: 'Noto Serif CJK',
+	fontPath: 'src/assets/NotoSerifCJK-Medium.woff',
+	uiFontFamily: FontConfig.sansCjkFamily,
+	uiFontPath: 'public/fonts/NotoSansSC-Regular.otf',
+	brandEnPath: 'public/fonts/tito-brand-en.woff',
+	brandZhPath: 'public/fonts/tito-brand-zh.woff',
+	heroArtPath: 'src/assets/tito_xd-winter-by-ateon.jpg',
+	heroArtCredit: 'あておん',
 	background: '#ebe5d8',
 	surface: '#faf7f0',
+	border: '#dcd3c2',
 	text: '#24211d',
 	muted: '#686156',
 	accent: '#295b9e',
+	leather: '#ad6f30',
+	leatherInk: '#804d19',
 	shadow: 'rgba(42, 35, 25, 0.10)',
 };
 

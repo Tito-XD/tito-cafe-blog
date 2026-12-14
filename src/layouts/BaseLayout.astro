@@ -2,9 +2,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ClientRouter } from 'astro:transitions';
-import { FontConfig } from '~/config';
+import { FontConfig, OpenGraphConfig } from '~/config';
 import { ALLO_UNICODE_RANGE, LXGW_HOME_UNICODE_RANGE } from '~/data/fontRanges';
 import {
+	DEFAULT_LOCALE,
+	LOCALES,
 	LOCALE_META,
 	LOCALE_STORAGE_KEY,
 	type Locale,
@@ -57,7 +59,17 @@ const {
 const locale = Astro.props.locale ?? getLocaleFromPath(Astro.url.pathname);
 const localeMeta = LOCALE_META[locale];
 const t = getMessages(locale);
-const socialImg = new URL(socialImage ?? '/og.png', Astro.url).href;
+const defaultOgPath =
+	locale === DEFAULT_LOCALE
+		? `/og.png?v=${OpenGraphConfig.version}`
+		: `/${locale}/og.png?v=${OpenGraphConfig.version}`;
+const resolvedSocialPath = socialImage ?? defaultOgPath;
+const socialImg = new URL(resolvedSocialPath, Astro.site ?? Astro.url).href;
+const isStandardOgCard =
+	!socialImage || /\/(?:og|posts\/.+)\.png(?:\?|$)/.test(resolvedSocialPath);
+const alternateOgLocales = LOCALES.filter((code) => code !== locale).map(
+	(code) => LOCALE_META[code].ogLocale,
+);
 const normalizedPathname =
 	Astro.url.pathname
 		.replace(/\/index\.html$/, '/')
@@ -167,8 +179,21 @@ const fontFaceStyles = `
 		<meta property="og:title" content={title} />
 		<meta property="og:type" content="website" />
 		<meta property="og:locale" content={localeMeta.ogLocale} />
+		{
+			alternateOgLocales.map((altOgLocale) => (
+				<meta property="og:locale:alternate" content={altOgLocale} />
+			))
+		}
 		<meta property="og:description" content={description} />
 		<meta property="og:image" content={socialImg} />
+		{
+			isStandardOgCard && (
+				<>
+					<meta property="og:image:width" content="1200" />
+					<meta property="og:image:height" content="630" />
+				</>
+			)
+		}
 		<meta property="og:site_name" content={t.site.title} />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:url" content={Astro.url.href} />

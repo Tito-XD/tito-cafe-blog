@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { OpenGraphConfig } from '~/config';
 import {
 	type Locale,
 	NON_DEFAULT_LOCALES,
@@ -59,7 +60,8 @@ type Props = {
 
 const { post, nearPosts, locale, alternatePaths } = Astro.props;
 const socialImage =
-	post.data.image?.src ?? `/posts/${getPostRouteSlug(post)}.png`;
+	post.data.image?.src ??
+	`/${locale}/posts/${getPostRouteSlug(post)}.png?v=${OpenGraphConfig.version}`;
 const { Content, remarkPluginFrontmatter } = await render(post);
 
 if (typeof remarkPluginFrontmatter.date === 'string') {

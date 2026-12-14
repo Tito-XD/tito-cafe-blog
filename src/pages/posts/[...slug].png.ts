@@ -25,6 +25,7 @@ export const GET = async ({ params }: APIContext) => {
 			title: post?.data.title ?? '',
 			description: post?.data.description,
 			tags: post?.data.tags,
+			locale: DEFAULT_LOCALE,
 		}),
 		{
 			headers: { 'content-type': 'image/png' },
