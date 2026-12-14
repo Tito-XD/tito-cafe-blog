@@ -58,4 +58,11 @@ export const friends: FriendLink[] = [
 		link: 'https://blog.grilledfish9.xyz',
 		group: 'neighbor',
 	},
+	{
+		id: '早桔薄荷',
+		avatar: '/friends/orange-mint.webp',
+		bio: 'Speed of Light',
+		link: 'https://orange-mint.com/',
+		group: 'guest',
+	},
 ];
