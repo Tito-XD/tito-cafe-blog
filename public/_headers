@@ -4,7 +4,22 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
-/friends/*
+/friends
+  Cache-Control: public, max-age=0, must-revalidate
+
+/friends.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/friends/*.webp
+  Cache-Control: public, max-age=2592000
+
+/friends/*.svg
+  Cache-Control: public, max-age=2592000
+
+/friends/*.png
+  Cache-Control: public, max-age=2592000
+
+/friends/*.jpg
   Cache-Control: public, max-age=2592000
 
 /sw.js
