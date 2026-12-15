@@ -32,7 +32,7 @@ export const friends: FriendLink[] = [
 		id: 'Heuluck',
 		avatar: '/friends/heuluck.webp',
 		bio: '',
-		link: 'https://hugo.heuluck.dev',
+		link: 'https://heuluck.dev/',
 		group: 'neighbor',
 		homeOrder: 2,
 	},
