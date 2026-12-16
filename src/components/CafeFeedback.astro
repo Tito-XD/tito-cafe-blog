@@ -113,9 +113,9 @@ try {
 	.cafe-feedback__dialog {
 		margin: auto;
 		width: min(92vw, 30rem);
-		max-height: calc(100dvh - 2rem);
+		max-height: calc(100dvh - var(--space-8));
 		overflow: auto;
-		padding: 1.35rem 1.45rem;
+		padding: var(--space-6);
 		border: 1px solid var(--color-border);
 		border-radius: var(--radius-card);
 		background-color: var(--color-surface);
@@ -135,8 +135,8 @@ try {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: 1rem;
-		padding-bottom: 0.7rem;
+		gap: var(--gap-group);
+		padding-bottom: var(--gap-component);
 		border-bottom: 1px solid var(--color-border);
 	}
 
@@ -175,13 +175,14 @@ try {
 	}
 
 	.cafe-feedback__form {
-		margin-top: 0.2rem;
+		display: grid;
+		gap: var(--gap-group);
+		margin-top: var(--gap-group);
 	}
 
 	.cafe-feedback__field {
 		display: grid;
-		gap: 0.35rem;
-		margin-top: 0.85rem;
+		gap: var(--gap-inline);
 		font-family: var(--font-ui);
 		font-size: 0.84rem;
 		color: var(--color-text);
@@ -191,7 +192,7 @@ try {
 		display: flex;
 		align-items: baseline;
 		justify-content: space-between;
-		gap: 0.5rem;
+		gap: var(--gap-inline);
 	}
 
 	.cafe-feedback__label-row small {
@@ -205,7 +206,7 @@ try {
 		width: 100%;
 		min-width: 0;
 		box-sizing: border-box;
-		padding: 0.6rem 0.75rem;
+		padding: var(--space-2) var(--space-3);
 		border: 1px solid var(--color-border);
 		border-radius: var(--radius-card);
 		background: var(--color-surface-raised);
@@ -240,8 +241,8 @@ try {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: 1rem;
-		margin-top: 1rem;
+		gap: var(--gap-group);
+		margin-top: var(--space-1);
 	}
 
 	.cafe-feedback__status {
@@ -258,7 +259,7 @@ try {
 
 	.cafe-feedback__submit {
 		flex-shrink: 0;
-		padding: 0.55rem 1.05rem;
+		padding: var(--space-2) var(--space-4);
 		border: 1px solid var(--color-accent);
 		border-radius: var(--radius-card);
 		background: var(--color-accent);
@@ -283,7 +284,7 @@ try {
 
 	@media (max-width: 540px) {
 		.cafe-feedback__dialog {
-			padding: 1.1rem;
+			padding: var(--space-4);
 		}
 	}
 </style>

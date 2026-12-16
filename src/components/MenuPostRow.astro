@@ -67,16 +67,16 @@ const hasSub = Boolean(post.data.description || displayDate);
 		position: relative;
 		display: flex;
 		flex-direction: column;
-		gap: 0.16rem;
+		gap: var(--gap-atom);
 		min-width: 0;
-		padding-block: 0.65rem;
+		padding-block: var(--gap-component);
 	}
 
 	.menu-row__top {
 		display: grid;
-		grid-template-columns: minmax(0, auto) minmax(0.75rem, 1fr) auto;
+		grid-template-columns: minmax(0, auto) minmax(var(--space-3), 1fr) auto;
 		align-items: baseline;
-		column-gap: 0.5rem;
+		column-gap: var(--gap-inline);
 		min-width: 0;
 	}
 
@@ -111,8 +111,8 @@ const hasSub = Boolean(post.data.description || displayDate);
 
 	.menu-row__badge {
 		display: inline-block;
-		margin-left: 0.38rem;
-		padding: 0 0.36rem;
+		margin-left: var(--gap-inline);
+		padding: 0 var(--space-1);
 		border: 1px solid var(--color-leather);
 		border-radius: 4px;
 		color: var(--color-leather-ink);
@@ -150,7 +150,7 @@ const hasSub = Boolean(post.data.description || displayDate);
 		flex-wrap: wrap;
 		align-items: baseline;
 		justify-content: space-between;
-		gap: 0.1rem 0.75rem;
+		gap: var(--gap-atom) var(--gap-component);
 		min-width: 0;
 	}
 

@@ -55,7 +55,7 @@ const navs = [
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 0 1.35rem;
+		gap: 0 var(--space-5);
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -65,7 +65,7 @@ const navs = [
 		position: relative;
 		display: inline-flex;
 		align-items: center;
-		min-height: 2.15rem;
+		min-height: 2.25rem;
 		color: var(--color-text);
 		text-decoration: none;
 		font-size: 1.0625rem;
@@ -76,7 +76,7 @@ const navs = [
 		position: absolute;
 		left: 0;
 		right: 0;
-		bottom: 0.24rem;
+		bottom: var(--space-1);
 		height: 2px;
 		border-radius: 1px;
 		background-color: var(--color-leather);
@@ -91,15 +91,15 @@ const navs = [
 
 	@media (min-width: 48rem) {
 		.site-nav__list {
-			gap: 0 1.85rem;
+			gap: 0 var(--space-8);
 		}
 
 		.site-nav__link {
-			min-height: 2.5rem;
+			min-height: var(--space-10);
 		}
 
 		.site-nav__indicator {
-			bottom: 0.36rem;
+			bottom: var(--space-2);
 		}
 	}
 </style>

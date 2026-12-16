@@ -112,7 +112,7 @@ const downloads = {
 
 <style>
 	.cursor-lead {
-		margin: 0 0 1.5rem;
+		margin: 0 0 var(--gap-block);
 		max-width: 42rem;
 		color: var(--color-muted);
 		line-height: 1.75;
@@ -121,15 +121,15 @@ const downloads = {
 	.cursor-actions {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.75rem;
-		margin-bottom: 1.75rem;
+		gap: var(--gap-component);
+		margin-bottom: var(--gap-block);
 	}
 
 	.cursor-download {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.5rem;
-		padding: 0.65rem 1.1rem;
+		gap: var(--gap-inline);
+		padding: var(--pad-card-y) var(--space-5);
 		border-radius: var(--radius-button);
 		border: 1px solid
 			color-mix(in srgb, var(--color-accent) 42%, var(--color-border) 58%);
@@ -155,7 +155,7 @@ const downloads = {
 	}
 
 	.cursor-preview {
-		margin-bottom: 2rem;
+		margin-bottom: var(--gap-block);
 		border-radius: var(--radius-card);
 		border: 1px solid color-mix(in srgb, var(--color-border) 88%, transparent);
 		background: color-mix(
@@ -173,23 +173,23 @@ const downloads = {
 	}
 
 	.cursor-section {
-		margin-bottom: 1.75rem;
+		margin-bottom: var(--gap-block);
 	}
 
 	.cursor-section__title {
-		margin: 0 0 0.85rem;
+		margin: 0 0 var(--gap-group);
 		font-size: 1.15rem;
 	}
 
 	.cursor-section__text {
-		margin: 0 0 1rem;
+		margin: 0 0 var(--gap-group);
 		max-width: 42rem;
 		color: var(--color-muted);
 		line-height: 1.75;
 	}
 
 	.cursor-section--soft {
-		padding: 1.25rem 1.35rem;
+		padding: var(--space-5) var(--space-6);
 		border-radius: var(--radius-card);
 		border: 1px solid
 			color-mix(in srgb, var(--color-accent) 28%, var(--color-border) 72%);
@@ -202,18 +202,18 @@ const downloads = {
 
 	.cursor-steps {
 		display: grid;
-		gap: 0.75rem;
+		gap: var(--gap-component);
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
 	.cursor-steps--compact {
-		margin-top: 1rem;
+		margin-top: var(--gap-group);
 	}
 
 	.cursor-step {
-		padding: 0.9rem 1rem;
+		padding: var(--pad-card-y) var(--pad-card-x);
 		border-radius: var(--radius-soft);
 		border: 1px solid color-mix(in srgb, var(--color-border) 86%, transparent);
 		background: var(--color-surface);
@@ -221,7 +221,7 @@ const downloads = {
 
 	.cursor-step strong {
 		display: block;
-		margin-bottom: 0.35rem;
+		margin-bottom: var(--gap-atom);
 		color: var(--color-accent);
 		font-size: 0.92rem;
 	}

@@ -232,8 +232,8 @@ const t = getMessages(locale);
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) auto;
 		align-items: center;
-		gap: 0.12rem 0.75rem;
-		padding-block: max(0.65rem, env(safe-area-inset-top)) 0.35rem;
+		gap: var(--gap-atom) var(--gap-component);
+		padding-block: max(var(--space-3), env(safe-area-inset-top)) var(--space-2);
 	}
 
 	.site-top__inner :global(.site-nav) {
@@ -245,7 +245,7 @@ const t = getMessages(locale);
 		grid-column: 2;
 		display: inline-flex;
 		align-items: center;
-		gap: 0.5rem;
+		gap: var(--gap-inline);
 	}
 
 	.site-top__icon-btn {
@@ -308,10 +308,10 @@ const t = getMessages(locale);
 		.site-top[data-floating='true'] .site-top__inner {
 			max-width: 64rem;
 			margin-inline: auto;
-			padding: max(0.5rem, env(safe-area-inset-top))
-				max(0.9rem, env(safe-area-inset-right)) 0.3rem
-				max(0.9rem, env(safe-area-inset-left));
-			gap: 0.04rem 0.75rem;
+			padding: max(var(--space-2), env(safe-area-inset-top))
+				max(var(--pad-shell-x), env(safe-area-inset-right)) var(--space-1)
+				max(var(--pad-shell-x), env(safe-area-inset-left));
+			gap: var(--space-0) var(--gap-component);
 		}
 
 		.site-top[data-floating='true'] :global(.site-brand__zh) {
@@ -347,8 +347,8 @@ const t = getMessages(locale);
 	@media (min-width: 48rem) {
 		.site-top__inner {
 			grid-template-columns: auto 1fr auto;
-			gap: 0.35rem 1.5rem;
-			padding-block: 1.5rem 1rem;
+			gap: var(--gap-atom) var(--space-6);
+			padding-block: var(--space-6) var(--space-4);
 		}
 
 		.site-top__inner :global(.site-nav) {
@@ -359,7 +359,7 @@ const t = getMessages(locale);
 
 		.site-top__actions {
 			grid-column: 3;
-			gap: 0.6rem;
+			gap: var(--gap-inline);
 		}
 	}
 </style>

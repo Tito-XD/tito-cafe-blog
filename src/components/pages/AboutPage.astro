@@ -101,7 +101,7 @@ const socialRows: { key: string; label: string; note: string }[] = [
 
 <style>
 	.subpage-title {
-		margin: 0 0 1rem;
+		margin: 0 0 var(--gap-group);
 		font-size: clamp(2rem, 5.2vw, 2.7rem);
 		line-height: 1.25;
 		font-weight: 520;
@@ -109,7 +109,7 @@ const socialRows: { key: string; label: string; note: string }[] = [
 
 	.about-hero {
 		display: grid;
-		gap: 1.5rem;
+		gap: var(--gap-block);
 		align-items: center;
 	}
 
@@ -118,7 +118,7 @@ const socialRows: { key: string; label: string; note: string }[] = [
 	}
 
 	.about-hero__copy p + p {
-		margin-top: 0.45rem;
+		margin-top: var(--gap-inline);
 	}
 
 	.about-hero__figure {
@@ -136,7 +136,7 @@ const socialRows: { key: string; label: string; note: string }[] = [
 	}
 
 	.about-hero__figure figcaption {
-		margin-top: 0.4rem;
+		margin-top: var(--gap-atom);
 		font-family: var(--font-ui);
 		font-size: 0.78rem;
 		color: var(--color-muted);
@@ -145,7 +145,7 @@ const socialRows: { key: string; label: string; note: string }[] = [
 	@media (min-width: 40rem) {
 		.about-hero {
 			grid-template-columns: minmax(0, 1fr) 11rem;
-			gap: 2rem;
+			gap: var(--gap-block);
 		}
 
 		.about-hero__figure :global(img),
@@ -155,11 +155,11 @@ const socialRows: { key: string; label: string; note: string }[] = [
 	}
 
 	.about-sec {
-		margin-top: 2.4rem;
+		margin-top: var(--gap-section);
 	}
 
 	.social-rows {
-		margin: 0.4rem 0 0;
+		margin: var(--gap-inline) 0 0;
 		padding: 0;
 		list-style: none;
 	}
@@ -167,16 +167,16 @@ const socialRows: { key: string; label: string; note: string }[] = [
 	.social-row {
 		position: relative;
 		display: grid;
-		grid-template-columns: max-content minmax(1.5rem, 1fr) max-content;
+		grid-template-columns: max-content minmax(var(--space-6), 1fr) max-content;
 		align-items: baseline;
-		column-gap: 0.6rem;
-		padding-block: 0.58rem;
+		column-gap: var(--gap-inline);
+		padding-block: var(--gap-component);
 	}
 
 	.social-row__name {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.55rem;
+		gap: var(--gap-inline);
 		font-size: 1.08rem;
 		font-weight: 520;
 	}
