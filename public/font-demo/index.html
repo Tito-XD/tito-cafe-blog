@@ -7,38 +7,28 @@
 <meta name="color-scheme" content="light dark">
 <script>
 try {
-  const saved = localStorage.getItem('font-compare-color-scheme');
+  const saved = localStorage.getItem('font-demo-scheme');
   if (saved === 'light' || saved === 'dark') {
     document.querySelector('meta[name="color-scheme"]').content = saved;
   }
 } catch {}
 </script>
-<title>中文博客宋体实时对比工坊 · Font Compare Demo</title>
+<title>宋体中英混排对比 · Tito's Cafe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200;300;400;500;600;700;900&family=Newsreader:opsz,wght@6..72,200..800&family=Literata:opsz,wght@7..72,400..700&family=Spectral:wght@400;600;700&family=Crimson+Pro:wght@400;600;700&family=EB+Garamond:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/fonts/lxgw-neo-zhisong/font-v2.css">
 <link rel="stylesheet" href="https://fontsapi.zeoseven.com/79/main/result.css">
 <link rel="stylesheet" href="https://fontsapi.zeoseven.com/415/main/result.css">
-<link rel="stylesheet" href="https://fontsapi.zeoseven.com/22/main/result.css">
 <link rel="stylesheet" href="https://fontsapi.zeoseven.com/978/main/result.css">
 <link rel="stylesheet" href="https://fontsapi.zeoseven.com/634/main/result.css">
 <link rel="stylesheet" href="https://fontsapi.zeoseven.com/309/main/result.css">
 <link rel="stylesheet" href="https://fontsapi.zeoseven.com/256/main/result.css">
 <link rel="stylesheet" href="https://fontsapi.zeoseven.com/892/main/result.css">
 <style>
-  /* 独立拉丁字面：只接管 ASCII + Latin-1，避免抢占中文引号、破折号、省略号 */
+  /* 本站西文 Allo：只接管 ASCII + Latin-1，中文标点留给中文字体 */
   @font-face {
-    font-family: "Latin Newsreader";
-    src: url(https://fonts.gstatic.com/s/newsreader/v26/cY9AfjOCX1hbuyalUrK4397yjIJFJpc.woff2) format("woff2");
-    font-weight: 200 800;
-    font-style: normal;
-    font-display: swap;
-    unicode-range: U+0020-007E, U+00A0-00FF;
-  }
-
-  /* 本站现用西文字体（直接从 /fonts/ 加载对照） */
-  @font-face {
-    font-family: "Tito Allo";
+    font-family: "Allo Latin";
     src: url("/fonts/Allo-subset.woff2") format("woff2");
     font-weight: 400 700;
     font-style: normal;
@@ -47,62 +37,46 @@ try {
     unicode-range: U+0020-007E, U+00A0-00FF;
   }
 
+  /* 报告推荐西文 Newsreader：同样只接管 ASCII + Latin-1 */
+  @font-face {
+    font-family: "Newsreader Latin";
+    src: url("https://fonts.gstatic.com/s/newsreader/v26/cY9AfjOCX1hbuyalUrK4397yjIJFJpc.woff2") format("woff2");
+    font-weight: 200 800;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0020-007E, U+00A0-00FF;
+  }
+
   :root {
     color-scheme: light dark;
 
-    /* Fallbacks for browsers without light-dark() */
     --paper: #faf7f0;
-    --paper-2: #f3eee2;
+    --paper-2: #f2ede1;
     --surface: #fffdf8;
-    --surface-hover: #fffbf1;
     --ink: #1b1a18;
-    --ink-soft: #3c3933;
-    --muted: #777066;
+    --muted: #766f65;
     --line: #ddd5c5;
-    --line-strong: #c8beaa;
+    --line-strong: #c7bda8;
     --accent: #b23a2a;
     --accent-soft: #f4e5df;
     --green: #2f5d50;
-    --green-bg: #e9f0eb;
-    --green-line: #c8dbcf;
-    --warn: #9e3d2b;
-    --warn-bg: #fbeee9;
-    --warn-line: #efc8bb;
-    --code-bg: #1d1c1a;
-    --code-fg: #efe9dc;
-    --shadow: rgba(27, 26, 24, 0.06);
 
-    /* Modern light-dark() tokens */
-    --paper: light-dark(#faf7f0, #171614);
-    --paper-2: light-dark(#f3eee2, #211f1c);
+    --paper: light-dark(#faf7f0, #161513);
+    --paper-2: light-dark(#f2ede1, #201e1b);
     --surface: light-dark(#fffdf8, #1d1b18);
-    --surface-hover: light-dark(#fffbf1, #24211d);
     --ink: light-dark(#1b1a18, #ede7db);
-    --ink-soft: light-dark(#3c3933, #c4bcae);
-    --muted: light-dark(#777066, #948c7e);
-    --line: light-dark(#ddd5c5, #322e28);
-    --line-strong: light-dark(#c8beaa, #464037);
+    --muted: light-dark(#766f65, #948c7e);
+    --line: light-dark(#ddd5c5, #2f2b25);
+    --line-strong: light-dark(#c7bda8, #443e35);
     --accent: light-dark(#b23a2a, #dc7462);
-    --accent-soft: light-dark(#f4e5df, #38211d);
-    --green: light-dark(#2f5d50, #83bfa9);
-    --green-bg: light-dark(#e9f0eb, #1d2d27);
-    --green-line: light-dark(#c8dbcf, #2f4a40);
-    --warn: light-dark(#9e3d2b, #e28d7b);
-    --warn-bg: light-dark(#fbeee9, #36211c);
-    --warn-line: light-dark(#efc8bb, #523029);
-    --code-bg: light-dark(#1d1c1a, #11100e);
-    --code-fg: #efe9dc;
-    --shadow: light-dark(rgba(27, 26, 24, 0.07), rgba(0, 0, 0, 0.36));
+    --accent-soft: light-dark(#f4e5df, #36201c);
+    --green: light-dark(#2f5d50, #7ebb9f);
 
-    --ui-serif: "Latin Newsreader", "Noto Serif SC", "Songti SC", serif;
-    --mono: "IBM Plex Mono", "SFMono-Regular", ui-monospace, monospace;
-    --sans-cn: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
     --preview-size: 20px;
     --preview-leading: 1.85;
-    --preview-tracking: 0em;
-    --preview-weight: 400;
-    --preview-align: left;
   }
 
   :root:has(> head > meta[name="color-scheme"][content="dark"]) {
@@ -116,23 +90,17 @@ try {
     box-sizing: border-box;
   }
 
-  html {
-    scroll-behavior: smooth;
-  }
-
   body {
     margin: 0;
     background: var(--paper);
     color: var(--ink);
-    font-family: var(--ui-serif);
-    font-size: 16px;
-    line-height: 1.75;
+    font-family: var(--sans);
     accent-color: var(--accent);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
-  button, input, select, textarea {
+  button, input, textarea {
     font: inherit;
     color: inherit;
   }
@@ -141,211 +109,39 @@ try {
     cursor: pointer;
   }
 
-  button:focus-visible,
-  input:focus-visible,
-  select:focus-visible,
-  textarea:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-
   .wrap {
-    max-width: 1280px;
+    max-width: 920px;
     margin: 0 auto;
-    padding: 0 24px;
+    padding: 0 20px;
   }
 
-  .kicker {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .kicker b {
-    color: var(--accent);
-    font-weight: 500;
-  }
-
-  /* Header */
-  .top-header {
-    padding: 34px 0 24px;
-    border-bottom: 1px solid var(--line);
-  }
-  .header-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 24px;
-    flex-wrap: wrap;
-  }
-  .top-header h1 {
-    font-size: clamp(28px, 3.8vw, 44px);
-    font-weight: 400;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    margin: 10px 0 8px;
-  }
-  .top-header h1 em {
-    font-style: normal;
-    color: var(--accent);
-  }
-  .subtitle {
-    margin: 0;
-    font-size: 14.5px;
-    color: var(--ink-soft);
-    max-width: 48em;
-  }
-  .header-actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-
-  /* Segmented mode tabs & theme switch */
-  .segmented {
-    display: inline-flex;
-    background: var(--paper-2);
-    border: 1px solid var(--line);
-    padding: 3px;
-    border-radius: 4px;
-    gap: 2px;
-  }
-  .segmented button {
-    border: 0;
-    background: transparent;
-    color: var(--muted);
-    font-family: var(--sans-cn);
-    font-size: 12.5px;
-    padding: 6px 12px;
-    border-radius: 3px;
-    transition: background 0.15s ease, color 0.15s ease;
-    white-space: nowrap;
-  }
-  .segmented button[aria-pressed="true"],
-  .segmented button[aria-selected="true"] {
-    background: var(--surface);
-    color: var(--ink);
-    box-shadow: 0 1px 2px var(--shadow);
-    font-weight: 600;
-  }
-  .segmented button:hover:not([aria-pressed="true"]):not([aria-selected="true"]) {
-    color: var(--ink);
-  }
-
-  /* Control Deck */
-  .deck {
+  /* Sticky compact input bar */
+  .top-bar {
     position: sticky;
     top: 0;
-    z-index: 30;
+    z-index: 20;
     background: color-mix(in srgb, var(--paper) 94%, transparent);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line-strong);
-    padding: 16px 0 14px;
-  }
-  .deck.unpinned {
-    position: static;
-    backdrop-filter: none;
-    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 0 12px;
   }
 
-  .input-block {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-bottom: 14px;
-  }
-
-  .input-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  .preset-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    align-items: center;
-  }
-  .preset-label {
-    font-family: var(--mono);
-    font-size: 10.5px;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    margin-right: 4px;
-  }
-  .pill-btn {
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--ink-soft);
-    font-family: var(--sans-cn);
-    font-size: 12px;
-    padding: 4px 10px;
-    border-radius: 99px;
-    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
-    white-space: nowrap;
-  }
-  .pill-btn:hover {
-    border-color: var(--line-strong);
-    color: var(--ink);
-  }
-  .pill-btn.active {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-    color: var(--accent);
-    font-weight: 500;
-  }
-
-  .input-meta {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--muted);
-  }
-  .ghost-btn {
-    border: 1px solid var(--line);
-    background: transparent;
-    color: var(--muted);
-    font-family: var(--sans-cn);
-    font-size: 11.5px;
-    padding: 3px 9px;
-    border-radius: 3px;
-    transition: border-color 0.15s ease, color 0.15s ease;
-  }
-  .ghost-btn:hover {
-    border-color: var(--line-strong);
-    color: var(--ink);
-  }
-  .ghost-btn[aria-pressed="true"] {
-    border-color: var(--accent);
-    color: var(--accent);
-    background: var(--accent-soft);
-  }
-
-  /* Auto-sizing textarea using modern field-sizing: content */
   .sample-input {
     width: 100%;
     height: auto;
     field-sizing: content;
-    min-block-size: 2.8lh;
-    max-block-size: 7lh;
+    min-block-size: 2.5lh;
+    max-block-size: 5lh;
     resize: vertical;
-    padding: 12px 14px;
+    padding: 10px 12px;
     border: 1px solid var(--line-strong);
+    border-radius: 6px;
     background: var(--surface);
     color: var(--ink);
-    font-family: var(--sans-cn);
     font-size: 15px;
-    line-height: 1.65;
-    border-radius: 3px;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    line-height: 1.6;
+    display: block;
   }
   .sample-input:focus {
     outline: none;
@@ -353,1994 +149,634 @@ try {
     box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 18%, transparent);
   }
 
-  /* Sliders & selectors grid */
-  .controls-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-    gap: 12px 18px;
-    align-items: end;
-  }
-  .ctrl {
+  .mini-bar {
     display: flex;
-    flex-direction: column;
-    gap: 5px;
-    min-width: 0;
-  }
-  .ctrl-head {
-    display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: baseline;
-    gap: 8px;
-  }
-  .ctrl label {
-    font-family: var(--sans-cn);
-    font-size: 11.5px;
-    color: var(--muted);
-    font-weight: 500;
-  }
-  .ctrl-val {
-    font-family: var(--mono);
-    font-size: 11.5px;
-    color: var(--ink);
-  }
-  .ctrl input[type="range"] {
-    width: 100%;
-    margin: 4px 0 2px;
-    cursor: pointer;
-  }
-  .ctrl select {
-    width: 100%;
-    padding: 6px 10px;
-    border: 1px solid var(--line-strong);
-    border-radius: 3px;
-    background: var(--surface);
-    color: var(--ink);
-    font-family: var(--sans-cn);
-    font-size: 12.5px;
-  }
-
-  .size-quick {
-    display: flex;
-    gap: 4px;
-    flex-wrap: wrap;
-    margin-top: 2px;
-  }
-  .mini-btn {
-    border: 1px solid var(--line);
-    background: var(--paper-2);
-    color: var(--muted);
-    font-family: var(--mono);
-    font-size: 10px;
-    padding: 1px 6px;
-    border-radius: 2px;
-  }
-  .mini-btn:hover,
-  .mini-btn.active {
-    border-color: var(--accent);
-    color: var(--accent);
-    background: var(--accent-soft);
-  }
-
-  /* Fallback for browsers without accent-color */
-  @supports not (accent-color: auto) {
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      background: transparent;
-    }
-    input[type="range"]::-webkit-slider-runnable-track {
-      height: 5px;
-      background: var(--line-strong);
-      border-radius: 99px;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: var(--accent);
-      margin-top: -4.5px;
-    }
-  }
-
-  /* Filter & Font Picker Bar */
-  .toolbar-bar {
-    padding: 18px 0 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 14px;
-    flex-wrap: wrap;
-    border-bottom: 1px solid var(--line);
-  }
-  .toolbar-group {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .add-local-form {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .add-local-form input {
-    width: 170px;
-    padding: 5px 9px;
-    border: 1px solid var(--line-strong);
-    border-radius: 3px;
-    background: var(--surface);
-    font-family: var(--sans-cn);
-    font-size: 12px;
-  }
-  .add-local-form button {
-    border: 1px solid var(--line-strong);
-    background: var(--paper-2);
-    color: var(--ink);
-    font-family: var(--sans-cn);
-    font-size: 12px;
-    padding: 5px 10px;
-    border-radius: 3px;
-  }
-  .add-local-form button:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
-  /* Font visibility chips */
-  .font-toggle-bar {
-    padding: 12px 0 18px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    align-items: center;
-  }
-  .font-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 10px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    border-radius: 3px;
-    font-family: var(--sans-cn);
-    font-size: 12px;
-    color: var(--ink-soft);
-    cursor: pointer;
-    user-select: none;
-    transition: border-color 0.15s ease, opacity 0.15s ease;
-  }
-  .font-chip input {
-    margin: 0;
-  }
-  .font-chip.off {
-    opacity: 0.48;
-    background: var(--paper-2);
-  }
-  .font-chip .cat-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--muted);
-  }
-  .font-chip[data-cat="body"] .cat-dot {
-    background: var(--green);
-  }
-  .font-chip[data-cat="display"] .cat-dot {
-    background: var(--accent);
-  }
-  .font-chip[data-cat="local"] .cat-dot {
-    background: #8a6d3b;
-  }
-
-  /* Latin info notice */
-  .latin-banner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
     gap: 12px;
     flex-wrap: wrap;
-    padding: 10px 14px;
-    margin-bottom: 18px;
-    border-left: 3px solid var(--accent);
-    background: var(--accent-soft);
-    font-family: var(--sans-cn);
-    font-size: 12.5px;
-    line-height: 1.6;
-    color: var(--ink-soft);
-  }
-  .latin-banner strong {
-    color: var(--ink);
-  }
-  .latin-banner code {
-    font-family: var(--mono);
-    font-size: 11.5px;
-    background: color-mix(in srgb, var(--surface) 75%, transparent);
-    padding: 1px 5px;
-    border-radius: 2px;
+    margin-top: 10px;
   }
 
-  /* Comparison Grid */
-  .compare-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-    padding-bottom: 56px;
-  }
-  .compare-grid[data-cols="1"] {
-    grid-template-columns: 1fr;
-  }
-  .compare-grid[data-cols="3"] {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .font-card {
-    border: 1px solid var(--line);
-    background: var(--surface);
+  .size-control {
     display: flex;
-    flex-direction: column;
-    min-width: 0;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
-  }
-  .font-card.pinned {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent);
-  }
-
-  .card-head {
-    padding: 14px 18px 11px;
-    border-bottom: 1px solid var(--line);
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-    background: color-mix(in srgb, var(--paper-2) 45%, var(--surface));
-  }
-  .card-title-row {
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .card-title-row h2 {
-    margin: 0;
-    font-family: var(--sans-cn);
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 1.3;
-  }
-  .card-latin {
-    font-family: var(--mono);
-    font-size: 10.5px;
-    color: var(--muted);
-    letter-spacing: 0.03em;
-  }
-  .card-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-    margin-top: 7px;
-  }
-  .tag {
-    display: inline-flex;
     align-items: center;
-    gap: 4px;
-    font-family: var(--sans-cn);
-    font-size: 10.5px;
-    line-height: 1.35;
-    padding: 2px 6px;
-    border-radius: 2px;
-    background: var(--paper-2);
-    border: 1px solid var(--line);
-    color: var(--ink-soft);
+    gap: 8px;
+    flex: 1 1 220px;
+    min-width: 0;
+  }
+  .size-control label {
+    font-size: 12px;
+    color: var(--muted);
     white-space: nowrap;
   }
-  .tag.ok {
-    background: var(--green-bg);
-    border-color: var(--green-line);
-    color: var(--green);
+  .size-control input[type="range"] {
+    flex: 1;
+    min-width: 90px;
+    max-width: 200px;
+    cursor: pointer;
   }
-  .tag.warn {
-    background: var(--warn-bg);
-    border-color: var(--warn-line);
-    color: var(--warn);
-  }
-  .tag.accent {
-    background: var(--accent-soft);
-    border-color: color-mix(in srgb, var(--accent) 35%, transparent);
-    color: var(--accent);
+  .size-val {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink);
+    min-width: 36px;
   }
 
-  .card-actions {
+  .btn-row {
     display: flex;
     align-items: center;
     gap: 6px;
-    flex-shrink: 0;
+    flex-wrap: wrap;
   }
-  .icon-btn {
+
+  .btn {
     border: 1px solid var(--line);
     background: var(--surface);
     color: var(--muted);
-    font-family: var(--sans-cn);
-    font-size: 11px;
-    padding: 3px 8px;
-    border-radius: 3px;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 99px;
     white-space: nowrap;
     transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
   }
-  .icon-btn:hover {
+  .btn:hover {
     border-color: var(--line-strong);
     color: var(--ink);
   }
-  .icon-btn.active {
+  .btn.active {
     border-color: var(--accent);
     background: var(--accent-soft);
     color: var(--accent);
+    font-weight: 500;
   }
 
-  /* Specimen output area */
-  .card-specimen {
-    padding: 22px 20px 18px;
-    flex: 1;
-    min-width: 0;
-    overflow-wrap: anywhere;
+  /* Font picker */
+  .picker {
+    padding: 16px 0 14px;
+    border-bottom: 1px solid var(--line);
   }
-  .specimen-text {
-    margin: 0;
-    white-space: pre-wrap;
-    font-size: var(--preview-size);
-    line-height: var(--preview-leading);
-    letter-spacing: var(--preview-tracking);
-    font-weight: var(--preview-weight);
-    text-align: var(--preview-align);
-    color: var(--ink);
-    font-synthesis-weight: auto;
-  }
-  .specimen-text.no-synth {
-    font-synthesis-weight: none;
-  }
-  .specimen-bold-row {
-    margin-top: 14px;
-    padding-top: 12px;
-    border-top: 1px dashed var(--line);
-    white-space: pre-wrap;
-    font-size: max(14px, calc(var(--preview-size) * 0.88));
-    line-height: var(--preview-leading);
-    letter-spacing: var(--preview-tracking);
-    font-weight: 700;
-    text-align: var(--preview-align);
-    color: var(--ink);
-  }
-  .bold-label {
-    display: inline-block;
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: 400;
-    letter-spacing: 0.06em;
-    color: var(--muted);
-    margin-right: 8px;
-    vertical-align: 1px;
-  }
-
-  .card-foot {
-    padding: 10px 18px 12px;
-    border-top: 1px solid var(--line);
+  .picker-head {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: baseline;
-    gap: 12px;
-    font-family: var(--sans-cn);
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .picker-title {
     font-size: 12px;
-    line-height: 1.55;
     color: var(--muted);
   }
-  .card-note {
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    font-size: 12.5px;
+    color: var(--ink);
+    cursor: pointer;
+    user-select: none;
+    transition: opacity 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .chip input {
     margin: 0;
   }
-  .load-state {
+  .chip.off {
+    opacity: 0.48;
+    background: var(--paper-2);
+  }
+  .chip.allo {
+    border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+  }
+  .chip .sub-tag {
+    font-size: 10.5px;
+    color: var(--muted);
+  }
+
+  /* Clean vertical specimen list */
+  .list {
+    padding-bottom: 64px;
+  }
+  .row {
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .row-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .row-name {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .row-name strong {
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .row-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .row-badge {
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 3px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .status {
     font-family: var(--mono);
     font-size: 10.5px;
+    color: var(--muted);
     white-space: nowrap;
-    flex-shrink: 0;
     display: inline-flex;
     align-items: center;
     gap: 5px;
   }
-  .status-dot {
+  .status i {
     width: 6px;
     height: 6px;
     border-radius: 50%;
     background: var(--muted);
+    display: inline-block;
   }
-  .load-state.loaded {
+  .status.ok {
     color: var(--green);
   }
-  .load-state.loaded .status-dot {
+  .status.ok i {
     background: var(--green);
   }
-  .load-state.loading {
-    color: var(--warn);
-  }
-  .load-state.loading .status-dot {
-    background: var(--warn);
-  }
 
-  /* Pairing Sandbox View */
-  .pairing-panel {
-    padding: 24px 0 64px;
-  }
-  .pairing-presets {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 18px;
-    align-items: center;
-  }
-  .pairing-layout {
-    display: grid;
-    grid-template-columns: 320px minmax(0, 1fr);
-    gap: 24px;
-    align-items: start;
-  }
-  .pairing-sidebar {
-    border: 1px solid var(--line);
-    background: var(--surface);
-    padding: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .pairing-sidebar h3 {
+  .specimen {
     margin: 0;
-    font-family: var(--sans-cn);
-    font-size: 14px;
-    font-weight: 600;
-  }
-  .pairing-sidebar textarea,
-  .pairing-sidebar input[type="text"] {
-    width: 100%;
-    padding: 8px 10px;
-    border: 1px solid var(--line-strong);
-    border-radius: 3px;
-    background: var(--paper);
-    font-family: var(--sans-cn);
-    font-size: 13px;
-    line-height: 1.55;
-  }
-  .pairing-sidebar textarea {
-    field-sizing: content;
-    height: auto;
-    min-block-size: 3.5lh;
-    max-block-size: 9lh;
-  }
-
-  .article-stage {
-    border: 1px solid var(--line);
-    background: var(--surface);
-    padding: clamp(24px, 4vw, 48px) clamp(20px, 4.5vw, 56px);
-  }
-  .article-kicker {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    color: var(--muted);
-    margin-bottom: 14px;
-  }
-  .article-stage h2 {
-    margin: 0 0 18px;
-    font-size: clamp(28px, 4vw, 42px);
-    line-height: 1.28;
-    font-weight: 400;
-    letter-spacing: -0.015em;
-  }
-  .article-lead {
-    margin: 0 0 22px;
-    font-size: 18.5px;
-    line-height: 1.8;
-    color: var(--ink-soft);
-    padding-bottom: 18px;
-    border-bottom: 1px solid var(--line);
-  }
-  .article-body {
-    font-size: 17px;
-    line-height: 1.9;
     white-space: pre-wrap;
-  }
-  .article-body p {
-    margin: 0 0 16px;
-  }
-  .article-quote {
-    margin: 22px 0;
-    padding: 12px 18px;
-    border-left: 3px solid var(--accent);
-    background: var(--paper-2);
-    font-size: 16.5px;
-    line-height: 1.85;
-    color: var(--ink-soft);
-  }
-  .article-code-box {
-    margin-top: 24px;
-    border-top: 1px solid var(--line);
-    padding-top: 18px;
-  }
-  .code-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 8px;
-  }
-  pre {
-    margin: 0;
-    background: var(--code-bg);
-    color: var(--code-fg);
-    padding: 14px 16px;
-    border-radius: 3px;
-    overflow-x: auto;
-    font-family: var(--mono);
-    font-size: 12px;
-    line-height: 1.7;
+    overflow-wrap: anywhere;
+    font-size: var(--preview-size);
+    line-height: var(--preview-leading);
+    color: var(--ink);
   }
 
-  .empty-state {
-    grid-column: 1 / -1;
+  .empty {
+    padding: 48px 16px;
     text-align: center;
-    padding: 56px 24px;
-    border: 1px dashed var(--line-strong);
     color: var(--muted);
-    font-family: var(--sans-cn);
+    font-size: 14px;
   }
 
-  .toast {
-    position: fixed;
-    right: 22px;
-    bottom: 22px;
-    z-index: 60;
-    background: var(--ink);
-    color: var(--paper);
-    font-family: var(--sans-cn);
-    font-size: 12.5px;
-    padding: 9px 14px;
-    border-radius: 3px;
-    box-shadow: 0 8px 24px var(--shadow);
-    opacity: 0;
-    transform: translateY(8px);
-    pointer-events: none;
-    transition: opacity 0.18s ease, transform 0.18s ease;
-  }
-  .toast.show {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .footer-note {
-    border-top: 1px solid var(--line);
-    padding: 20px 0 36px;
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--muted);
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  [hidden] {
-    display: none !important;
-  }
-
-  @media (max-width: 980px) {
-    .compare-grid,
-    .compare-grid[data-cols="3"] {
-      grid-template-columns: 1fr;
-    }
-    .pairing-layout {
-      grid-template-columns: 1fr;
-    }
-  }
   @media (max-width: 600px) {
     .wrap {
       padding: 0 14px;
     }
-    .deck {
-      position: static;
-    }
-    .controls-grid {
-      grid-template-columns: 1fr 1fr;
+    .row {
+      padding: 18px 0;
     }
   }
 </style>
 </head>
 <body data-pagefind-ignore>
 
-<header class="top-header">
+<header class="top-bar">
   <div class="wrap">
-    <div class="header-row">
-      <div>
-        <div class="kicker"><b>FONT PLAYGROUND</b> · 中文博客宋体选型实时对照</div>
-        <h1>输入任意字，<em>同屏对比</em>多款宋体</h1>
-        <p class="subtitle">完整收录选型报告中的 9 款公开中文字体 + 系统基准，支持自由输入文本、调节字号/行高/字距/字重、叠加独立拉丁衬线（unicode-range 保护中文标点），并支持添加本机已装字体。</p>
+    <textarea id="sampleInput" class="sample-input" aria-label="输入任意中英文对比文字" placeholder="输入任意中文、英文、数字或标点…"></textarea>
+    <div class="mini-bar">
+      <div class="size-control">
+        <label for="sizeSlider">字号</label>
+        <input type="range" id="sizeSlider" min="14" max="56" step="1" value="20">
+        <span class="size-val" id="sizeVal">20px</span>
+        <button type="button" class="btn" data-size="17">正文</button>
+        <button type="button" class="btn" data-size="32">标题</button>
       </div>
-      <div class="header-actions">
-        <div class="segmented" role="tablist" aria-label="视图模式">
-          <button type="button" role="tab" id="tabCompare" aria-selected="true">同屏对比</button>
-          <button type="button" role="tab" id="tabPairing" aria-selected="false">标题 × 正文配对</button>
-        </div>
-        <div class="segmented" role="group" aria-label="配色模式">
-          <button type="button" data-theme="system" aria-pressed="true">跟随系统</button>
-          <button type="button" data-theme="light" aria-pressed="false">纸白</button>
-          <button type="button" data-theme="dark" aria-pressed="false">暗夜</button>
-        </div>
+      <div class="btn-row">
+        <button type="button" class="btn" id="clearBtn">清空</button>
+        <button type="button" class="btn" id="themeBtn">切换暗色</button>
       </div>
     </div>
   </div>
 </header>
 
-<!-- Compare Mode -->
-<div id="compareView">
-  <section class="deck" id="controlDeck" aria-label="测试文本与排版控制">
-    <div class="wrap">
-      <div class="input-block">
-        <div class="input-top">
-          <div class="preset-row" id="presetRow">
-            <span class="preset-label">PRESETS</span>
-          </div>
-          <div class="input-meta">
-            <span id="charCount">0 字</span>
-            <button type="button" class="ghost-btn" id="clearTextBtn">清空</button>
-            <button type="button" class="ghost-btn" id="toggleStickyBtn" aria-pressed="true" title="滚动时保持输入区吸顶">吸顶输入栏</button>
-            <button type="button" class="ghost-btn" id="resetBtn">重置参数</button>
-          </div>
-        </div>
-        <label class="visually-hidden" for="sampleInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">输入任意对比文字</label>
-        <textarea id="sampleInput" class="sample-input" placeholder="在这里输入或粘贴任意中文、英文、数字、标点，所有字体卡片会同步实时渲染…"></textarea>
-      </div>
-
-      <div class="controls-grid">
-        <div class="ctrl">
-          <div class="ctrl-head">
-            <label for="sizeSlider">字号</label>
-            <span class="ctrl-val" id="sizeVal">20px</span>
-          </div>
-          <input type="range" id="sizeSlider" min="12" max="72" step="1" value="20">
-          <div class="size-quick">
-            <button type="button" class="mini-btn" data-size="15">15</button>
-            <button type="button" class="mini-btn" data-size="17">17 正文</button>
-            <button type="button" class="mini-btn active" data-size="20">20</button>
-            <button type="button" class="mini-btn" data-size="32">32 标题</button>
-            <button type="button" class="mini-btn" data-size="48">48 大字</button>
-          </div>
-        </div>
-
-        <div class="ctrl">
-          <div class="ctrl-head">
-            <label for="leadingSlider">行高</label>
-            <span class="ctrl-val" id="leadingVal">1.85</span>
-          </div>
-          <input type="range" id="leadingSlider" min="1.05" max="2.4" step="0.05" value="1.85">
-        </div>
-
-        <div class="ctrl">
-          <div class="ctrl-head">
-            <label for="trackingSlider">字距</label>
-            <span class="ctrl-val" id="trackingVal">0.00em</span>
-          </div>
-          <input type="range" id="trackingSlider" min="-0.05" max="0.2" step="0.01" value="0">
-        </div>
-
-        <div class="ctrl">
-          <div class="ctrl-head">
-            <label for="weightSelect">字重</label>
-            <span class="ctrl-val" id="weightVal">400</span>
-          </div>
-          <select id="weightSelect">
-            <option value="200">200 · ExtraLight</option>
-            <option value="300">300 · Light</option>
-            <option value="400" selected>400 · Regular（默认）</option>
-            <option value="500">500 · Medium</option>
-            <option value="600">600 · SemiBold</option>
-            <option value="700">700 · Bold</option>
-            <option value="900">900 · Black</option>
-          </select>
-        </div>
-
-        <div class="ctrl">
-          <div class="ctrl-head">
-            <label for="latinSelect">西文混排</label>
-            <span class="ctrl-val" id="latinBadge">原配</span>
-          </div>
-          <select id="latinSelect">
-            <option value="none" selected>原配拉丁（仅中文字体自身）</option>
-            <option value="latin-newsreader">+ Latin Newsreader（仅 ASCII/Latin-1）</option>
-            <option value="tito-allo">+ Tito Allo（本地西文 · 仅 ASCII）</option>
-            <option value="literata">+ Literata（Google Fonts）</option>
-            <option value="spectral">+ Spectral（Google Fonts）</option>
-            <option value="crimson">+ Crimson Pro（Google Fonts）</option>
-            <option value="garamond">+ EB Garamond（Google Fonts）</option>
-          </select>
-        </div>
-
-        <div class="ctrl">
-          <div class="ctrl-head">
-            <label>对比辅助</label>
-            <span class="ctrl-val" id="colsLabel">2 列</span>
-          </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-            <div class="segmented" role="group" aria-label="列数切换">
-              <button type="button" data-cols="1" aria-pressed="false">单栏</button>
-              <button type="button" data-cols="2" aria-pressed="true">双栏</button>
-              <button type="button" data-cols="3" aria-pressed="false">三栏</button>
-            </div>
-            <button type="button" class="ghost-btn" id="toggleBoldRowBtn" aria-pressed="false" title="在每张卡片下方同时展示 700 加粗对比">附粗体行</button>
-          </div>
-        </div>
+<main class="wrap">
+  <section class="picker" aria-label="选择要对比的字体">
+    <div class="picker-head">
+      <span class="picker-title">勾选要同时对比的字体（含 Allo 西文混排）</span>
+      <div class="btn-row">
+        <button type="button" class="btn" data-group="default">默认推荐</button>
+        <button type="button" class="btn" data-group="allo">只看 Allo 混排</button>
+        <button type="button" class="btn" data-group="body">只看正文</button>
+        <button type="button" class="btn" data-group="display">只看标题</button>
+        <button type="button" class="btn" data-group="all">全选</button>
       </div>
     </div>
+    <div class="chips" id="chips"></div>
   </section>
 
-  <main class="wrap">
-    <div class="toolbar-bar">
-      <div class="toolbar-group" id="categoryFilters">
-        <button type="button" class="pill-btn active" data-filter="all">全部候选</button>
-        <button type="button" class="pill-btn" data-filter="body">正文候选</button>
-        <button type="button" class="pill-btn" data-filter="display">标题候选</button>
-        <button type="button" class="pill-btn" data-filter="pinned">仅看置顶</button>
-      </div>
-
-      <div class="toolbar-group">
-        <button type="button" class="ghost-btn" id="toggleSynthBtn" aria-pressed="false" title="关闭浏览器对单字重字体的伪粗合成，观察真实字重能力">禁用伪粗体</button>
-        <form class="add-local-form" id="addLocalForm">
-          <input type="text" id="localFontInput" placeholder="添加本机字体如 FZShuSong-Z01" aria-label="输入本机已安装字体名称">
-          <button type="submit">+ 添加</button>
-        </form>
-      </div>
-    </div>
-
-    <div class="font-toggle-bar" id="fontToggleBar" aria-label="勾选要显示的字体"></div>
-
-    <div class="latin-banner" id="latinBanner" hidden></div>
-
-    <section class="compare-grid" id="compareGrid" data-cols="2" aria-label="多字体实时对比结果"></section>
-  </main>
-</div>
-
-<!-- Pairing Sandbox Mode -->
-<div id="pairingView" hidden>
-  <main class="wrap pairing-panel">
-    <div class="pairing-presets" id="pairingPresets">
-      <span class="preset-label">REPORT STACKS</span>
-    </div>
-
-    <div class="pairing-layout">
-      <aside class="pairing-sidebar">
-        <h3>组合配置</h3>
-        <div class="ctrl">
-          <label for="pairHeadingFont">标题字体</label>
-          <select id="pairHeadingFont"></select>
-        </div>
-        <div class="ctrl">
-          <label for="pairBodyFont">正文字体</label>
-          <select id="pairBodyFont"></select>
-        </div>
-        <div class="ctrl">
-          <label for="pairLatinFont">独立拉丁字体</label>
-          <select id="pairLatinFont">
-            <option value="none">不覆盖（使用中文字体原配）</option>
-            <option value="latin-newsreader" selected>Latin Newsreader（仅 ASCII/Latin-1）</option>
-            <option value="tito-allo">Tito Allo（本地西文 · 仅 ASCII）</option>
-            <option value="literata">Literata</option>
-            <option value="spectral">Spectral</option>
-            <option value="crimson">Crimson Pro</option>
-            <option value="garamond">EB Garamond</option>
-          </select>
-        </div>
-        <div class="ctrl">
-          <div class="ctrl-head">
-            <label for="pairBodySize">正文字号</label>
-            <span class="ctrl-val" id="pairBodySizeVal">17px</span>
-          </div>
-          <input type="range" id="pairBodySize" min="14" max="24" step="1" value="17">
-        </div>
-        <div class="ctrl">
-          <label for="pairTitleInput">模拟标题</label>
-          <input type="text" id="pairTitleInput" value="中文排版与 Web 的边界：给博客挑一套更讲究的宋体">
-        </div>
-        <div class="ctrl">
-          <label for="pairQuoteInput">模拟引文</label>
-          <input type="text" id="pairQuoteInput" value="“中文字体自带的拉丁，永远是附属品。把西文单独请一个衬线体，是收益最高的一步。”">
-        </div>
-        <div class="ctrl">
-          <label for="pairBodyInput">模拟正文</label>
-          <textarea id="pairBodyInput">技术写作绕不开 Transformer、context window、unicode-range 这类英文术语。好的宋体不只是横细竖粗，更要在小字号下保持灰度均匀，让英文与数字自然嵌入中文的节奏。
-
-我们在 2026 年重新审视中文博客字体时，会发现“好看”和“耐读”是两回事——大字适合表达性格，正文则更看重克制、规范字形与真实字重。The quick brown fox jumps over the lazy dog. 1234567890</textarea>
-        </div>
-      </aside>
-
-      <article class="article-stage" id="articleStage">
-        <div class="article-kicker" id="pairStackSummary">HEADING / BODY PREVIEW</div>
-        <h2 id="stageTitle"></h2>
-        <p class="article-lead" id="stageLead">一条短引言，用来测试标题字与正文字在字号过渡、英文混排与灰度节奏上的衔接是否自然。</p>
-        <div class="article-body" id="stageBody"></div>
-        <blockquote class="article-quote" id="stageQuote"></blockquote>
-
-        <div class="article-code-box">
-          <div class="code-bar">
-            <span class="kicker">GENERATED CSS STACK</span>
-            <button type="button" class="icon-btn" id="copyPairCssBtn">复制 CSS</button>
-          </div>
-          <pre><code id="pairCssOutput"></code></pre>
-        </div>
-      </article>
-    </div>
-  </main>
-</div>
-
-<footer class="wrap footer-note">
-  <span>字体源：Google Fonts + ZeoSeven FontsAPI（按需 unicode-range 分片实时加载）</span>
-  <span>提示：选型对比使用公开 CDN，正式博客建议用 cn-font-split 自托管</span>
-</footer>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <section class="list" id="list" aria-label="字体对比列表"></section>
+</main>
 
 <script>
 (() => {
-  const PRESETS = [
-    {
-      id: 'report-mix',
-      label: '中英混排正文',
-      size: 17,
-      leading: 1.9,
-      text: '技术写作绕不开 Transformer、context window 这类英文术语。好的宋体不只是横细竖粗，更要在小字号下保持灰度均匀，让英文与数字自然嵌入中文的节奏。“中文引号”与——破折号…… The quick brown fox jumps over the lazy dog. 1234567890'
-    },
-    {
-      id: 'blog-title',
-      label: '博客标题短句',
-      size: 34,
-      leading: 1.35,
-      text: "中文排版与 Web 的边界\n头头咖啡屋 / Tito's Cafe · 2026 年度回顾"
-    },
-    {
-      id: 'glyph-check',
-      label: '陆标 / 生僻 / 标点检测',
-      size: 26,
-      leading: 1.65,
-      text: '骨直真具角华门为没清道遥辶示衤 饕餮鬱憂薔薇 壹贰叁\n“双引号” ‘单引号’ 《书名号》 —— 破折号 …… 省略号 0123456789 O0 Il1'
-    },
-    {
-      id: 'essay',
-      label: '随笔散文',
-      size: 18,
-      leading: 1.95,
-      text: '庭有枇杷树，吾妻死之年所手植也，今已亭亭如盖矣。冬日午后的阳光斜斜地落在桌面，咖啡杯沿升起一点很轻的热气，时间仿佛慢了半拍。'
-    },
-    {
-      id: 'single-big',
-      label: '大字细节品鉴',
-      size: 56,
-      leading: 1.25,
-      text: '永和九年 · 宋明风骨 AbgQ&'
-    }
-  ];
+  const DEFAULT_TEXT = "技术写作绕不开 Transformer、context window 这类英文术语。好的宋体不只是横细竖粗，更要在小字号下保持灰度均匀。“中文引号”与——破折号……\n头头咖啡屋 / Tito's Cafe · 2026";
 
-  const LATIN_OPTIONS = {
-    none: {
-      label: '原配',
-      family: '',
-      unicodeSafe: false,
-      note: ''
-    },
-    'latin-newsreader': {
-      label: 'Newsreader',
-      family: '"Latin Newsreader"',
-      unicodeSafe: true,
-      note: '已启用 <strong>Latin Newsreader</strong>（仅接管 <code>U+0020–007E, U+00A0–00FF</code>），英文与数字走 Newsreader，中文引号 “ ”、破折号 ——、省略号 …… 仍归各中文字体。'
-    },
-    'tito-allo': {
-      label: 'Tito Allo',
-      family: '"Tito Allo"',
-      unicodeSafe: true,
-      note: '已启用本站现用西文 <strong>Allo</strong>（<code>/fonts/Allo-subset.woff2</code>，<code>size-adjust: 102%</code>，仅接管 ASCII/Latin-1），方便直接对照本站现有西文观感。'
-    },
-    literata: {
-      label: 'Literata',
-      family: '"Literata"',
-      unicodeSafe: false,
-      note: '当前通过 Google Fonts 引入 <strong>Literata</strong>。注意：Google Fonts 默认 latin 子集含 <code>U+2000–206F</code>，会同时接管中文引号与破折号；正式上线请按报告方式自定义 <code>unicode-range</code>。'
-    },
-    spectral: {
-      label: 'Spectral',
-      family: '"Spectral"',
-      unicodeSafe: false,
-      note: '当前通过 Google Fonts 引入 <strong>Spectral</strong>（屏显衬线）。注意 Google Fonts 默认 latin 子集含 <code>U+2000–206F</code>，正式上线建议自建 <code>unicode-range</code> 限制在 ASCII/Latin-1。'
-    },
-    crimson: {
-      label: 'Crimson Pro',
-      family: '"Crimson Pro"',
-      unicodeSafe: false,
-      note: '当前通过 Google Fonts 引入 <strong>Crimson Pro</strong>（偏文学印刷感）。正式上线建议限制 <code>unicode-range</code> 避免影响中文全角标点。'
-    },
-    garamond: {
-      label: 'EB Garamond',
-      family: '"EB Garamond"',
-      unicodeSafe: false,
-      note: '当前通过 Google Fonts 引入 <strong>EB Garamond</strong>（古典人文衬线）。正式上线建议限制 <code>unicode-range</code> 避免影响中文全角标点。'
-    }
-  };
-
-  const DEFAULT_FONTS = [
+  const FONTS = [
     {
-      id: 'noto',
-      name: '思源宋体',
-      latinName: 'Noto Serif SC',
-      family: '"Noto Serif SC"',
-      probeFamily: 'Noto Serif SC',
-      category: 'body',
-      badge: '正文基准',
-      license: 'OFL 1.1',
-      licenseTone: 'ok',
-      weights: '多字重 200–900',
-      multiWeight: true,
-      charset: 'GB 18030',
-      source: 'Google Fonts',
-      note: '工程最完整、字重全；中文扎实，痛点是原配拉丁偏宽偏重，配独立西文最省心。',
-      enabled: true,
-      pinned: false
+      id: 'lxgw-allo',
+      name: '霞鹜新致宋 + Allo',
+      meta: 'Allo + LXGW Neo ZhiSong',
+      badge: '本站现用',
+      stack: '"Allo Latin", "LXGW Neo ZhiSong", serif',
+      probe: 'LXGW Neo ZhiSong',
+      group: ['default', 'allo', 'body'],
+      checked: true
     },
     {
-      id: 'wenyuan',
-      name: '文渊宋体',
-      latinName: 'WenYuan Serif SC VF',
-      family: '"WenYuan Serif SC VF"',
-      probeFamily: 'WenYuan Serif SC VF',
-      category: 'body',
-      badge: '正文升级首选',
-      license: 'OFL 1.1',
-      licenseTone: 'ok',
-      weights: '6 字重可变',
-      multiWeight: true,
-      charset: 'GB 18030-2022 L2',
-      source: 'ZSFT #415',
-      note: '修正了思源中部分不合大陆规范的字形，400/700 都是真字重，最稳的思源升级版。',
-      enabled: true,
-      pinned: false
+      id: 'wenyuan-allo',
+      name: '文渊宋体 + Allo',
+      meta: 'Allo + WenYuan Serif SC VF',
+      badge: 'Allo 混排',
+      stack: '"Allo Latin", "WenYuan Serif SC VF", serif',
+      probe: 'WenYuan Serif SC VF',
+      group: ['default', 'allo', 'body'],
+      checked: true
     },
     {
-      id: 'clearhan',
-      name: '屏显臻宋',
-      latinName: 'Clear Han Serif',
-      family: '"Clear Han Serif"',
-      probeFamily: 'Clear Han Serif',
-      category: 'body',
-      badge: '屏显清爽',
-      license: 'OFL 1.1',
-      licenseTone: 'ok',
-      weights: '仅 Regular',
-      multiWeight: false,
-      charset: '约 3.08 万字',
-      source: 'ZSFT #79',
-      note: '基于思源屏显版优化，小字号清爽精神；单字重，强调避免依赖浏览器伪粗。',
-      enabled: true,
-      pinned: false
+      id: 'noto-allo',
+      name: '思源宋体 + Allo',
+      meta: 'Allo + Noto Serif SC',
+      badge: 'Allo 混排',
+      stack: '"Allo Latin", "Noto Serif SC", serif',
+      probe: 'Noto Serif SC',
+      group: ['default', 'allo', 'body'],
+      checked: true
     },
     {
-      id: 'lxgw',
-      name: '霞鹜新致宋',
-      latinName: 'LXGW Neo ZhiSong',
-      family: '"LXGW Neo ZhiSong"',
-      probeFamily: 'LXGW Neo ZhiSong',
-      category: 'body',
-      badge: '本站现用 / 文学',
-      license: 'IPA 1.0',
-      licenseTone: 'warn',
-      weights: '仅 Regular',
-      multiWeight: false,
-      charset: '约 2.2 万字',
-      source: 'ZSFT #22',
-      note: '日系 IPAmj 明朝底子改大陆规范，清瘦有静气；需留意 IPA 网页嵌入条款，且仅单字重。',
-      enabled: true,
-      pinned: false
+      id: 'clearhan-allo',
+      name: '屏显臻宋 + Allo',
+      meta: 'Allo + Clear Han Serif',
+      badge: 'Allo 混排',
+      stack: '"Allo Latin", "Clear Han Serif", serif',
+      probe: 'Clear Han Serif',
+      group: ['default', 'allo', 'body'],
+      checked: true
+    },
+    {
+      id: 'noto-newsreader',
+      name: '思源宋体 + Newsreader',
+      meta: 'Newsreader + Noto Serif SC',
+      badge: '报告推荐',
+      stack: '"Newsreader Latin", "Noto Serif SC", serif',
+      probe: 'Noto Serif SC',
+      group: ['default', 'body'],
+      checked: true
+    },
+    {
+      id: 'wenyuan-newsreader',
+      name: '文渊宋体 + Newsreader',
+      meta: 'Newsreader + WenYuan Serif SC VF',
+      badge: '报告推荐',
+      stack: '"Newsreader Latin", "WenYuan Serif SC VF", serif',
+      probe: 'WenYuan Serif SC VF',
+      group: ['default', 'body'],
+      checked: true
     },
     {
       id: 'siyuanwin',
       name: '司源赢宋',
-      latinName: 'CorpSrcWinSong',
-      family: '"CorpSrcWinSong"',
-      probeFamily: 'CorpSrcWinSong',
-      category: 'display',
-      badge: '中英标题首选',
-      license: 'OFL 1.1',
-      licenseTone: 'ok',
-      weights: '仅 Regular',
-      multiWeight: false,
-      charset: '约 6762 字',
-      source: 'ZSFT #634',
-      note: '思源横向压缩 + 内置 Instrument Serif 拉丁，中英文粗细节奏高度协调，适合英文多的标题。',
-      enabled: true,
-      pinned: false
+      meta: 'CorpSrcWinSong · 自带 Instrument Serif',
+      badge: '标题',
+      stack: '"CorpSrcWinSong", serif',
+      probe: 'CorpSrcWinSong',
+      group: ['default', 'display'],
+      checked: true
     },
     {
       id: 'duanzhuang',
       name: '香萃端庄宋体',
-      latinName: 'XCDUANZHUANGSONG',
-      family: '"XCDUANZHUANGSONG"',
-      probeFamily: 'XCDUANZHUANGSONG',
-      category: 'display',
-      badge: '杂志 / 封面',
-      license: 'OFL 1.1',
-      licenseTone: 'ok',
-      weights: '仅 Regular',
-      multiWeight: false,
-      charset: 'GB2312',
-      source: 'ZSFT #978',
-      note: '重心高、字形修长，内置 DM Serif Display 高对比拉丁；大字极上镜，小字号横画偏细。',
-      enabled: true,
-      pinned: false
+      meta: 'XCDUANZHUANGSONG · 自带 DM Serif Display',
+      badge: '标题',
+      stack: '"XCDUANZHUANGSONG", serif',
+      probe: 'XCDUANZHUANGSONG',
+      group: ['default', 'display'],
+      checked: true
+    },
+    {
+      id: 'kinghwa-allo',
+      name: '京华老宋体 + Allo',
+      meta: 'Allo + KingHwaOldSong',
+      badge: 'Allo 混排',
+      stack: '"Allo Latin", "KingHwaOldSong", serif',
+      probe: 'KingHwaOldSong',
+      group: ['allo', 'display'],
+      checked: false
+    },
+    {
+      id: 'huiwen-allo',
+      name: '汇文明朝体 + Allo',
+      meta: 'Allo + Huiwen-mincho',
+      badge: 'Allo 混排',
+      stack: '"Allo Latin", "Huiwen-mincho", serif',
+      probe: 'Huiwen-mincho',
+      group: ['allo', 'display'],
+      checked: false
+    },
+    {
+      id: 'noto',
+      name: '思源宋体（原配）',
+      meta: 'Noto Serif SC',
+      badge: '',
+      stack: '"Noto Serif SC", serif',
+      probe: 'Noto Serif SC',
+      group: ['body'],
+      checked: false
+    },
+    {
+      id: 'wenyuan',
+      name: '文渊宋体（原配）',
+      meta: 'WenYuan Serif SC VF',
+      badge: '',
+      stack: '"WenYuan Serif SC VF", serif',
+      probe: 'WenYuan Serif SC VF',
+      group: ['body'],
+      checked: false
+    },
+    {
+      id: 'clearhan',
+      name: '屏显臻宋（原配）',
+      meta: 'Clear Han Serif',
+      badge: '',
+      stack: '"Clear Han Serif", serif',
+      probe: 'Clear Han Serif',
+      group: ['body'],
+      checked: false
+    },
+    {
+      id: 'lxgw',
+      name: '霞鹜新致宋（原配）',
+      meta: 'LXGW Neo ZhiSong',
+      badge: '',
+      stack: '"LXGW Neo ZhiSong", serif',
+      probe: 'LXGW Neo ZhiSong',
+      group: ['body'],
+      checked: false
     },
     {
       id: 'kinghwa',
-      name: '京华老宋体',
-      latinName: 'KingHwaOldSong',
-      family: '"KingHwaOldSong"',
-      probeFamily: 'KingHwaOldSong',
-      category: 'display',
-      badge: '1961 老宋',
-      license: '免费商用(禁改)',
-      licenseTone: 'warn',
-      weights: '仅 Regular',
-      multiWeight: false,
-      charset: '老宋字集',
-      source: 'ZSFT #309',
-      note: '复刻 1961 新华字模 61-1，桃形点与鹅头勾厚重圆润；切片自托管合规性不如 OFL 干净。',
-      enabled: true,
-      pinned: false
+      name: '京华老宋体（原配）',
+      meta: 'KingHwaOldSong · 1961 老宋',
+      badge: '标题',
+      stack: '"KingHwaOldSong", serif',
+      probe: 'KingHwaOldSong',
+      group: ['display'],
+      checked: false
     },
     {
       id: 'huiwen',
-      name: '汇文明朝体',
-      latinName: 'Huiwen-mincho',
-      family: '"Huiwen-mincho"',
-      probeFamily: 'Huiwen-mincho',
-      category: 'display',
-      badge: '旧铅字 / 引文',
-      license: 'Public Domain',
-      licenseTone: 'ok',
-      weights: '仅 Regular',
-      multiWeight: false,
-      charset: '约 1.4 万字',
-      source: 'ZSFT #256',
-      note: '旧报刊铅字压印感，字面偏黑、旧字形多，排短标题、书评和引文极有味道。',
-      enabled: true,
-      pinned: false
+      name: '汇文明朝体（原配）',
+      meta: 'Huiwen-mincho · 旧铅字',
+      badge: '标题',
+      stack: '"Huiwen-mincho", serif',
+      probe: 'Huiwen-mincho',
+      group: ['display'],
+      checked: false
     },
     {
       id: 'siyin',
       name: '思印宋',
-      latinName: 'SiyinSong',
-      family: '"SiyinSong"',
-      probeFamily: 'SiyinSong',
-      category: 'display',
-      badge: '活字毛边',
-      license: 'OFL 1.1',
-      licenseTone: 'ok',
-      weights: '仅 Regular',
-      multiWeight: false,
-      charset: 'GB2312',
-      source: 'ZSFT #892',
-      note: '思源压窄 20% 加活字印刷毛边与墨迹残留，适合大号短句与诗集感封面，小字会显毛躁。',
-      enabled: true,
-      pinned: false
+      meta: 'SiyinSong · 活字毛边',
+      badge: '标题',
+      stack: '"SiyinSong", serif',
+      probe: 'SiyinSong',
+      group: ['display'],
+      checked: false
     },
     {
-      id: 'system-song',
+      id: 'system',
       name: '系统默认宋体',
-      latinName: 'Songti SC / SimSun',
-      family: '"Songti SC", "STSong", "SimSun"',
-      probeFamily: null,
-      category: 'body',
-      badge: '零流量基准',
-      license: '系统自带',
-      licenseTone: 'neutral',
-      weights: '随系统',
-      multiWeight: true,
-      charset: '系统全集',
-      source: 'Local OS',
-      note: '用于和各类 WebFont 对比的操作系统原生基准（macOS 为华文宋体，Windows 为中易宋体）。',
-      enabled: false,
-      pinned: false
+      meta: 'Songti SC / STSong / SimSun',
+      badge: '系统',
+      stack: '"Songti SC", "STSong", "SimSun", serif',
+      probe: null,
+      group: ['body'],
+      checked: false
     }
   ];
 
-  const PAIRING_PRESETS = [
-    {
-      label: '推荐一：Noto + Newsreader',
-      heading: 'noto',
-      body: 'noto',
-      latin: 'latin-newsreader'
-    },
-    {
-      label: '推荐二：司源赢宋 × 文渊宋体',
-      heading: 'siyuanwin',
-      body: 'wenyuan',
-      latin: 'latin-newsreader'
-    },
-    {
-      label: '推荐三：香萃端庄 × 文渊宋体',
-      heading: 'duanzhuang',
-      body: 'wenyuan',
-      latin: 'latin-newsreader'
-    },
-    {
-      label: '推荐四：京华老宋 × 屏显臻宋',
-      heading: 'kinghwa',
-      body: 'clearhan',
-      latin: 'crimson'
-    },
-    {
-      label: '本站现用：霞鹜新致宋 + Allo',
-      heading: 'lxgw',
-      body: 'lxgw',
-      latin: 'tito-allo'
-    }
-  ];
+  const input = document.getElementById('sampleInput');
+  const sizeSlider = document.getElementById('sizeSlider');
+  const sizeVal = document.getElementById('sizeVal');
+  const clearBtn = document.getElementById('clearBtn');
+  const themeBtn = document.getElementById('themeBtn');
+  const chipsEl = document.getElementById('chips');
+  const listEl = document.getElementById('list');
+  const schemeMeta = document.querySelector('meta[name="color-scheme"]');
 
-  const STORAGE_KEY = 'tito-font-compare-state-v1';
+  let text = DEFAULT_TEXT;
+  let size = 20;
 
-  const state = {
-    mode: 'compare',
-    text: PRESETS[0].text,
-    activePreset: PRESETS[0].id,
-    size: 20,
-    leading: 1.85,
-    tracking: 0,
-    weight: 400,
-    latin: 'none',
-    cols: 2,
-    filter: 'all',
-    showBoldRow: false,
-    disableSynth: false,
-    stickyDeck: true,
-    fonts: DEFAULT_FONTS.map(f => ({ ...f })),
-    pairHeading: 'siyuanwin',
-    pairBody: 'wenyuan',
-    pairLatin: 'latin-newsreader',
-    pairBodySize: 17
-  };
-
-  function loadSavedState() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      const saved = JSON.parse(raw);
-      if (typeof saved.text === 'string') state.text = saved.text;
-      if (typeof saved.size === 'number') state.size = saved.size;
-      if (typeof saved.leading === 'number') state.leading = saved.leading;
-      if (typeof saved.tracking === 'number') state.tracking = saved.tracking;
-      if (typeof saved.weight === 'number') state.weight = saved.weight;
-      if (typeof saved.latin === 'string' && LATIN_OPTIONS[saved.latin]) state.latin = saved.latin;
-      if ([1, 2, 3].includes(saved.cols)) state.cols = saved.cols;
-      if (typeof saved.showBoldRow === 'boolean') state.showBoldRow = saved.showBoldRow;
-      if (typeof saved.disableSynth === 'boolean') state.disableSynth = saved.disableSynth;
-      if (typeof saved.stickyDeck === 'boolean') state.stickyDeck = saved.stickyDeck;
-      if (Array.isArray(saved.customFonts)) {
-        saved.customFonts.forEach(cf => {
-          if (cf && cf.id && cf.name && cf.family) {
-            state.fonts.push(cf);
-          }
-        });
-      }
-      if (saved.fontFlags && typeof saved.fontFlags === 'object') {
-        state.fonts.forEach(f => {
-          if (saved.fontFlags[f.id]) {
-            f.enabled = !!saved.fontFlags[f.id].enabled;
-            f.pinned = !!saved.fontFlags[f.id].pinned;
-          }
-        });
-      }
-    } catch {}
-  }
-
-  function saveState() {
-    try {
-      const fontFlags = {};
-      const customFonts = [];
-      state.fonts.forEach(f => {
-        fontFlags[f.id] = { enabled: f.enabled, pinned: f.pinned };
-        if (f.category === 'local') customFonts.push(f);
-      });
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        text: state.text,
-        size: state.size,
-        leading: state.leading,
-        tracking: state.tracking,
-        weight: state.weight,
-        latin: state.latin,
-        cols: state.cols,
-        showBoldRow: state.showBoldRow,
-        disableSynth: state.disableSynth,
-        stickyDeck: state.stickyDeck,
-        fontFlags,
-        customFonts
-      }));
-    } catch {}
-  }
-
-  // DOM refs
-  const $ = (sel) => document.querySelector(sel);
-  const sampleInput = $('#sampleInput');
-  const charCount = $('#charCount');
-  const presetRow = $('#presetRow');
-  const sizeSlider = $('#sizeSlider');
-  const sizeVal = $('#sizeVal');
-  const leadingSlider = $('#leadingSlider');
-  const leadingVal = $('#leadingVal');
-  const trackingSlider = $('#trackingSlider');
-  const trackingVal = $('#trackingVal');
-  const weightSelect = $('#weightSelect');
-  const weightVal = $('#weightVal');
-  const latinSelect = $('#latinSelect');
-  const latinBadge = $('#latinBadge');
-  const latinBanner = $('#latinBanner');
-  const colsLabel = $('#colsLabel');
-  const toggleBoldRowBtn = $('#toggleBoldRowBtn');
-  const toggleSynthBtn = $('#toggleSynthBtn');
-  const toggleStickyBtn = $('#toggleStickyBtn');
-  const controlDeck = $('#controlDeck');
-  const fontToggleBar = $('#fontToggleBar');
-  const compareGrid = $('#compareGrid');
-  const categoryFilters = $('#categoryFilters');
-  const addLocalForm = $('#addLocalForm');
-  const localFontInput = $('#localFontInput');
-  const toastEl = $('#toast');
-
-  // Pairing refs
-  const compareView = $('#compareView');
-  const pairingView = $('#pairingView');
-  const tabCompare = $('#tabCompare');
-  const tabPairing = $('#tabPairing');
-  const pairingPresets = $('#pairingPresets');
-  const pairHeadingFont = $('#pairHeadingFont');
-  const pairBodyFont = $('#pairBodyFont');
-  const pairLatinFont = $('#pairLatinFont');
-  const pairBodySize = $('#pairBodySize');
-  const pairBodySizeVal = $('#pairBodySizeVal');
-  const pairTitleInput = $('#pairTitleInput');
-  const pairQuoteInput = $('#pairQuoteInput');
-  const pairBodyInput = $('#pairBodyInput');
-  const stageTitle = $('#stageTitle');
-  const stageLead = $('#stageLead');
-  const stageBody = $('#stageBody');
-  const stageQuote = $('#stageQuote');
-  const pairStackSummary = $('#pairStackSummary');
-  const pairCssOutput = $('#pairCssOutput');
-
-  let toastTimer = null;
-  function showToast(msg) {
-    toastEl.textContent = msg;
-    toastEl.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
-  }
-
-  function buildFontStack(font, latinKey) {
-    const latin = LATIN_OPTIONS[latinKey];
-    const parts = [];
-    if (latin && latin.family) {
-      parts.push(latin.family);
-    }
-    parts.push(font.family);
-    parts.push('serif');
-    return parts.join(', ');
-  }
-
-  function buildCopyableCss(font, latinKey) {
-    const stack = buildFontStack(font, latinKey);
-    const lines = [];
-    if (latinKey === 'latin-newsreader') {
-      lines.push(
-`/* 仅接管 ASCII + Latin-1，避免抢占中文标点 */
-@font-face {
-  font-family: "Latin Newsreader";
-  src: url("https://fonts.gstatic.com/s/newsreader/v26/cY9AfjOCX1hbuyalUrK4397yjIJFJpc.woff2") format("woff2");
-  font-weight: 200 800;
-  font-display: swap;
-  unicode-range: U+0020-007E, U+00A0-00FF;
-}
-`
-      );
-    }
-    lines.push(`font-family: ${stack};`);
-    lines.push(`font-size: ${state.size}px;`);
-    lines.push(`line-height: ${state.leading};`);
-    if (state.tracking !== 0) {
-      lines.push(`letter-spacing: ${state.tracking}em;`);
-    }
-    if (state.weight !== 400) {
-      lines.push(`font-weight: ${state.weight};`);
-    }
-    return lines.join('\n');
-  }
-
-  function applyCssVars() {
-    const root = document.documentElement.style;
-    root.setProperty('--preview-size', `${state.size}px`);
-    root.setProperty('--preview-leading', String(state.leading));
-    root.setProperty('--preview-tracking', `${state.tracking}em`);
-    root.setProperty('--preview-weight', String(state.weight));
-
-    sizeVal.textContent = `${state.size}px`;
-    leadingVal.textContent = state.leading.toFixed(2);
-    trackingVal.textContent = `${state.tracking >= 0 ? '' : ''}${state.tracking.toFixed(2)}em`;
-    weightVal.textContent = String(state.weight);
-    latinBadge.textContent = LATIN_OPTIONS[state.latin]?.label || '原配';
-    colsLabel.textContent = `${state.cols} 列`;
-    compareGrid.dataset.cols = String(state.cols);
-
-    document.querySelectorAll('.size-quick .mini-btn').forEach(btn => {
-      btn.classList.toggle('active', Number(btn.dataset.size) === state.size);
-    });
-    document.querySelectorAll('[data-cols]').forEach(btn => {
-      if (btn.tagName === 'BUTTON') {
-        btn.setAttribute('aria-pressed', String(Number(btn.dataset.cols) === state.cols));
-      }
-    });
-
-    toggleBoldRowBtn.setAttribute('aria-pressed', String(state.showBoldRow));
-    toggleSynthBtn.setAttribute('aria-pressed', String(state.disableSynth));
-    toggleStickyBtn.setAttribute('aria-pressed', String(state.stickyDeck));
-    controlDeck.classList.toggle('unpinned', !state.stickyDeck);
-
-    const latinInfo = LATIN_OPTIONS[state.latin];
-    if (latinInfo && latinInfo.note) {
-      latinBanner.innerHTML = `<span>${latinInfo.note}</span>`;
-      latinBanner.hidden = false;
-    } else {
-      latinBanner.hidden = true;
-    }
-  }
-
-  function updateCharCount() {
-    const len = Array.from(state.text).length;
-    const cjk = (state.text.match(/[\u4e00-\u9fff]/g) || []).length;
-    charCount.textContent = `${len} 字符 · ${cjk} 汉字`;
-  }
-
-  function renderPresets() {
-    presetRow.innerHTML = '<span class="preset-label">PRESETS</span>';
-    PRESETS.forEach(preset => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'pill-btn' + (state.activePreset === preset.id ? ' active' : '');
-      btn.textContent = preset.label;
-      btn.addEventListener('click', () => {
-        state.text = preset.text;
-        state.activePreset = preset.id;
-        state.size = preset.size;
-        state.leading = preset.leading;
-        sampleInput.value = preset.text;
-        sizeSlider.value = String(preset.size);
-        leadingSlider.value = String(preset.leading);
-        applyCssVars();
-        updateCharCount();
-        syncSpecimenText();
-        renderPresets();
-        saveState();
-      });
-      presetRow.appendChild(btn);
+  function applySize(px) {
+    size = px;
+    sizeSlider.value = String(px);
+    sizeVal.textContent = `${px}px`;
+    const leading = px >= 30 ? 1.4 : 1.85;
+    document.documentElement.style.setProperty('--preview-size', `${px}px`);
+    document.documentElement.style.setProperty('--preview-leading', String(leading));
+    document.querySelectorAll('[data-size]').forEach(b => {
+      b.classList.toggle('active', Number(b.dataset.size) === px);
     });
   }
 
-  function renderFontToggles() {
-    fontToggleBar.innerHTML = '';
-    state.fonts.forEach(font => {
+  function isLoaded(probe) {
+    if (!probe) return true;
+    if (!document.fonts) return true;
+    const target = probe.toLowerCase();
+    for (const face of document.fonts) {
+      if (face.family.replace(/^["']|["']$/g, '').toLowerCase() === target && face.status === 'loaded') {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function refreshStatus() {
+    document.querySelectorAll('.row').forEach(row => {
+      const f = FONTS.find(x => x.id === row.dataset.id);
+      const st = row.querySelector('.status');
+      if (!f || !st) return;
+      if (!f.probe) {
+        st.className = 'status ok';
+        st.innerHTML = '<i></i>本地';
+      } else if (isLoaded(f.probe)) {
+        st.className = 'status ok';
+        st.innerHTML = '<i></i>已加载';
+      } else {
+        st.className = 'status';
+        st.innerHTML = '<i></i>加载中…';
+      }
+    });
+  }
+
+  function renderChips() {
+    chipsEl.innerHTML = '';
+    FONTS.forEach(f => {
       const label = document.createElement('label');
-      label.className = 'font-chip' + (font.enabled ? '' : ' off');
-      label.dataset.cat = font.category;
-
+      label.className = 'chip' + (f.checked ? '' : ' off') + (f.group.includes('allo') ? ' allo' : '');
       const cb = document.createElement('input');
       cb.type = 'checkbox';
-      cb.checked = font.enabled;
+      cb.checked = f.checked;
       cb.addEventListener('change', () => {
-        font.enabled = cb.checked;
-        renderFontToggles();
-        renderCards();
-        saveState();
+        f.checked = cb.checked;
+        renderChips();
+        renderList();
       });
-
-      const dot = document.createElement('span');
-      dot.className = 'cat-dot';
-
-      const text = document.createElement('span');
-      text.textContent = font.name;
-
-      label.append(cb, dot, text);
-      fontToggleBar.appendChild(label);
+      const span = document.createElement('span');
+      span.textContent = f.name;
+      label.append(cb, span);
+      chipsEl.appendChild(label);
     });
   }
 
-  function getFilteredFonts() {
-    const list = state.fonts.filter(f => {
-      if (!f.enabled) return false;
-      if (state.filter === 'body') return f.category === 'body';
-      if (state.filter === 'display') return f.category === 'display';
-      if (state.filter === 'pinned') return f.pinned;
-      return true;
-    });
-    return list.sort((a, b) => Number(b.pinned) - Number(a.pinned));
-  }
-
-  function checkFontLoaded(font) {
-    if (!font.probeFamily) return 'local';
-    if (!document.fonts) return 'loaded';
-    const cjkChars = (state.text.match(/[\u4e00-\u9fff]/g) || ['中', '文', '排', '版']).slice(0, 6).join('');
-    try {
-      const target = font.probeFamily.toLowerCase();
-      let hasRegistered = false;
-      let hasLoadedSlice = false;
-      for (const face of document.fonts) {
-        const fam = face.family.replace(/^["']|["']$/g, '').toLowerCase();
-        if (fam === target) {
-          hasRegistered = true;
-          if (face.status === 'loaded') {
-            hasLoadedSlice = true;
-            break;
-          }
-        }
-      }
-      if (!hasRegistered) return 'loading';
-      if (hasLoadedSlice && document.fonts.check(`16px "${font.probeFamily}"`, cjkChars)) {
-        return 'loaded';
-      }
-      return hasLoadedSlice ? 'loaded' : 'loading';
-    } catch {
-      return 'loaded';
-    }
-  }
-
-  function refreshLoadBadges() {
-    document.querySelectorAll('.font-card').forEach(card => {
-      const font = state.fonts.find(f => f.id === card.dataset.fontId);
-      if (!font) return;
-      const badge = card.querySelector('.load-state');
-      if (!badge) return;
-      const st = checkFontLoaded(font);
-      if (st === 'local') {
-        badge.className = 'load-state loaded';
-        badge.innerHTML = '<span class="status-dot"></span>本地字体';
-      } else if (st === 'loaded') {
-        badge.className = 'load-state loaded';
-        badge.innerHTML = '<span class="status-dot"></span>已加载';
-      } else {
-        badge.className = 'load-state loading';
-        badge.innerHTML = '<span class="status-dot"></span>分片加载中…';
-      }
-    });
-  }
-
-  function renderCards() {
-    const visible = getFilteredFonts();
-    compareGrid.innerHTML = '';
-
-    if (visible.length === 0) {
+  function renderList() {
+    const active = FONTS.filter(f => f.checked);
+    listEl.innerHTML = '';
+    if (!active.length) {
       const empty = document.createElement('div');
-      empty.className = 'empty-state';
-      empty.textContent = state.filter === 'pinned'
-        ? '还没有置顶任何字体。点击卡片右上角的「置顶」按钮即可固定在这里做聚焦对比。'
-        : '当前筛选条件下没有勾选任何字体，请从上方勾选要对比的字体。';
-      compareGrid.appendChild(empty);
+      empty.className = 'empty';
+      empty.textContent = '请先在上方勾选至少一款字体';
+      listEl.appendChild(empty);
       return;
     }
 
-    const displayText = state.text.length > 0 ? state.text : '（请输入任意文字进行对比）';
-    const isSyntheticBold = (font) => !font.multiWeight && state.weight >= 600;
+    const display = text.length ? text : '（在上方输入框输入任意文字）';
+    active.forEach(f => {
+      const row = document.createElement('article');
+      row.className = 'row';
+      row.dataset.id = f.id;
 
-    visible.forEach(font => {
-      const card = document.createElement('article');
-      card.className = 'font-card' + (font.pinned ? ' pinned' : '');
-      card.dataset.fontId = font.id;
-
-      const stack = buildFontStack(font, state.latin);
-
-      // Header
       const head = document.createElement('div');
-      head.className = 'card-head';
+      head.className = 'row-head';
 
-      const info = document.createElement('div');
-      const titleRow = document.createElement('div');
-      titleRow.className = 'card-title-row';
+      const nameWrap = document.createElement('div');
+      nameWrap.className = 'row-name';
 
-      const h2 = document.createElement('h2');
-      h2.textContent = font.name;
+      const strong = document.createElement('strong');
+      strong.textContent = f.name;
+      nameWrap.appendChild(strong);
 
-      const latinSpan = document.createElement('span');
-      latinSpan.className = 'card-latin';
-      latinSpan.textContent = font.latinName;
-
-      titleRow.append(h2, latinSpan);
-
-      const tags = document.createElement('div');
-      tags.className = 'card-tags';
-
-      const addTag = (label, cls = '') => {
-        const s = document.createElement('span');
-        s.className = 'tag' + (cls ? ' ' + cls : '');
-        s.textContent = label;
-        tags.appendChild(s);
-      };
-
-      addTag(font.badge, font.category === 'display' ? 'accent' : '');
-      addTag(font.license, font.licenseTone === 'ok' ? 'ok' : font.licenseTone === 'warn' ? 'warn' : '');
-      addTag(font.weights, font.multiWeight ? 'ok' : 'warn');
-      addTag(font.charset);
-
-      if (isSyntheticBold(font)) {
-        addTag(state.disableSynth ? '单字重 · 已禁用伪粗' : '单字重 · 浏览器伪粗', 'warn');
+      if (f.badge) {
+        const b = document.createElement('span');
+        b.className = 'row-badge';
+        b.textContent = f.badge;
+        nameWrap.appendChild(b);
       }
 
-      info.append(titleRow, tags);
+      const meta = document.createElement('span');
+      meta.className = 'row-meta';
+      meta.textContent = f.meta;
+      nameWrap.appendChild(meta);
 
-      // Actions
-      const actions = document.createElement('div');
-      actions.className = 'card-actions';
+      const st = document.createElement('span');
+      st.className = 'status';
 
-      const pinBtn = document.createElement('button');
-      pinBtn.type = 'button';
-      pinBtn.className = 'icon-btn' + (font.pinned ? ' active' : '');
-      pinBtn.textContent = font.pinned ? '已置顶' : '置顶';
-      pinBtn.addEventListener('click', () => {
-        font.pinned = !font.pinned;
-        renderCards();
-        saveState();
-      });
-
-      const copyBtn = document.createElement('button');
-      copyBtn.type = 'button';
-      copyBtn.className = 'icon-btn';
-      copyBtn.textContent = '复制 CSS';
-      copyBtn.addEventListener('click', async () => {
-        const css = buildCopyableCss(font, state.latin);
-        try {
-          await navigator.clipboard.writeText(css);
-          showToast(`已复制「${font.name}」的 CSS 字体栈`);
-        } catch {
-          showToast('剪贴板受限，请手动复制');
-        }
-      });
-
-      actions.append(pinBtn, copyBtn);
-
-      if (font.category === 'local') {
-        const delBtn = document.createElement('button');
-        delBtn.type = 'button';
-        delBtn.className = 'icon-btn';
-        delBtn.textContent = '移除';
-        delBtn.addEventListener('click', () => {
-          state.fonts = state.fonts.filter(f => f.id !== font.id);
-          renderFontToggles();
-          renderCards();
-          populatePairingSelects();
-          saveState();
-        });
-        actions.appendChild(delBtn);
-      }
-
-      head.append(info, actions);
-
-      // Specimen body
-      const spec = document.createElement('div');
-      spec.className = 'card-specimen';
+      head.append(nameWrap, st);
 
       const p = document.createElement('p');
-      p.className = 'specimen-text' + (state.disableSynth ? ' no-synth' : '');
-      p.style.fontFamily = stack;
-      p.textContent = displayText;
-      spec.appendChild(p);
+      p.className = 'specimen';
+      p.style.fontFamily = f.stack;
+      p.textContent = display;
 
-      if (state.showBoldRow) {
-        const boldRow = document.createElement('div');
-        boldRow.className = 'specimen-bold-row' + (state.disableSynth ? ' no-synth' : '');
-        boldRow.style.fontFamily = stack;
-        const lbl = document.createElement('span');
-        lbl.className = 'bold-label';
-        lbl.textContent = font.multiWeight ? '700 真粗' : (state.disableSynth ? '700 无粗体' : '700 伪粗');
-        boldRow.append(lbl, document.createTextNode(displayText));
-        spec.appendChild(boldRow);
-      }
-
-      // Footer
-      const foot = document.createElement('div');
-      foot.className = 'card-foot';
-
-      const noteP = document.createElement('p');
-      noteP.className = 'card-note';
-      noteP.textContent = font.note;
-
-      const loadBadge = document.createElement('span');
-      loadBadge.className = 'load-state';
-      foot.append(noteP, loadBadge);
-
-      card.append(head, spec, foot);
-      compareGrid.appendChild(card);
+      row.append(head, p);
+      listEl.appendChild(row);
     });
 
-    refreshLoadBadges();
+    refreshStatus();
   }
 
-  function syncSpecimenText() {
-    const displayText = state.text.length > 0 ? state.text : '（请输入任意文字进行对比）';
-    document.querySelectorAll('.font-card').forEach(card => {
-      const p = card.querySelector('.specimen-text');
-      if (p) p.textContent = displayText;
-      const boldRow = card.querySelector('.specimen-bold-row');
-      if (boldRow && boldRow.lastChild && boldRow.lastChild.nodeType === Node.TEXT_NODE) {
-        boldRow.lastChild.nodeValue = displayText;
-      }
+  function syncText() {
+    const display = text.length ? text : '（在上方输入框输入任意文字）';
+    document.querySelectorAll('.specimen').forEach(el => {
+      el.textContent = display;
     });
-    // Trigger font chunk load status check shortly after new glyphs are typed
-    setTimeout(refreshLoadBadges, 120);
+    setTimeout(refreshStatus, 150);
   }
 
-  // Pairing Sandbox logic
-  function populatePairingSelects() {
-    const fill = (selectEl, selectedId) => {
-      selectEl.innerHTML = '';
-      state.fonts.forEach(f => {
-        const opt = document.createElement('option');
-        opt.value = f.id;
-        opt.textContent = `${f.name}（${f.badge}）`;
-        if (f.id === selectedId) opt.selected = true;
-        selectEl.appendChild(opt);
-      });
-    };
-    fill(pairHeadingFont, state.pairHeading);
-    fill(pairBodyFont, state.pairBody);
-    pairLatinFont.value = state.pairLatin;
-    pairBodySize.value = String(state.pairBodySize);
-    pairBodySizeVal.textContent = `${state.pairBodySize}px`;
+  function isDarkNow() {
+    if (schemeMeta.content === 'dark') return true;
+    if (schemeMeta.content === 'light') return false;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   }
 
-  function renderPairingPresets() {
-    pairingPresets.innerHTML = '<span class="preset-label">REPORT STACKS</span>';
-    PAIRING_PRESETS.forEach(p => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'pill-btn' + (
-        state.pairHeading === p.heading &&
-        state.pairBody === p.body &&
-        state.pairLatin === p.latin ? ' active' : ''
-      );
-      btn.textContent = p.label;
-      btn.addEventListener('click', () => {
-        state.pairHeading = p.heading;
-        state.pairBody = p.body;
-        state.pairLatin = p.latin;
-        populatePairingSelects();
-        renderPairingStage();
-        renderPairingPresets();
-      });
-      pairingPresets.appendChild(btn);
-    });
+  function syncThemeBtn() {
+    themeBtn.textContent = isDarkNow() ? '切换纸白' : '切换暗色';
   }
 
-  function renderPairingStage() {
-    const hFont = state.fonts.find(f => f.id === state.pairHeading) || state.fonts[0];
-    const bFont = state.fonts.find(f => f.id === state.pairBody) || state.fonts[0];
-    const hStack = buildFontStack(hFont, state.pairLatin);
-    const bStack = buildFontStack(bFont, state.pairLatin);
-
-    pairStackSummary.textContent = `HEADING: ${hFont.name}  ·  BODY: ${bFont.name}  ·  LATIN: ${LATIN_OPTIONS[state.pairLatin]?.label || '原配'}`;
-    stageTitle.style.fontFamily = hStack;
-    stageTitle.textContent = pairTitleInput.value || '（输入标题）';
-
-    stageLead.style.fontFamily = bStack;
-    stageBody.style.fontFamily = bStack;
-    stageBody.style.fontSize = `${state.pairBodySize}px`;
-    stageBody.textContent = pairBodyInput.value || '（输入正文）';
-
-    stageQuote.style.fontFamily = hStack;
-    stageQuote.textContent = pairQuoteInput.value || '';
-    stageQuote.hidden = !pairQuoteInput.value.trim();
-
-    const latinNote = state.pairLatin === 'latin-newsreader'
-      ? `/* 独立拉丁：仅接管 ASCII + Latin-1，中文标点留给中文字体 */
-@font-face {
-  font-family: "Latin Newsreader";
-  src: url("https://fonts.gstatic.com/s/newsreader/v26/cY9AfjOCX1hbuyalUrK4397yjIJFJpc.woff2") format("woff2");
-  font-weight: 200 800;
-  font-display: swap;
-  unicode-range: U+0020-007E, U+00A0-00FF;
-}
-
-` : '';
-
-    pairCssOutput.textContent = `${latinNote}:root {
-  --font-heading: ${hStack};
-  --font-body: ${bStack};
-}
-
-h1, h2, h3 {
-  font-family: var(--font-heading);
-}
-
-body {
-  font-family: var(--font-body);
-  font-size: ${state.pairBodySize}px;
-  line-height: 1.9;
-}`;
-  }
-
-  // Theme management (following modern color-scheme meta pattern)
-  const themeMeta = document.querySelector('meta[name="color-scheme"]');
-  function setTheme(mode) {
-    if (mode === 'light' || mode === 'dark') {
-      themeMeta.content = mode;
-      try { localStorage.setItem('font-compare-color-scheme', mode); } catch {}
-    } else {
-      themeMeta.content = 'light dark';
-      try { localStorage.removeItem('font-compare-color-scheme'); } catch {}
-    }
-    syncThemeButtons();
-  }
-  function syncThemeButtons() {
-    let current = 'system';
-    try {
-      const saved = localStorage.getItem('font-compare-color-scheme');
-      if (saved === 'light' || saved === 'dark') current = saved;
-    } catch {}
-    document.querySelectorAll('[data-theme]').forEach(btn => {
-      btn.setAttribute('aria-pressed', String(btn.dataset.theme === current));
-    });
-  }
-
-  // Event bindings
-  sampleInput.addEventListener('input', () => {
-    state.text = sampleInput.value;
-    state.activePreset = '';
-    updateCharCount();
-    syncSpecimenText();
-    renderPresets();
-    saveState();
+  input.addEventListener('input', () => {
+    text = input.value;
+    syncText();
   });
 
   sizeSlider.addEventListener('input', () => {
-    state.size = Number(sizeSlider.value);
-    applyCssVars();
-    saveState();
+    applySize(Number(sizeSlider.value));
   });
 
-  document.querySelectorAll('.size-quick .mini-btn').forEach(btn => {
+  document.querySelectorAll('[data-size]').forEach(btn => {
+    btn.addEventListener('click', () => applySize(Number(btn.dataset.size)));
+  });
+
+  clearBtn.addEventListener('click', () => {
+    text = '';
+    input.value = '';
+    input.focus();
+    syncText();
+  });
+
+  themeBtn.addEventListener('click', () => {
+    const next = isDarkNow() ? 'light' : 'dark';
+    const sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const matchesSys = (next === 'dark') === sysDark;
+    if (matchesSys) {
+      schemeMeta.content = 'light dark';
+      try { localStorage.removeItem('font-demo-scheme'); } catch {}
+    } else {
+      schemeMeta.content = next;
+      try { localStorage.setItem('font-demo-scheme', next); } catch {}
+    }
+    syncThemeBtn();
+  });
+
+  document.querySelectorAll('[data-group]').forEach(btn => {
     btn.addEventListener('click', () => {
-      state.size = Number(btn.dataset.size);
-      sizeSlider.value = String(state.size);
-      // Adjust default leading gently when jumping between title & body sizes
-      if (state.size >= 32 && state.leading > 1.55) {
-        state.leading = 1.35;
-        leadingSlider.value = '1.35';
-      } else if (state.size <= 20 && state.leading < 1.6) {
-        state.leading = 1.85;
-        leadingSlider.value = '1.85';
-      }
-      applyCssVars();
-      saveState();
+      const g = btn.dataset.group;
+      FONTS.forEach(f => {
+        f.checked = g === 'all' ? true : f.group.includes(g);
+      });
+      renderChips();
+      renderList();
     });
   });
 
-  leadingSlider.addEventListener('input', () => {
-    state.leading = Number(leadingSlider.value);
-    applyCssVars();
-    saveState();
-  });
-
-  trackingSlider.addEventListener('input', () => {
-    state.tracking = Number(trackingSlider.value);
-    applyCssVars();
-    saveState();
-  });
-
-  weightSelect.addEventListener('change', () => {
-    state.weight = Number(weightSelect.value);
-    applyCssVars();
-    renderCards();
-    saveState();
-  });
-
-  latinSelect.addEventListener('change', () => {
-    state.latin = latinSelect.value;
-    applyCssVars();
-    renderCards();
-    saveState();
-  });
-
-  document.querySelectorAll('button[data-cols]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      state.cols = Number(btn.dataset.cols);
-      applyCssVars();
-      saveState();
-    });
-  });
-
-  toggleBoldRowBtn.addEventListener('click', () => {
-    state.showBoldRow = !state.showBoldRow;
-    applyCssVars();
-    renderCards();
-    saveState();
-  });
-
-  toggleSynthBtn.addEventListener('click', () => {
-    state.disableSynth = !state.disableSynth;
-    applyCssVars();
-    renderCards();
-    saveState();
-  });
-
-  toggleStickyBtn.addEventListener('click', () => {
-    state.stickyDeck = !state.stickyDeck;
-    applyCssVars();
-    saveState();
-  });
-
-  $('#clearTextBtn').addEventListener('click', () => {
-    state.text = '';
-    state.activePreset = '';
-    sampleInput.value = '';
-    sampleInput.focus();
-    updateCharCount();
-    syncSpecimenText();
-    renderPresets();
-    saveState();
-  });
-
-  $('#resetBtn').addEventListener('click', () => {
-    try { localStorage.removeItem(STORAGE_KEY); } catch {}
-    state.text = PRESETS[0].text;
-    state.activePreset = PRESETS[0].id;
-    state.size = 20;
-    state.leading = 1.85;
-    state.tracking = 0;
-    state.weight = 400;
-    state.latin = 'none';
-    state.cols = 2;
-    state.filter = 'all';
-    state.showBoldRow = false;
-    state.disableSynth = false;
-    state.stickyDeck = true;
-    state.fonts = DEFAULT_FONTS.map(f => ({ ...f }));
-    initUI();
-    showToast('已恢复默认设置');
-  });
-
-  categoryFilters.addEventListener('click', (e) => {
-    const btn = e.target.closest('button[data-filter]');
-    if (!btn) return;
-    state.filter = btn.dataset.filter;
-    categoryFilters.querySelectorAll('button').forEach(b => {
-      b.classList.toggle('active', b === btn);
-    });
-    renderCards();
-  });
-
-  addLocalForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const raw = localFontInput.value.trim();
-    if (!raw) return;
-    const clean = raw.replace(/["']/g, '');
-    const id = 'local-' + Date.now();
-    state.fonts.unshift({
-      id,
-      name: clean,
-      latinName: 'LOCAL FONT',
-      family: `"${clean}"`,
-      probeFamily: null,
-      category: 'local',
-      badge: '本机字体',
-      license: '本地已装',
-      licenseTone: 'neutral',
-      weights: '随本机',
-      multiWeight: true,
-      charset: '本机字集',
-      source: 'Local OS',
-      note: '自定义添加的本机已安装字体（若系统未安装则会回退到默认 serif）。',
-      enabled: true,
-      pinned: true
-    });
-    localFontInput.value = '';
-    renderFontToggles();
-    renderCards();
-    populatePairingSelects();
-    saveState();
-    showToast(`已添加本机字体「${clean}」并置顶`);
-  });
-
-  // Mode tabs
-  function switchMode(mode) {
-    state.mode = mode;
-    const isCompare = mode === 'compare';
-    compareView.hidden = !isCompare;
-    pairingView.hidden = isCompare;
-    tabCompare.setAttribute('aria-selected', String(isCompare));
-    tabPairing.setAttribute('aria-selected', String(!isCompare));
-    if (!isCompare) {
-      populatePairingSelects();
-      renderPairingPresets();
-      renderPairingStage();
-    }
-  }
-  tabCompare.addEventListener('click', () => switchMode('compare'));
-  tabPairing.addEventListener('click', () => switchMode('pairing'));
-
-  // Theme buttons
-  document.querySelectorAll('[data-theme]').forEach(btn => {
-    btn.addEventListener('click', () => setTheme(btn.dataset.theme));
-  });
-  window.addEventListener('storage', (e) => {
-    if (e.key === 'font-compare-color-scheme') {
-      themeMeta.content = e.newValue || 'light dark';
-      syncThemeButtons();
-    }
-  });
-
-  // Pairing inputs
-  pairHeadingFont.addEventListener('change', () => {
-    state.pairHeading = pairHeadingFont.value;
-    renderPairingStage();
-    renderPairingPresets();
-  });
-  pairBodyFont.addEventListener('change', () => {
-    state.pairBody = pairBodyFont.value;
-    renderPairingStage();
-    renderPairingPresets();
-  });
-  pairLatinFont.addEventListener('change', () => {
-    state.pairLatin = pairLatinFont.value;
-    renderPairingStage();
-    renderPairingPresets();
-  });
-  pairBodySize.addEventListener('input', () => {
-    state.pairBodySize = Number(pairBodySize.value);
-    pairBodySizeVal.textContent = `${state.pairBodySize}px`;
-    renderPairingStage();
-  });
-  [pairTitleInput, pairQuoteInput, pairBodyInput].forEach(el => {
-    el.addEventListener('input', renderPairingStage);
-  });
-  $('#copyPairCssBtn').addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(pairCssOutput.textContent);
-      showToast('已复制标题 × 正文配对 CSS');
-    } catch {
-      showToast('剪贴板受限，请手动复制');
-    }
-  });
-
-  // Watch font loading events
   if (document.fonts) {
-    document.fonts.addEventListener('loadingdone', refreshLoadBadges);
-    document.fonts.ready.then(refreshLoadBadges);
+    document.fonts.addEventListener('loadingdone', refreshStatus);
+    document.fonts.ready.then(refreshStatus);
   }
 
-  function initUI() {
-    sampleInput.value = state.text;
-    sizeSlider.value = String(state.size);
-    leadingSlider.value = String(state.leading);
-    trackingSlider.value = String(state.tracking);
-    weightSelect.value = String(state.weight);
-    latinSelect.value = state.latin;
-
-    categoryFilters.querySelectorAll('button').forEach(b => {
-      b.classList.toggle('active', b.dataset.filter === state.filter);
-    });
-
-    syncThemeButtons();
-    applyCssVars();
-    updateCharCount();
-    renderPresets();
-    renderFontToggles();
-    renderCards();
-    populatePairingSelects();
-  }
-
-  loadSavedState();
-  initUI();
+  input.value = text;
+  applySize(size);
+  syncThemeBtn();
+  renderChips();
+  renderList();
 })();
 </script>
 </body>
