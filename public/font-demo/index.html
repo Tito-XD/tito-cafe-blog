@@ -16,7 +16,7 @@ try {
 <title>中英文字体自由混排对比 · Tito's Cafe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Shippori+Mincho:wght@400;600;700&family=Zen+Old+Mincho:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;600;700&family=Literata:opsz,wght@7..72,400;600;700&family=Spectral:wght@400;600;700&family=Crimson+Pro:wght@400;600;700&family=EB+Garamond:wght@400;600;700&family=Lora:wght@400;600;700&family=Fraunces:opsz,wght@9..144,400;600;700&family=Instrument+Serif&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200..900&family=Shippori+Mincho:wght@400;500;600;700;800&family=Zen+Old+Mincho:wght@400;500;600;700;900&family=Source+Serif+4:opsz,wght@8..60,200..900&family=Literata:opsz,wght@7..72,200..900&family=Spectral:wght@200;300;400;500;600;700;800&family=Crimson+Pro:wght@200..900&family=EB+Garamond:wght@400..800&family=Lora:wght@400..700&family=Fraunces:opsz,wght@9..144,200..900&family=Instrument+Serif&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/fonts/lxgw-neo-zhisong/font-v2.css">
 <link rel="stylesheet" href="https://fontsapi.zeoseven.com/7/main/result.css">
 <link rel="stylesheet" href="https://fontsapi.zeoseven.com/79/main/result.css">
@@ -29,7 +29,7 @@ try {
 <link rel="stylesheet" href="https://fontsapi.zeoseven.com/892/main/result.css">
 <link rel="stylesheet" href="https://fontsapi.zeoseven.com/978/main/result.css">
 <style>
-  /* 本站现用西文 Allo：只接管 ASCII + Latin-1，中文标点留给中文字体 */
+  /* 本站现用西文 Allo（可变字重 400–700）：只接管 ASCII + Latin-1，中文标点留给中文字体 */
   @font-face {
     font-family: "Allo Latin";
     src: url("/fonts/Allo-subset.woff2") format("woff2");
@@ -40,7 +40,7 @@ try {
     unicode-range: U+0020-007E, U+00A0-00FF;
   }
 
-  /* 报告推荐西文 Newsreader：只接管 ASCII + Latin-1 */
+  /* 报告推荐西文 Newsreader（可变字重 200–800）：只接管 ASCII + Latin-1 */
   @font-face {
     font-family: "Newsreader Latin";
     src: url("https://fonts.gstatic.com/s/newsreader/v26/cY9AfjOCX1hbuyalUrK4397yjIJFJpc.woff2") format("woff2");
@@ -117,7 +117,7 @@ try {
     text-rendering: optimizeLegibility;
   }
 
-  button, input, textarea {
+  button, input, select, textarea {
     font: inherit;
     color: inherit;
   }
@@ -274,18 +274,23 @@ try {
   .chip {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    padding: 4px 9px;
     border: 1px solid var(--line);
     border-radius: 6px;
     background: var(--surface);
     font-size: 12.5px;
     color: var(--ink);
-    cursor: pointer;
     user-select: none;
     transition: opacity 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    overflow: hidden;
   }
-  .chip input {
+  .chip-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    cursor: pointer;
+  }
+  .chip-label input {
     margin: 0;
   }
   .chip.off {
@@ -298,6 +303,30 @@ try {
   .chip .hint {
     font-size: 10.5px;
     color: var(--muted);
+  }
+
+  /* Inline weight selector shown only when checked */
+  .w-select {
+    appearance: auto;
+    border: 0;
+    border-left: 1px solid var(--line);
+    background: var(--paper-2);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 4px 5px 4px 7px;
+    margin: 0;
+    cursor: pointer;
+    align-self: stretch;
+  }
+  .w-select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+  .chip.latin-chip .w-select {
+    color: var(--blue);
+    background: color-mix(in srgb, var(--blue-soft) 65%, var(--surface));
+    border-left-color: color-mix(in srgb, var(--blue) 28%, var(--line));
   }
 
   .summary-bar {
@@ -341,6 +370,13 @@ try {
     font-weight: 600;
     color: var(--ink);
   }
+  .tag-w {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--muted);
+    margin-left: 3px;
+  }
   .tag-plus {
     font-family: var(--mono);
     font-size: 11px;
@@ -354,6 +390,10 @@ try {
     background: var(--blue-soft);
     color: var(--blue);
   }
+  .tag-en .tag-w {
+    color: inherit;
+    opacity: 0.78;
+  }
   .tag-en.native {
     background: var(--paper-2);
     color: var(--muted);
@@ -364,11 +404,6 @@ try {
     border-radius: 3px;
     background: var(--accent-soft);
     color: var(--accent);
-  }
-  .row-meta {
-    font-family: var(--mono);
-    font-size: 10.5px;
-    color: var(--muted);
   }
   .status {
     font-family: var(--mono);
@@ -401,6 +436,10 @@ try {
     font-size: var(--preview-size);
     line-height: var(--preview-leading);
     color: var(--ink);
+    font-synthesis-weight: none;
+  }
+  .specimen .latin-run {
+    font-synthesis-weight: none;
   }
 
   .empty {
@@ -445,7 +484,7 @@ try {
   <section class="picker" aria-label="自由组合中英文字体">
     <div class="picker-group">
       <div class="picker-head">
-        <span class="picker-label">中文字体 <span class="count" id="zhCount"></span></span>
+        <span class="picker-label">中文字体（多字重勾选后可调） <span class="count" id="zhCount"></span></span>
         <div class="btn-row">
           <button type="button" class="btn" data-zh-preset="body">正文推荐</button>
           <button type="button" class="btn" data-zh-preset="literary">仿宋 / 文楷 / 明朝</button>
@@ -458,7 +497,7 @@ try {
 
     <div class="picker-group">
       <div class="picker-head">
-        <span class="picker-label">英文字体（任意混排） <span class="count" id="enCount"></span></span>
+        <span class="picker-label">英文字体（多字重勾选后可独立调） <span class="count" id="enCount"></span></span>
         <div class="btn-row">
           <button type="button" class="btn" data-en-preset="core">Allo + Newsreader</button>
           <button type="button" class="btn" data-en-preset="serif">常用阅读衬线</button>
@@ -472,7 +511,7 @@ try {
 
   <div class="summary-bar">
     <span>当前同屏对比 <strong id="pairCount">0</strong> 组（中文 × 英文自由组合）</span>
-    <span id="orderHint">按中文字体分组排列</span>
+    <span>已禁用伪粗体 · 仅多字重字体显示字重调节</span>
   </div>
 
   <section class="list" id="list" aria-label="中英文混排对比列表"></section>
@@ -481,6 +520,7 @@ try {
 <script>
 (() => {
   const DEFAULT_TEXT = "技术写作绕不开 Transformer、context window 这类英文术语。好的宋体不只是横细竖粗，更要在小字号下保持灰度均匀。“中文引号”与——破折号……\n头头咖啡屋 / Tito's Cafe · 2026";
+  const LATIN_RUN_RE = /([\u0021-\u007E\u00A0-\u00FF](?:[\u0020-\u007E\u00A0-\u00FF]*[\u0021-\u007E\u00A0-\u00FF])?)/g;
 
   const ZH_FONTS = [
     {
@@ -489,24 +529,30 @@ try {
       hint: '本站现用',
       family: '"LXGW Neo ZhiSong"',
       probe: 'LXGW Neo ZhiSong',
+      weights: null,
+      weight: 400,
       tags: ['body'],
       checked: true
     },
     {
       id: 'wenyuan',
       name: '文渊宋体',
-      hint: '6字重·陆标',
+      hint: '可变·陆标',
       family: '"WenYuan Serif SC VF"',
       probe: 'WenYuan Serif SC VF',
+      weights: [200, 300, 400, 450, 500, 600, 700, 900],
+      weight: 400,
       tags: ['body'],
       checked: true
     },
     {
       id: 'noto',
       name: '思源宋体',
-      hint: '多字重基准',
+      hint: '可变基准',
       family: '"Noto Serif SC"',
       probe: 'Noto Serif SC',
+      weights: [200, 300, 400, 450, 500, 600, 700, 900],
+      weight: 400,
       tags: ['body'],
       checked: true
     },
@@ -516,6 +562,8 @@ try {
       hint: '屏显清爽',
       family: '"Clear Han Serif"',
       probe: 'Clear Han Serif',
+      weights: null,
+      weight: 400,
       tags: ['body'],
       checked: true
     },
@@ -525,6 +573,8 @@ try {
       hint: '现代仿宋',
       family: '"Zhuque Fangsong (technical preview)", "Zhuque Fangsong", "ZhuqueFangsong"',
       probe: 'Zhuque Fangsong (technical preview)',
+      weights: null,
+      weight: 400,
       tags: ['literary'],
       checked: false
     },
@@ -534,15 +584,19 @@ try {
       hint: '温润楷体',
       family: '"LXGW WenKai"',
       probe: 'LXGW WenKai',
+      weights: null,
+      weight: 400,
       tags: ['literary'],
       checked: false
     },
     {
       id: 'chiron',
       name: '昭源宋体',
-      hint: '港标多字重',
+      hint: '港标可变',
       family: '"Chiron Sung HK VF", "Chiron Sung HK"',
       probe: 'Chiron Sung HK VF',
+      weights: [200, 300, 400, 450, 500, 600, 700, 900],
+      weight: 400,
       tags: ['body', 'literary'],
       checked: false
     },
@@ -552,6 +606,8 @@ try {
       hint: '筑紫明朝风',
       family: '"Shippori Mincho", "Noto Serif SC"',
       probe: 'Shippori Mincho',
+      weights: [400, 500, 600, 700, 800],
+      weight: 400,
       tags: ['literary'],
       checked: false
     },
@@ -561,6 +617,8 @@ try {
       hint: '日系老明朝',
       family: '"Zen Old Mincho", "Noto Serif SC"',
       probe: 'Zen Old Mincho',
+      weights: [400, 500, 600, 700, 900],
+      weight: 400,
       tags: ['literary'],
       checked: false
     },
@@ -570,6 +628,8 @@ try {
       hint: '标题·窄体',
       family: '"CorpSrcWinSong"',
       probe: 'CorpSrcWinSong',
+      weights: null,
+      weight: 400,
       tags: ['display'],
       checked: false
     },
@@ -579,6 +639,8 @@ try {
       hint: '标题·高对比',
       family: '"XCDUANZHUANGSONG"',
       probe: 'XCDUANZHUANGSONG',
+      weights: null,
+      weight: 400,
       tags: ['display'],
       checked: false
     },
@@ -588,6 +650,8 @@ try {
       hint: '1961老宋',
       family: '"KingHwaOldSong"',
       probe: 'KingHwaOldSong',
+      weights: null,
+      weight: 400,
       tags: ['display', 'literary'],
       checked: false
     },
@@ -597,6 +661,8 @@ try {
       hint: '旧铅字',
       family: '"Huiwen-mincho"',
       probe: 'Huiwen-mincho',
+      weights: null,
+      weight: 400,
       tags: ['display', 'literary'],
       checked: false
     },
@@ -606,6 +672,8 @@ try {
       hint: '活字毛边',
       family: '"SiyinSong"',
       probe: 'SiyinSong',
+      weights: null,
+      weight: 400,
       tags: ['display'],
       checked: false
     },
@@ -615,6 +683,8 @@ try {
       hint: 'OS 原生',
       family: '"Songti SC", "STSong", "SimSun"',
       probe: null,
+      weights: [300, 400, 700, 900],
+      weight: 400,
       tags: ['body'],
       checked: false
     }
@@ -627,6 +697,8 @@ try {
       hint: '本站现用',
       family: '"Allo Latin"',
       probe: 'Allo Latin',
+      weights: [400, 450, 500, 550, 600, 700],
+      weight: 400,
       tags: ['core', 'serif'],
       checked: true
     },
@@ -636,15 +708,19 @@ try {
       hint: '报告首选',
       family: '"Newsreader Latin"',
       probe: 'Newsreader Latin',
+      weights: [200, 300, 400, 450, 500, 600, 700, 800],
+      weight: 400,
       tags: ['core', 'serif'],
       checked: true
     },
     {
       id: 'native',
       name: '原配拉丁',
-      hint: '不覆盖',
+      hint: '跟随中文',
       family: '',
       probe: null,
+      weights: null,
+      weight: 400,
       tags: ['native'],
       checked: false
     },
@@ -654,6 +730,8 @@ try {
       hint: '思源新西文',
       family: '"Source Serif 4"',
       probe: 'Source Serif 4',
+      weights: [200, 300, 400, 450, 500, 600, 700, 900],
+      weight: 400,
       tags: ['serif'],
       checked: false
     },
@@ -663,6 +741,8 @@ try {
       hint: '阅读衬线',
       family: '"Literata"',
       probe: 'Literata',
+      weights: [200, 300, 400, 450, 500, 600, 700, 900],
+      weight: 400,
       tags: ['serif'],
       checked: false
     },
@@ -672,6 +752,8 @@ try {
       hint: '屏显法式',
       family: '"Spectral"',
       probe: 'Spectral',
+      weights: [200, 300, 400, 500, 600, 700, 800],
+      weight: 400,
       tags: ['serif'],
       checked: false
     },
@@ -681,6 +763,8 @@ try {
       hint: '书刊文学',
       family: '"Crimson Pro"',
       probe: 'Crimson Pro',
+      weights: [200, 300, 400, 450, 500, 600, 700, 900],
+      weight: 400,
       tags: ['serif'],
       checked: false
     },
@@ -690,6 +774,8 @@ try {
       hint: '古典加拉蒙',
       family: '"EB Garamond"',
       probe: 'EB Garamond',
+      weights: [400, 450, 500, 600, 700, 800],
+      weight: 400,
       tags: ['serif'],
       checked: false
     },
@@ -699,6 +785,8 @@ try {
       hint: '温和当代',
       family: '"Lora"',
       probe: 'Lora',
+      weights: [400, 450, 500, 600, 700],
+      weight: 400,
       tags: ['serif'],
       checked: false
     },
@@ -708,6 +796,8 @@ try {
       hint: '复古软衬线',
       family: '"Fraunces"',
       probe: 'Fraunces',
+      weights: [200, 300, 400, 500, 600, 700, 900],
+      weight: 400,
       tags: [],
       checked: false
     },
@@ -717,6 +807,8 @@ try {
       hint: '窄体杂志',
       family: '"Instrument Serif"',
       probe: 'Instrument Serif',
+      weights: null,
+      weight: 400,
       tags: [],
       checked: false
     },
@@ -726,6 +818,8 @@ try {
       hint: '无衬线对照',
       family: '"Inter Latin"',
       probe: 'Inter Latin',
+      weights: null,
+      weight: 400,
       tags: [],
       checked: false
     }
@@ -791,11 +885,42 @@ try {
     });
   }
 
+  function fillSpecimen(p, displayText, zh, en) {
+    p.style.fontWeight = String(zh.weight);
+    const needSeparateEn = Boolean(en.family) && en.weight !== zh.weight;
+    p.textContent = '';
+
+    if (!needSeparateEn) {
+      p.textContent = displayText;
+      return;
+    }
+
+    const parts = displayText.split(LATIN_RUN_RE);
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < parts.length; i++) {
+      const part = parts[i];
+      if (!part) continue;
+      if (i % 2 === 1) {
+        const span = document.createElement('span');
+        span.className = 'latin-run';
+        span.style.fontWeight = String(en.weight);
+        span.textContent = part;
+        frag.appendChild(span);
+      } else {
+        frag.appendChild(document.createTextNode(part));
+      }
+    }
+    p.appendChild(frag);
+  }
+
   function renderChipGroup(items, container, isLatin) {
     container.innerHTML = '';
     items.forEach(item => {
+      const chip = document.createElement('div');
+      chip.className = 'chip' + (item.checked ? '' : ' off') + (isLatin ? ' latin-chip' : '');
+
       const label = document.createElement('label');
-      label.className = 'chip' + (item.checked ? '' : ' off') + (isLatin ? ' latin-chip' : '');
+      label.className = 'chip-label';
 
       const cb = document.createElement('input');
       cb.type = 'checkbox';
@@ -807,17 +932,36 @@ try {
 
       const name = document.createElement('span');
       name.textContent = item.name;
-
       label.append(cb, name);
 
-      if (item.hint) {
+      if (item.hint && !(item.checked && item.weights)) {
         const hint = document.createElement('span');
         hint.className = 'hint';
         hint.textContent = item.hint;
         label.appendChild(hint);
       }
 
-      container.appendChild(label);
+      chip.appendChild(label);
+
+      if (item.checked && item.weights) {
+        const sel = document.createElement('select');
+        sel.className = 'w-select';
+        sel.setAttribute('aria-label', `${item.name} 字重`);
+        item.weights.forEach(w => {
+          const opt = document.createElement('option');
+          opt.value = String(w);
+          opt.textContent = String(w);
+          if (w === item.weight) opt.selected = true;
+          sel.appendChild(opt);
+        });
+        sel.addEventListener('change', () => {
+          item.weight = Number(sel.value);
+          renderList();
+        });
+        chip.appendChild(sel);
+      }
+
+      container.appendChild(chip);
     });
   }
 
@@ -864,6 +1008,12 @@ try {
         const zhEl = document.createElement('span');
         zhEl.className = 'tag-zh';
         zhEl.textContent = zh.name;
+        if (zh.weights) {
+          const zw = document.createElement('span');
+          zw.className = 'tag-w';
+          zw.textContent = String(zh.weight);
+          zhEl.appendChild(zw);
+        }
 
         const plus = document.createElement('span');
         plus.className = 'tag-plus';
@@ -872,6 +1022,12 @@ try {
         const enEl = document.createElement('span');
         enEl.className = 'tag-en' + (en.id === 'native' ? ' native' : '');
         enEl.textContent = en.name;
+        if (en.weights) {
+          const ew = document.createElement('span');
+          ew.className = 'tag-w';
+          ew.textContent = String(en.weight);
+          enEl.appendChild(ew);
+        }
 
         nameWrap.append(zhEl, plus, enEl);
 
@@ -890,7 +1046,7 @@ try {
         const p = document.createElement('p');
         p.className = 'specimen';
         p.style.fontFamily = stack;
-        p.textContent = display;
+        fillSpecimen(p, display, zh, en);
 
         row.append(head, p);
         listEl.appendChild(row);
@@ -908,8 +1064,13 @@ try {
 
   function syncText() {
     const display = text.length ? text : '（在上方输入框输入任意中英文）';
-    document.querySelectorAll('.specimen').forEach(el => {
-      el.textContent = display;
+    document.querySelectorAll('.row').forEach(row => {
+      const zh = ZH_FONTS.find(x => x.id === row.dataset.zh);
+      const en = EN_FONTS.find(x => x.id === row.dataset.en);
+      const p = row.querySelector('.specimen');
+      if (zh && en && p) {
+        fillSpecimen(p, display, zh, en);
+      }
     });
     setTimeout(refreshStatus, 150);
   }
