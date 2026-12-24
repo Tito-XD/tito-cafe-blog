@@ -12,7 +12,6 @@ interface Props {
 const { alternatePaths } = Astro.props;
 const locale = Astro.props.locale ?? getLocaleFromPath(Astro.url.pathname);
 const t = getMessages(locale);
-const colophon = t.footer.colophon;
 ---
 
 <footer class="site-foot">
@@ -22,7 +21,7 @@ const colophon = t.footer.colophon;
 				<span>{FooterDescription}</span>
 			)
 		}
-		<span>
+		<span class="site-foot__links">
 			&copy; {new Date().getFullYear()} {t.footer.copyrightName} ·{' '}
 			<a href="/rss.xml">{t.footer.rss}</a> ·{' '}
 			<button
@@ -32,21 +31,9 @@ const colophon = t.footer.colophon;
 			>
 				{t.footer.feedbackTrigger}
 			</button>
+			<span class="site-foot__sep" aria-hidden="true">·</span>
+			<LanguageSwitcher locale={locale} alternatePaths={alternatePaths} />
 		</span>
-	</div>
-	<div class="site-foot__meta">
-		<p class="site-foot__colophon">
-			{colophon.prefix}<a
-				href="https://github.com/lxgw/LxgwNeoZhiSong"
-				target="_blank"
-				rel="noopener">{colophon.cjkFontName}</a
-			>{colophon.cjkLicense}{colophon.conjunction}<a
-				href="https://allo.joshpuckett.me"
-				target="_blank"
-				rel="noopener">{colophon.latinFontName}</a
-			>{colophon.latinLicense}
-		</p>
-		<LanguageSwitcher locale={locale} alternatePaths={alternatePaths} />
 	</div>
 </footer>
 
@@ -56,31 +43,28 @@ const colophon = t.footer.colophon;
 		padding-block: var(--space-6) max(var(--space-8), env(safe-area-inset-bottom));
 		border-top: 1px solid var(--color-border);
 		color: var(--color-muted);
-		font-size: 0.95rem;
+		font-family: var(--font-ui);
+		font-size: 0.9rem;
 	}
 
 	.site-foot__row {
 		display: flex;
 		flex-wrap: wrap;
-		justify-content: space-between;
-		gap: var(--gap-atom) var(--space-6);
-	}
-
-	.site-foot__meta {
-		display: flex;
-		flex-wrap: wrap;
 		align-items: baseline;
 		justify-content: space-between;
 		gap: var(--gap-atom) var(--space-6);
-		margin-top: var(--gap-inline);
 	}
 
-	.site-foot__colophon {
-		margin: 0;
-		font-family: var(--font-ui);
-		font-size: 0.78rem;
-		line-height: 1.6;
-		opacity: 0.85;
+	.site-foot__links {
+		display: inline-flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.25rem;
+	}
+
+	.site-foot__sep {
+		opacity: 0.7;
+		margin-inline: 0.1rem;
 	}
 
 	.site-foot a,

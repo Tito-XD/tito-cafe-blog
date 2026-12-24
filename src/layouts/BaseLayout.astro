@@ -3,7 +3,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ClientRouter } from 'astro:transitions';
 import { FontConfig, OpenGraphConfig } from '~/config';
-import { ALLO_UNICODE_RANGE, LXGW_HOME_UNICODE_RANGE } from '~/data/fontRanges';
+import {
+	ALLO_UNICODE_RANGE,
+	CLEAR_HAN_UI_UNICODE_RANGE,
+	LXGW_HOME_UNICODE_RANGE,
+	NEWSREADER_UNICODE_RANGE,
+} from '~/data/fontRanges';
 import {
 	DEFAULT_LOCALE,
 	LOCALES,
@@ -90,6 +95,33 @@ const alternateLinks = !noindex
 	: [];
 const fontFaceStyles = `
 	@font-face {
+		font-family: '${FontConfig.readingLatinFamily}';
+		src: url('${FontConfig.readingLatinRegularPath}') format('woff2');
+		font-style: normal;
+		font-weight: 400 550;
+		font-display: swap;
+		size-adjust: 104%;
+		unicode-range: ${NEWSREADER_UNICODE_RANGE};
+	}
+	@font-face {
+		font-family: '${FontConfig.readingLatinFamily}';
+		src: url('${FontConfig.readingLatinItalicPath}') format('woff2');
+		font-style: italic;
+		font-weight: 400 550;
+		font-display: swap;
+		size-adjust: 104%;
+		unicode-range: ${NEWSREADER_UNICODE_RANGE};
+	}
+	@font-face {
+		font-family: '${FontConfig.readingLatinFamily}';
+		src: url('${FontConfig.readingLatinSemiBoldPath}') format('woff2');
+		font-style: normal;
+		font-weight: 551 700;
+		font-display: swap;
+		size-adjust: 104%;
+		unicode-range: ${NEWSREADER_UNICODE_RANGE};
+	}
+	@font-face {
 		font-family: '${FontConfig.latinFamily}';
 		src: url('${FontConfig.latinPath}') format('woff2');
 		font-style: normal;
@@ -105,6 +137,14 @@ const fontFaceStyles = `
 		font-weight: 400;
 		font-display: swap;
 		unicode-range: ${LXGW_HOME_UNICODE_RANGE};
+	}
+	@font-face {
+		font-family: '${FontConfig.uiCjkFamily}';
+		src: url('${FontConfig.uiCjkCorePath}') format('woff2');
+		font-style: normal;
+		font-weight: 400 700;
+		font-display: swap;
+		unicode-range: ${CLEAR_HAN_UI_UNICODE_RANGE};
 	}
 	@font-face {
 		font-family: '${FontConfig.brandEnFamily}';
@@ -135,6 +175,13 @@ const fontFaceStyles = `
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<link
 			rel="preload"
+			href={FontConfig.readingLatinRegularPath}
+			as="font"
+			type="font/woff2"
+			crossorigin="anonymous"
+		/>
+		<link
+			rel="preload"
 			href={FontConfig.latinPath}
 			as="font"
 			type="font/woff2"
@@ -148,14 +195,29 @@ const fontFaceStyles = `
 			crossorigin="anonymous"
 		/>
 		<link
+			rel="preload"
+			href={FontConfig.uiCjkCorePath}
+			as="font"
+			type="font/woff2"
+			crossorigin="anonymous"
+		/>
+		<link
 			rel="stylesheet"
 			href={FontConfig.cjkSerifCssPath}
 			media="print"
 			data-async-font-css
 			onload="this.setAttribute('media','all')"
 		/>
+		<link
+			rel="stylesheet"
+			href={FontConfig.uiCjkCssPath}
+			media="print"
+			data-async-font-css
+			onload="this.setAttribute('media','all')"
+		/>
 		<noscript>
 			<link rel="stylesheet" href={FontConfig.cjkSerifCssPath} />
+			<link rel="stylesheet" href={FontConfig.uiCjkCssPath} />
 		</noscript>
 		<title>{title}</title>
 		<meta name="title" content={title} />
@@ -305,8 +367,8 @@ const fontFaceStyles = `
 
 					--paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E");
 
-					--font-menu: 'Allo', 'LXGW Neo ZhiSong', 'Songti SC', 'SimSun', serif;
-					--font-ui: 'Allo', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+					--font-menu: 'Newsreader', 'LXGW Neo ZhiSong', 'Songti SC', 'SimSun', serif;
+					--font-ui: 'Allo', 'Clear Han Serif', 'Songti SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, serif;
 
 					--radius-shell: 0.375rem;
 					--radius-card: 0.375rem;
@@ -386,13 +448,13 @@ const fontFaceStyles = `
 				}
 
 				html[data-locale='zh-tw'] {
-					--font-menu: 'Allo', 'LXGW Neo ZhiSong', 'Songti TC', 'Noto Serif TC', 'PMingLiU', serif;
-					--font-ui: 'Allo', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
+					--font-menu: 'Newsreader', 'LXGW Neo ZhiSong', 'Songti TC', 'Noto Serif TC', 'PMingLiU', serif;
+					--font-ui: 'Allo', 'Clear Han Serif', 'Songti TC', 'Noto Serif TC', 'PingFang TC', system-ui, serif;
 				}
 
 				html[data-locale='ja'] {
-					--font-menu: 'Allo', 'LXGW Neo ZhiSong', 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', serif;
-					--font-ui: 'Allo', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', system-ui, sans-serif;
+					--font-menu: 'Newsreader', 'LXGW Neo ZhiSong', 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', serif;
+					--font-ui: 'Allo', 'Clear Han Serif', 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', system-ui, serif;
 				}
 
 				body {
@@ -677,12 +739,18 @@ const fontFaceStyles = `
 				syncAvatars();
 				document.addEventListener('astro:page-load', syncAvatars);
 				document.addEventListener('astro:before-swap', function (ev) {
-					var nextLink = ev.newDocument.querySelector('link[data-async-font-css]');
-					if (nextLink) nextLink.media = 'all';
+					ev.newDocument
+						.querySelectorAll('link[data-async-font-css]')
+						.forEach(function (nextLink) {
+							nextLink.media = 'all';
+						});
 				});
 				document.addEventListener('astro:after-swap', function () {
-					var link = document.querySelector('link[data-async-font-css]');
-					if (link) link.media = 'all';
+					document
+						.querySelectorAll('link[data-async-font-css]')
+						.forEach(function (link) {
+							link.media = 'all';
+						});
 				});
 
 				if (!window.__cafeScrollSync) {

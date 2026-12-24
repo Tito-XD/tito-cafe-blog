@@ -37,9 +37,12 @@ export interface SiteMessages {
 			prefix: string;
 			cjkFontName: string;
 			cjkLicense: string;
+			separator: string;
+			uiCjkFontName: string;
+			readingLatinFontName: string;
 			conjunction: string;
 			latinFontName: string;
-			latinLicense: string;
+			oflLicense: string;
 		};
 	};
 	feedback: {
@@ -186,10 +189,13 @@ export const messages: Record<Locale, SiteMessages> = {
 			colophon: {
 				prefix: '字体使用 ',
 				cjkFontName: '霞鹜新致宋',
-				cjkLicense: '（IPA Font License 1.0）',
-				conjunction: '与 ',
+				cjkLicense: '（IPA 1.0）',
+				separator: '、',
+				uiCjkFontName: '屏显臻宋',
+				readingLatinFontName: 'Newsreader',
+				conjunction: ' 与 ',
 				latinFontName: 'Allo',
-				latinLicense: '（SIL OFL 1.1）',
+				oflLicense: '（SIL OFL 1.1）',
 			},
 		},
 		feedback: {
@@ -359,10 +365,13 @@ export const messages: Record<Locale, SiteMessages> = {
 			colophon: {
 				prefix: '字體使用 ',
 				cjkFontName: '霞鶩新致宋',
-				cjkLicense: '（IPA Font License 1.0）',
-				conjunction: '與 ',
+				cjkLicense: '（IPA 1.0）',
+				separator: '、',
+				uiCjkFontName: '屏顯臻宋',
+				readingLatinFontName: 'Newsreader',
+				conjunction: ' 與 ',
 				latinFontName: 'Allo',
-				latinLicense: '（SIL OFL 1.1）',
+				oflLicense: '（SIL OFL 1.1）',
 			},
 		},
 		feedback: {
@@ -532,10 +541,13 @@ export const messages: Record<Locale, SiteMessages> = {
 			colophon: {
 				prefix: 'Typeset in ',
 				cjkFontName: 'LXGW Neo ZhiSong',
-				cjkLicense: ' (IPA Font License 1.0)',
+				cjkLicense: ' (IPA 1.0)',
+				separator: ', ',
+				uiCjkFontName: 'Clear Han Serif',
+				readingLatinFontName: 'Newsreader',
 				conjunction: ' & ',
 				latinFontName: 'Allo',
-				latinLicense: ' (SIL OFL 1.1)',
+				oflLicense: ' (SIL OFL 1.1)',
 			},
 		},
 		feedback: {
@@ -709,10 +721,13 @@ export const messages: Record<Locale, SiteMessages> = {
 			colophon: {
 				prefix: 'フォント：',
 				cjkFontName: 'LXGW Neo ZhiSong',
-				cjkLicense: '（IPA Font License 1.0）',
+				cjkLicense: '（IPA 1.0）',
+				separator: '・',
+				uiCjkFontName: 'Clear Han Serif',
+				readingLatinFontName: 'Newsreader',
 				conjunction: '・',
 				latinFontName: 'Allo',
-				latinLicense: '（SIL OFL 1.1）',
+				oflLicense: '（SIL OFL 1.1）',
 			},
 		},
 		feedback: {

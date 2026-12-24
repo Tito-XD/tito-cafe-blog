@@ -14,6 +14,7 @@ interface Props {
 
 const { locale = DEFAULT_LOCALE } = Astro.props;
 const t = getMessages(locale);
+const colophon = t.footer.colophon;
 
 const socialRows: { key: string; label: string; note: string }[] = [
 	{ key: 'xiaohongshu', label: t.about.socials.xiaohongshu, note: '↗' },
@@ -96,6 +97,28 @@ const socialRows: { key: string; label: string; note: string }[] = [
 				}
 			</ul>
 		</section>
+
+		<footer class="about-colophon">
+			<p>
+				{colophon.prefix}<a
+					href="https://github.com/lxgw/LxgwNeoZhiSong"
+					target="_blank"
+					rel="noopener">{colophon.cjkFontName}</a
+				>{colophon.cjkLicense}{colophon.separator}<a
+					href="https://github.com/airinghost/clear-han-serif-subset"
+					target="_blank"
+					rel="noopener">{colophon.uiCjkFontName}</a
+				>{colophon.separator}<a
+					href="https://fonts.google.com/specimen/Newsreader"
+					target="_blank"
+					rel="noopener">{colophon.readingLatinFontName}</a
+				>{colophon.conjunction}<a
+					href="https://allo.joshpuckett.me"
+					target="_blank"
+					rel="noopener">{colophon.latinFontName}</a
+				>{colophon.oflLicense}
+			</p>
+		</footer>
 	</div>
 </ScaffoldLayout>
 
@@ -235,6 +258,38 @@ const socialRows: { key: string; label: string; note: string }[] = [
 
 		.social-row:hover .social-row__dots {
 			border-color: var(--color-leather);
+		}
+	}
+
+	.about-colophon {
+		margin-top: var(--gap-section);
+		padding-top: var(--gap-component);
+		border-top: 1px dashed var(--color-border);
+		font-family: var(--font-ui);
+		font-size: 0.8rem;
+		line-height: 1.7;
+		color: var(--color-muted);
+	}
+
+	.about-colophon p {
+		margin: 0;
+	}
+
+	.about-colophon a {
+		color: inherit;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.22em;
+		text-decoration-color: var(--color-border);
+		transition:
+			color var(--motion-gentle),
+			text-decoration-color var(--motion-gentle);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.about-colophon a:hover {
+			color: var(--color-accent);
+			text-decoration-color: var(--color-accent);
 		}
 	}
 </style>
