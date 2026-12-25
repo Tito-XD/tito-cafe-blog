@@ -22,10 +22,9 @@ export const friends: FriendLink[] = [
 		homeOrder: 1,
 	},
 	{
-		id: 'QPomelo',
-		avatar: '/friends/qpomelo.webp',
-		bio: 'aka 柚子',
-		link: 'https://qpomelo.dev',
+		id: '大路卡',
+		avatar: '/friends/luariouj.png',
+		link: 'https://luariouj.art/',
 		group: 'neighbor',
 	},
 	{
@@ -63,6 +62,13 @@ export const friends: FriendLink[] = [
 		avatar: '/friends/orange-mint.webp',
 		bio: 'Speed of Light',
 		link: 'https://orange-mint.com/',
+		group: 'guest',
+	},
+	{
+		id: 'QPomelo',
+		avatar: '/friends/qpomelo.webp',
+		bio: 'aka 柚子',
+		link: 'https://qpomelo.dev',
 		group: 'guest',
 	},
 ];
