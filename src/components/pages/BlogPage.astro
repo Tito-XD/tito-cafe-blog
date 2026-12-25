@@ -306,7 +306,7 @@ const tagChips = Array.from(tagCountMap.entries())
 				} else {
 					url.searchParams.delete('tag');
 				}
-				window.history.replaceState({}, '', url);
+				window.history.replaceState(window.history.state, '', url);
 			}
 		};
 

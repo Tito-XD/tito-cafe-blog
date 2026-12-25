@@ -10,6 +10,15 @@
 /pokedex/ https://dex.tito.cafe/pokedex 302!
 /pokedex.html https://dex.tito.cafe/pokedex 302!
 /pokedex/* https://dex.tito.cafe/pokedex/:splat 302!
+/markdown /touls 302!
+/markdown/ /touls 302!
+/markdown.html /touls 302!
+/think /touls 302!
+/think/ /touls 302!
+/think.html /touls 302!
+/thinks /touls 302!
+/thinks/ /touls 302!
+/thinks.html /touls 302!
 /archives /blog 302!
 /archives/* /blog 302!
 /tags /blog 302!

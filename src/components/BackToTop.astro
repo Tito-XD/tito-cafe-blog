@@ -12,9 +12,10 @@ const t = getMessages(locale);
 ---
 
 <button
-	transition:persist
+	type="button"
+	hidden
 	id="back-to-top"
-	class="back-to-top hidden"
+	class="back-to-top"
 	title={t.backToTop.label}
 	aria-label={t.backToTop.label}
 >
@@ -22,10 +23,15 @@ const t = getMessages(locale);
 </button>
 
 <style>
+	.back-to-top[hidden] {
+		display: none;
+	}
+
 	.back-to-top {
 		position: fixed;
+		z-index: 10;
 		right: var(--space-6);
-		bottom: var(--space-6);
+		bottom: max(var(--space-6), env(safe-area-inset-bottom));
 		display: grid;
 		height: 2.75rem;
 		width: 2.75rem;
@@ -66,13 +72,12 @@ const t = getMessages(locale);
 		}
 
 		const updateVisibility = () => {
-			const scrolled = window.scrollY >= 24;
-			button.classList.toggle('hidden', !scrolled);
-			button.classList.toggle('grid', scrolled);
+			button.hidden = window.scrollY < 24;
 		};
 
 		const scrollToTop = () => {
-			window.scrollTo({ top: 0, behavior: 'smooth' });
+			const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			window.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' });
 		};
 
 		button.addEventListener('click', scrollToTop);

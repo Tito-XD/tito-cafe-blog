@@ -24,6 +24,9 @@ interface Props {
 	stock?: string;
 	replayLabel?: string;
 	skipLabel?: string;
+	controlsLabel?: string;
+	maximizeLabel?: string;
+	introLabel?: string;
 	showCaption?: boolean;
 	frames: [FilmFrame, FilmFrame, FilmFrame];
 }
@@ -33,6 +36,9 @@ const {
 	stock = 'REWIND',
 	replayLabel = '重播',
 	skipLabel = '跳过开场',
+	controlsLabel = '窗口控制',
+	maximizeLabel = '最大化展开',
+	introLabel = '卷首胶片片头',
 	showCaption = false,
 	frames,
 } = Astro.props;
@@ -69,7 +75,7 @@ const sprockets = Array.from({ length: sprocketCount }, (_, i) => i);
 					↻ {replayLabel}
 				</button>
 
-				<div class="rewind-winbtns" aria-label="窗口控制">
+				<div class="rewind-winbtns" role="group" aria-label={controlsLabel}>
 					<span class="rewind-winbtn rewind-winbtn--decor" aria-hidden="true">
 						<svg viewBox="0 0 12 12" width="11" height="11" fill="none">
 							<path d="M2 6.5h8" stroke="currentColor" stroke-width="1.3" />
@@ -79,8 +85,9 @@ const sprockets = Array.from({ length: sprocketCount }, (_, i) => i);
 						type="button"
 						class="rewind-winbtn rewind-winbtn--max"
 						data-win-max
-						title="最大化展开"
-						aria-label="最大化展开"
+						data-maximize-label={maximizeLabel}
+						title={maximizeLabel}
+						aria-label={maximizeLabel}
 					>
 						<svg
 							class="icon-max"
@@ -136,7 +143,7 @@ const sprockets = Array.from({ length: sprocketCount }, (_, i) => i);
 		</header>
 
 		<!-- Assembled 3-up Kodak 500T filmstrip (fixed final layout; animated strictly via transform + opacity) -->
-		<section class="film-stage-pad" aria-label="卷首胶片片头">
+		<section class="film-stage-pad" aria-label={introLabel}>
 			<div class="film-opening__viewport" data-film-viewport>
 				<!-- Continuous top 35mm Kodak rail -->
 				<div class="film-rail film-rail--top" aria-hidden="true">
@@ -481,10 +488,20 @@ const sprockets = Array.from({ length: sprocketCount }, (_, i) => i);
 				resetSoloDrifts();
 			};
 
+			const setWindowPhase = (phase: 'slit' | 'maximized') => {
+				root.dataset.phase = phase;
+				if (!maxBtn) return;
+				const label = phase === 'maximized' ? replayBtn?.title : maxBtn.dataset.maximizeLabel;
+				if (label) {
+					maxBtn.title = label;
+					maxBtn.setAttribute('aria-label', label);
+				}
+			};
+
 			const jumpToFinalInstant = () => {
 				stopAnim();
 				root.style.setProperty('--center-y', '0px');
-				root.dataset.phase = 'maximized';
+				setWindowPhase('maximized');
 				setAssembledFinalStyles();
 				setLabel('FRAMES 01 — 03');
 				setCaption(allSummary);
@@ -499,7 +516,7 @@ const sprockets = Array.from({ length: sprocketCount }, (_, i) => i);
 					root.dataset.phase = 'blinking';
 
 					const t1 = window.setTimeout(() => {
-						root.dataset.phase = 'maximized';
+						setWindowPhase('maximized');
 						root.style.setProperty('--center-y', '0px');
 
 						const t2 = window.setTimeout(() => {
@@ -532,7 +549,7 @@ const sprockets = Array.from({ length: sprocketCount }, (_, i) => i);
 				}
 
 				window.scrollTo({ top: 0, behavior: 'auto' });
-				root.dataset.phase = 'slit';
+				setWindowPhase('slit');
 				isPlaying = true;
 
 				// Center the compact stage vertically in the viewport during slit -> framed -> blinking
@@ -752,13 +769,10 @@ const sprockets = Array.from({ length: sprocketCount }, (_, i) => i);
 				}
 			}, { signal });
 
-			// On return from the film, the anchor is initially in the folded article.
-			// Open it before positioning, then compensate for delayed fonts and Giscus.
-			const hash = window.location.hash;
-			const target = hash === '#role' || hash === '#comments'
-				? root.querySelector<HTMLElement>(hash)
-				: null;
-			if (target) {
+			// Resolve only IDs inside this article, including its photo groups, while folded.
+			const target = document.getElementById(window.location.hash.slice(1));
+			if (target && root.querySelector('[data-article-wrap]')?.contains(target)) {
+				if (target.tabIndex < 0) target.tabIndex = -1;
 				root.dataset.direct = 'true';
 				jumpToFinalInstant();
 				target.focus({ preventScroll: true });

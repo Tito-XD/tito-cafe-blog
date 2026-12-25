@@ -75,7 +75,7 @@ const gallery = defineCollection({
 						id: z.string(),
 						name: z.string(),
 						role: z.string(),
-						note: z.string(),
+						note: z.string().optional(),
 						portrait: image(),
 						x: z.number(),
 						y: z.number(),

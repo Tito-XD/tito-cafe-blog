@@ -37,7 +37,9 @@ const demoFrames: [FilmFrame, FilmFrame, FilmFrame] = [
 				? '01 · Desk & Munchlax'
 				: locale === 'ja'
 					? '01・デスクとゴンベ'
-					: '01 · 工位与小卡比兽',
+					: locale === 'zh-tw'
+						? '01 · 座位與小卡比獸'
+						: '01 · 工位与小卡比兽',
 		focusX: 0.5,
 		focusY: 0.44,
 		framedX: 0.12,
@@ -56,7 +58,9 @@ const demoFrames: [FilmFrame, FilmFrame, FilmFrame] = [
 				? '02 · Duo Selfie & Riolu'
 				: locale === 'ja'
 					? '02・ツーショットとリオル'
-					: '02 · 双人自拍与利欧路',
+					: locale === 'zh-tw'
+						? '02 · 雙人自拍與利歐路'
+						: '02 · 双人自拍与利欧路',
 		focusX: 0.5,
 		focusY: 0.34,
 		framedX: 0.5,
@@ -93,6 +97,9 @@ const UI_COPY: Record<
 		dateLabel: string;
 		replayLabel: string;
 		skipLabel: string;
+		controlsLabel: string;
+		maximizeLabel: string;
+		introLabel: string;
 		epilogueSignoff: string;
 		todoTitle: string;
 		missingText: string;
@@ -102,6 +109,9 @@ const UI_COPY: Record<
 		dateLabel: '2026.12',
 		replayLabel: '重播',
 		skipLabel: '跳过开场',
+		controlsLabel: '窗口控制',
+		maximizeLabel: '最大化展开',
+		introLabel: '卷首胶片片头',
 		epilogueSignoff: '—— 以上，我的 2026。',
 		todoTitle: '发布前待办清单（来自 manifest · 仅本地预览可见）',
 		missingText: '未检测到本地 REWIND 2026 素材目录。',
@@ -110,6 +120,9 @@ const UI_COPY: Record<
 		dateLabel: '2026.12',
 		replayLabel: '重播',
 		skipLabel: '跳過開場',
+		controlsLabel: '視窗控制',
+		maximizeLabel: '最大化展開',
+		introLabel: '開場膠卷',
 		epilogueSignoff: '—— 以上，我的 2026。',
 		todoTitle: '發布前待辦清單（來自 manifest · 僅本地預覽可見）',
 		missingText: '未偵測到 REWIND 2026 素材資料。',
@@ -118,6 +131,9 @@ const UI_COPY: Record<
 		dateLabel: '2026.12',
 		replayLabel: 'Replay',
 		skipLabel: 'Skip intro',
+		controlsLabel: 'Window controls',
+		maximizeLabel: 'Maximize window',
+		introLabel: 'Opening filmstrip',
 		epilogueSignoff: '— And that was my 2026.',
 		todoTitle: 'Pre-publish checklist (from manifest · local preview only)',
 		missingText: 'Local REWIND 2026 media folder not found.',
@@ -126,6 +142,9 @@ const UI_COPY: Record<
 		dateLabel: '2026.12',
 		replayLabel: '再生',
 		skipLabel: 'スキップ',
+		controlsLabel: 'ウィンドウ操作',
+		maximizeLabel: '最大化',
+		introLabel: 'オープニングフィルム',
 		epilogueSignoff: '—— 以上、僕の 2026 年でした。',
 		todoTitle: '公開前チェックリスト（manifest より・ローカル限定表示）',
 		missingText: 'ローカルの REWIND 2026 素材フォルダが見つかりません。',
@@ -156,6 +175,9 @@ const alternatePaths = preview
 		windowTitle={bundle.windowTitle}
 		replayLabel={copy.replayLabel}
 		skipLabel={copy.skipLabel}
+		controlsLabel={copy.controlsLabel}
+		maximizeLabel={copy.maximizeLabel}
+		introLabel={copy.introLabel}
 		showCaption={false}
 		frames={demoFrames}
 	>

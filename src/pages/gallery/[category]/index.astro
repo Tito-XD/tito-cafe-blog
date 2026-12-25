@@ -23,6 +23,8 @@ const items = await getGalleryItemsByCategory(category.slug);
 ---
 
 <ScaffoldLayout
+	noindex
+	alternatePaths={{}}
 	title={`Gallery / ${category.title}`}
 	description={category.description}
 	currentNav={undefined}

@@ -710,7 +710,7 @@ const getOriginalUrl = (item: RefItem) => `${REF_R2_BASE}/${item.originalKey}`;
 			if (activeArtist) params.set('artist', activeArtist);
 			const qs = params.toString();
 			const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
-			window.history.replaceState(null, '', nextUrl);
+			window.history.replaceState(window.history.state, '', nextUrl);
 		};
 
 		const applyFilters = (updateHistory = true) => {

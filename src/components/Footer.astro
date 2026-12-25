@@ -10,6 +10,8 @@ interface Props {
 }
 
 const { alternatePaths } = Astro.props;
+const hasTranslations =
+	!alternatePaths || Object.keys(alternatePaths).length > 1;
 const locale = Astro.props.locale ?? getLocaleFromPath(Astro.url.pathname);
 const t = getMessages(locale);
 ---
@@ -31,8 +33,14 @@ const t = getMessages(locale);
 			>
 				{t.footer.feedbackTrigger}
 			</button>
-			<span class="site-foot__sep" aria-hidden="true">·</span>
-			<LanguageSwitcher locale={locale} alternatePaths={alternatePaths} />
+			{
+				hasTranslations && (
+					<>
+						<span class="site-foot__sep" aria-hidden="true">·</span>
+						<LanguageSwitcher locale={locale} alternatePaths={alternatePaths} />
+					</>
+				)
+			}
 		</span>
 	</div>
 </footer>

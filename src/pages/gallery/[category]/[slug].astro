@@ -37,6 +37,8 @@ const positionLabel = `${String(itemIndex + 1).padStart(2, '0')} / ${String(cate
 ---
 
 <ScaffoldLayout
+	noindex
+	alternatePaths={{}}
 	title={`Gallery / ${item.data.title}`}
 	description={item.data.summary}
 	currentNav={undefined}
@@ -138,7 +140,9 @@ const positionLabel = `${String(itemIndex + 1).padStart(2, '0')} / ${String(cate
 								<p class="gallery-focus-spotlight-eyebrow">Character Focus</p>
 								<h2 data-focus-nameplate>{defaultFocus?.name}</h2>
 								<span data-focus-role>{defaultFocus?.role}</span>
-								<p data-focus-note>{defaultFocus?.note}</p>
+								{item.data.focusCharacters?.some((focus) => focus.note) && (
+									<p data-focus-note>{defaultFocus?.note}</p>
+								)}
 							</div>
 						</section>
 
@@ -174,7 +178,7 @@ const positionLabel = `${String(itemIndex + 1).padStart(2, '0')} / ${String(cate
 										<div>
 											<strong>{focus.name}</strong>
 											<span>{focus.role}</span>
-											<p>{focus.note}</p>
+											{focus.note && <p>{focus.note}</p>}
 										</div>
 									</button>
 								))
@@ -206,17 +210,16 @@ const positionLabel = `${String(itemIndex + 1).padStart(2, '0')} / ${String(cate
 			</nav>
 		</div>
 
-		<aside class="gallery-notes-panel">
-			<div class="gallery-notes-card">
-				<p class="gallery-notes-eyebrow">Notes</p>
-				<h2>{item.data.notesTitle ?? 'About this image'}</h2>
-				{
-					item.data.notes.map((note) => (
-						<p>{note}</p>
-					))
-				}
-			</div>
-		</aside>
+		{
+			item.data.notes.length > 0 && (
+				<aside class="gallery-notes-panel">
+					<div class="gallery-notes-card">
+						<h2>{item.data.notesTitle ?? 'Notes'}</h2>
+						{item.data.notes.map((note) => <p>{note}</p>)}
+					</div>
+				</aside>
+			)
+		}
 	</section>
 	{
 		hasStory && (
@@ -608,7 +611,7 @@ const positionLabel = `${String(itemIndex + 1).padStart(2, '0')} / ${String(cate
 	}
 
 	@media (min-width: 1100px) {
-		.gallery-viewer-layout {
+		.gallery-viewer-layout:has(.gallery-notes-panel) {
 			grid-template-columns: minmax(0, 1.6fr) minmax(18rem, 0.7fr);
 			align-items: start;
 		}
@@ -620,7 +623,8 @@ const positionLabel = `${String(itemIndex + 1).padStart(2, '0')} / ${String(cate
 	}
 </style>
 
-<script is:inline type="module">
+<script is:inline data-astro-rerun>
+(() => {
 	const focusRoots = document.querySelectorAll('[data-focus-scope]');
 
 	for (const root of focusRoots) {
@@ -631,8 +635,8 @@ const positionLabel = `${String(itemIndex + 1).padStart(2, '0')} / ${String(cate
 		const caption = root.querySelector('[data-focus-caption]');
 		const portrait = root.querySelector('[data-focus-portrait]');
 		const nameplate = root.querySelector('[data-focus-nameplate]');
-		const role = root.querySelector('[data-focus-role]');
-		const note = root.querySelector('[data-focus-note]');
+		const role = root.querySelector('.gallery-focus-spotlight [data-focus-role]');
+		const note = root.querySelector('.gallery-focus-spotlight [data-focus-note]');
 		let selectedFocusId = root.dataset.selectedFocus ?? '';
 
 		const applyFocus = (focusId) => {
@@ -754,5 +758,6 @@ const positionLabel = `${String(itemIndex + 1).padStart(2, '0')} / ${String(cate
 
 		root.tabIndex = 0;
 	}
+})();
 </script>
 

@@ -104,12 +104,8 @@ const groups = [
 															<span class="friend-item__host">{host} ↗</span>
 														)}
 													</span>
-													{friend.bio ? (
+													{friend.bio && (
 														<span class="friend-item__bio">{friend.bio}</span>
-													) : (
-														<span class="friend-item__bio friend-item__bio--empty">
-															{host || friend.link}
-														</span>
 													)}
 												</span>
 											</a>
@@ -168,7 +164,7 @@ const groups = [
 
 	.friend-item {
 		display: flex;
-		align-items: flex-start;
+		align-items: center;
 		gap: var(--gap-component);
 		width: 100%;
 		min-width: 0;
@@ -252,12 +248,6 @@ const groups = [
 		font-size: 0.9rem;
 		line-height: 1.55;
 		overflow-wrap: anywhere;
-	}
-
-	.friend-item__bio--empty {
-		font-family: var(--font-ui);
-		font-size: 0.8rem;
-		opacity: 0.75;
 	}
 
 	@media (hover: hover) and (pointer: fine) {

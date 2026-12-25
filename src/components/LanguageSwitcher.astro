@@ -26,6 +26,7 @@ const t = getMessages(locale);
 const basePath = stripLocalePrefix(rawPath);
 const isPostRoute = basePath.startsWith('/posts/');
 
+// A language change needs a fresh document so Pagefind loads the new index.
 const options = LOCALES.map((code) => {
 	let href = alternatePaths?.[code];
 	if (!href) {
@@ -64,6 +65,7 @@ const options = LOCALES.map((code) => {
 					<a
 						href={opt.href}
 						class="lang-pop__item"
+						data-astro-reload={!opt.active}
 						data-lang-choice={opt.code}
 						aria-current={opt.active ? 'true' : undefined}
 						hreflang={LOCALE_META[opt.code].htmlLang}

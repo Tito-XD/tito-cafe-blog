@@ -26,7 +26,12 @@
 			"id": "38-m4-mba",
 			"items": [
 				{
-					"alt": "稍微一狠心把旧的 M1 款 MBA 以旧换新+国补换了 M4 的起配 MBA，对笔记本的要求只是有个笔记本用就好，现在想想当时还真是太正确了，拖到现在要想换不知道要翻几倍",
+					"alt": {
+						"zh-cn": "亮着锁屏的 M4 MacBook Air",
+						"zh-tw": "顯示鎖定畫面的 M4 MacBook Air",
+						"en": "M4 MacBook Air showing the lock screen",
+						"ja": "ロック画面を表示したM4 MacBook Air"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 1,
@@ -63,7 +68,12 @@
 			"id": "27-office-move",
 			"items": [
 				{
-					"alt": "搬家前的工位与帆布包",
+					"alt": {
+						"zh-cn": "搬家前的工位与帆布包",
+						"zh-tw": "搬家前的座位與帆布包",
+						"en": "Desk and canvas tote before the move",
+						"ja": "引っ越し前のデスクとトートバッグ"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 1,
@@ -71,7 +81,12 @@
 					"stillFile": "27-office-move/01-office-move-before.jpg"
 				},
 				{
-					"alt": "这一年噩梦的开始公司搬家了，+1 没搞清楚搬运货车的尺寸货拉拉叫了个半挂，结果就是本来只打算搬自己和相邻部门的结果太大了硬是把整层隔断的部门东西都差不多拉走了（其实我们也坐上去估计都够了）",
+					"alt": {
+						"zh-cn": "装着办公物品的半挂车",
+						"zh-tw": "載著辦公用品的半聯結車",
+						"en": "Office supplies loaded onto a semi-trailer",
+						"ja": "オフィスの荷物を積んだ大型トレーラー"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 2,
@@ -108,7 +123,12 @@
 			"id": "01-nanjing-trip",
 			"items": [
 				{
-					"alt": "南京 Z6133 的三杯饮品",
+					"alt": {
+						"zh-cn": "南京的三杯饮品",
+						"zh-tw": "南京的三杯飲品",
+						"en": "Three drinks in Nanjing",
+						"ja": "南京で買ったドリンク3杯"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 1,
@@ -116,7 +136,12 @@
 					"stillFile": "01-nanjing-trip/06-nanjing-drinks.jpg"
 				},
 				{
-					"alt": "春节假期后的南京小游 吃了 TON 推荐的披萨还有雅克雅思的龙珠奶茶、去了红山动物园吃了绵绵冰，本来想着是今年多出门玩的结果就是这差不多是唯一一次出湖北省",
+					"alt": {
+						"zh-cn": "盘子里的薄底披萨",
+						"zh-tw": "薄皮披薩",
+						"en": "Thin-crust pizza on a plate",
+						"ja": "お皿に載った薄焼きピザ"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 2,
@@ -124,7 +149,12 @@
 					"stillFile": "01-nanjing-trip/01-nanjing-01.jpg"
 				},
 				{
-					"alt": "IMG_20260222_185946.jpg",
+					"alt": {
+						"zh-cn": "奶茶杯与发光的南京招牌",
+						"zh-tw": "奶茶杯與發光的南京招牌",
+						"en": "Milk tea beside an illuminated Nanjing sign",
+						"ja": "南京の光る看板とミルクティー"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 3,
@@ -132,7 +162,12 @@
 					"stillFile": "01-nanjing-trip/02-nanjing-02.jpg"
 				},
 				{
-					"alt": "IMG_20260223_132306.jpg",
+					"alt": {
+						"zh-cn": "动物园里的警示牌",
+						"zh-tw": "動物園裡的警示牌",
+						"en": "Yellow warning sign at the zoo",
+						"ja": "動物園の黄色い注意看板"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 4,
@@ -140,7 +175,12 @@
 					"stillFile": "01-nanjing-trip/03-nanjing-03.jpg"
 				},
 				{
-					"alt": "IMG_20260223_133459.jpg",
+					"alt": {
+						"zh-cn": "小头蛇的介绍牌",
+						"zh-tw": "小頭蛇的介紹牌",
+						"en": "Information sign about the snake",
+						"ja": "ヘビの解説板"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 5,
@@ -148,7 +188,12 @@
 					"stillFile": "01-nanjing-trip/04-nanjing-04.jpg"
 				},
 				{
-					"alt": "IMG_20260225_122358.jpg",
+					"alt": {
+						"zh-cn": "铺满芒果粒的绵绵冰",
+						"zh-tw": "鋪滿芒果丁的綿綿冰",
+						"en": "Shaved ice topped with diced mango",
+						"ja": "角切りマンゴーをのせたかき氷"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 6,
@@ -185,7 +230,12 @@
 			"id": "39-coffee-too-fine",
 			"items": [
 				{
-					"alt": "因为搬到了这个鸟不拉屎的偏远地方所以只能自己做咖啡，唯一记录的这一次好像是因为咖啡粉磨太细了根本压不出来，崩溃中",
+					"alt": {
+						"zh-cn": "在工位上用手压咖啡器做咖啡",
+						"zh-tw": "在座位上用手壓咖啡器煮咖啡",
+						"en": "Pressing coffee into a cup at the office",
+						"ja": "デスクでコーヒーをカップに押し出す様子"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 1,
@@ -222,7 +272,12 @@
 			"id": "02-spring-drinks",
 			"items": [
 				{
-					"alt": "趁着天还没怎么热起来的猛猛喝酒局 喝酒真爽吧我说",
+					"alt": {
+						"zh-cn": "杯壁上的手绘小人",
+						"zh-tw": "杯壁上的手繪小人",
+						"en": "Doodle on a glass of amber beer",
+						"ja": "琥珀色のビールのグラスに描かれたイラスト"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 1,
@@ -230,7 +285,12 @@
 					"stillFile": "02-spring-drinks/01-drinks-01.jpg"
 				},
 				{
-					"alt": "IMG_20260306_195745.jpg",
+					"alt": {
+						"zh-cn": "琥珀色酒杯上的小人特写",
+						"zh-tw": "琥珀色酒杯上的小人特寫",
+						"en": "Close-up of the figure on the beer glass",
+						"ja": "グラスのイラストのアップ"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 2,
@@ -238,7 +298,12 @@
 					"stillFile": "02-spring-drinks/02-drinks-02.jpg"
 				},
 				{
-					"alt": "IMG_20260307_193643.jpg",
+					"alt": {
+						"zh-cn": "桌上各色鸡尾酒",
+						"zh-tw": "桌上各色雞尾酒",
+						"en": "Assorted cocktails on a table",
+						"ja": "テーブルに並ぶ色とりどりのカクテル"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 3,
@@ -246,7 +311,12 @@
 					"stillFile": "02-spring-drinks/03-drinks-03.jpg"
 				},
 				{
-					"alt": "IMG_20260307_204204.jpg",
+					"alt": {
+						"zh-cn": "小吃和喝空的酒杯",
+						"zh-tw": "小吃和喝空的酒杯",
+						"en": "Snacks and empty glasses",
+						"ja": "おつまみと空いたグラス"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 4,
@@ -283,7 +353,12 @@
 			"id": "03-march-sakura",
 			"items": [
 				{
-					"alt": "樱花开了不管是到处都是粉嫩的一片",
+					"alt": {
+						"zh-cn": "楼旁成片的粉色樱花",
+						"zh-tw": "樓旁成片的粉色櫻花",
+						"en": "Pink cherry blossoms beside a building",
+						"ja": "建物のそばに咲くピンクの桜"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 1,
@@ -291,7 +366,12 @@
 					"stillFile": "03-march-sakura/01-sakura-01.jpg"
 				},
 				{
-					"alt": "IMG_20260314_135241.jpg",
+					"alt": {
+						"zh-cn": "阳光下的樱花特写",
+						"zh-tw": "陽光下的櫻花特寫",
+						"en": "Sunlit cherry blossoms up close",
+						"ja": "日差しを浴びる桜のアップ"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 2,
@@ -299,7 +379,12 @@
 					"stillFile": "03-march-sakura/02-sakura-02.jpg"
 				},
 				{
-					"alt": "MVIMG_20260314_140035.jpg",
+					"alt": {
+						"zh-cn": "从树下仰望樱花",
+						"zh-tw": "從樹下仰望櫻花",
+						"en": "Looking up through flowering cherry branches",
+						"ja": "木の下から見上げた桜"
+					},
 					"kind": "live",
 					"objectPosition": "50% 40%",
 					"order": 3,
@@ -308,7 +393,12 @@
 					"videoFile": "03-march-sakura/03-sakura-03.mp4"
 				},
 				{
-					"alt": "MVIMG_20260314_144820.jpg",
+					"alt": {
+						"zh-cn": "樱花枝头的路灯",
+						"zh-tw": "櫻花枝頭的路燈",
+						"en": "Streetlamp framed by cherry blossoms",
+						"ja": "桜の枝に囲まれた街灯"
+					},
 					"kind": "live",
 					"objectPosition": "50% 50%",
 					"order": 4,
@@ -317,7 +407,12 @@
 					"videoFile": "03-march-sakura/04-sakura-04.mp4"
 				},
 				{
-					"alt": "MVIMG_20260314_144856.jpg",
+					"alt": {
+						"zh-cn": "樱花大道与黑色路灯",
+						"zh-tw": "櫻花大道與黑色路燈",
+						"en": "Cherry-lined avenue and black streetlamps",
+						"ja": "桜並木と黒い街灯"
+					},
 					"kind": "live",
 					"objectPosition": "50% 40%",
 					"order": 5,
@@ -326,7 +421,12 @@
 					"videoFile": "03-march-sakura/05-sakura-05.mp4"
 				},
 				{
-					"alt": "樱花大道与黑色路灯",
+					"alt": {
+						"zh-cn": "连成一片的粉色树冠",
+						"zh-tw": "連成一片的粉色樹冠",
+						"en": "Pink cherry trees forming a canopy",
+						"ja": "ピンク色の花が連なる桜の木々"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 6,
@@ -363,7 +463,12 @@
 			"id": "28-endfield-cafe",
 			"items": [
 				{
-					"alt": "和 Frank 卡鱼一起的终末地联动餐厅，为啥一张吃的没放呢因为真的很难吃呀。。。我都回忆不起来吃了些什么了只记得很难吃",
+					"alt": {
+						"zh-cn": "终末地联动餐厅的角色立牌",
+						"zh-tw": "終末地聯名餐廳的角色立牌",
+						"en": "Character standee at the Endfield café",
+						"ja": "エンドフィールドのコラボカフェの等身大パネル"
+					},
 					"kind": "live",
 					"objectPosition": "50% 50%",
 					"order": 1,
@@ -372,7 +477,12 @@
 					"videoFile": "28-endfield-cafe/01-endfield-cafe-01.mp4"
 				},
 				{
-					"alt": "MVIMG_20260315_160047.jpg",
+					"alt": {
+						"zh-cn": "餐厅门口的一排菜单牌",
+						"zh-tw": "餐廳門口的一排菜單看板",
+						"en": "Row of menu boards at the café entrance",
+						"ja": "カフェの前に並ぶメニュー看板"
+					},
 					"kind": "live",
 					"objectPosition": "50% 50%",
 					"order": 2,
@@ -410,7 +520,12 @@
 			"id": "04-polar-park",
 			"items": [
 				{
-					"alt": "之前南京返程到武汉拿到了极地公园的免费票遂去 我每天上班就和这狼一样",
+					"alt": {
+						"zh-cn": "蜷在角落睡觉的白狼",
+						"zh-tw": "蜷在角落睡覺的白狼",
+						"en": "White wolf sleeping in a corner",
+						"ja": "隅で丸くなって眠る白いオオカミ"
+					},
 					"kind": "live",
 					"objectPosition": "50% 40%",
 					"order": 1,
@@ -419,7 +534,12 @@
 					"videoFile": "04-polar-park/01-polar-01.mp4"
 				},
 				{
-					"alt": "MVIMG_20260321_123753.jpg",
+					"alt": {
+						"zh-cn": "回头看的白狼",
+						"zh-tw": "回頭看的白狼",
+						"en": "White wolf looking back",
+						"ja": "振り返る白いオオカミ"
+					},
 					"kind": "live",
 					"objectPosition": "50% 50%",
 					"order": 2,
@@ -428,7 +548,12 @@
 					"videoFile": "04-polar-park/02-polar-02.mp4"
 				},
 				{
-					"alt": "MVIMG_20260321_124734.jpg",
+					"alt": {
+						"zh-cn": "趴在水池边的海豹",
+						"zh-tw": "趴在水池邊的海豹",
+						"en": "Seals resting by the pool",
+						"ja": "プールサイドで休むアザラシ"
+					},
 					"kind": "live",
 					"objectPosition": "50% 50%",
 					"order": 3,
@@ -437,7 +562,12 @@
 					"videoFile": "04-polar-park/03-polar-03.mp4"
 				},
 				{
-					"alt": "MVIMG_20260321_124900.jpg",
+					"alt": {
+						"zh-cn": "从水里探出头的海豹",
+						"zh-tw": "從水裡探出頭的海豹",
+						"en": "Seal surfacing in the pool",
+						"ja": "水面から顔を出すアザラシ"
+					},
 					"kind": "live",
 					"objectPosition": "50% 50%",
 					"order": 4,
@@ -452,7 +582,7 @@
 		{
 			"aspectRatio": "4 / 3",
 			"caption": "误打误撞绕到了麓客岛，剩下的见[《蓝夹克》](https://tito.cafe/posts/blue-coach-jacket)。",
-			"chapterHint": "2026 · 04 · 【蓝夹克】",
+			"chapterHint": "2026 · 04",
 			"eyebrow": "CLUSTER · 09",
 			"i18n": {
 				"en": {
@@ -475,7 +605,12 @@
 			"id": "05-luxedao-blue-jacket",
 			"items": [
 				{
-					"alt": "清明小假在麓客岛，见文章 【蓝夹克】",
+					"alt": {
+						"zh-cn": "水面上的波光",
+						"zh-tw": "水面上的波光",
+						"en": "Light reflecting off rippling water",
+						"ja": "波打つ水面のきらめき"
+					},
 					"kind": "live",
 					"objectPosition": "50% 50%",
 					"order": 1,
@@ -484,7 +619,12 @@
 					"videoFile": "05-luxedao-blue-jacket/01-luxedao-01.mp4"
 				},
 				{
-					"alt": "MVIMG_20260404_165000.jpg",
+					"alt": {
+						"zh-cn": "树枝间的白色横幅",
+						"zh-tw": "樹枝間的白色橫幅",
+						"en": "White banner among tree branches",
+						"ja": "木々の間に張られた白い横断幕"
+					},
 					"kind": "live",
 					"objectPosition": "50% 40%",
 					"order": 2,
@@ -493,7 +633,12 @@
 					"videoFile": "05-luxedao-blue-jacket/02-luxedao-02.mp4"
 				},
 				{
-					"alt": "MVIMG_20260404_170635.jpg",
+					"alt": {
+						"zh-cn": "弧形屋顶和墙上的红色标记",
+						"zh-tw": "弧形屋頂和牆上的紅色標記",
+						"en": "Curved roof above a red wall marking",
+						"ja": "曲線を描く屋根と壁の赤いマーク"
+					},
 					"kind": "live",
 					"objectPosition": "50% 50%",
 					"order": 3,
@@ -502,7 +647,12 @@
 					"videoFile": "05-luxedao-blue-jacket/03-luxedao-03.mp4"
 				},
 				{
-					"alt": "MVIMG_20260404_170927.jpg",
+					"alt": {
+						"zh-cn": "户外的浅色雕塑",
+						"zh-tw": "戶外的淺色雕塑",
+						"en": "Pale outdoor sculpture",
+						"ja": "屋外の淡い色の彫刻"
+					},
 					"kind": "live",
 					"objectPosition": "50% 40%",
 					"order": 4,
@@ -511,7 +661,12 @@
 					"videoFile": "05-luxedao-blue-jacket/04-luxedao-04.mp4"
 				},
 				{
-					"alt": "MVIMG_20260404_173352.jpg",
+					"alt": {
+						"zh-cn": "头顶黑猫的人像雕塑",
+						"zh-tw": "頭頂黑貓的人像雕塑",
+						"en": "Statue of a person with a black cat on their head",
+						"ja": "黒猫を頭に乗せた人物像"
+					},
 					"kind": "live",
 					"objectPosition": "50% 40%",
 					"order": 5,
@@ -520,7 +675,12 @@
 					"videoFile": "05-luxedao-blue-jacket/05-luxedao-05.mp4"
 				},
 				{
-					"alt": "MVIMG_20260404_174410.jpg",
+					"alt": {
+						"zh-cn": "夕阳下的麓客岛招牌",
+						"zh-tw": "夕陽下的麓客島招牌",
+						"en": "Luxe Island sign at sunset",
+						"ja": "夕暮れの麓客島の看板"
+					},
 					"kind": "live",
 					"objectPosition": "50% 50%",
 					"order": 6,
@@ -563,7 +723,12 @@
 					"stillFile": "06-chilichill-wuhan/09-chilichill-comm-color.jpg",
 					"orientation": "landscape",
 					"objectPosition": "50% 50%",
-					"alt": "ChiliChill 方街武汉站 · 大家在精酿馆聚会群像委托"
+					"alt": {
+						"zh-cn": "ChiliChill 武汉场精酿馆聚会群像委托",
+						"zh-tw": "ChiliChill 武漢場精釀酒館聚會群像委託",
+						"en": "Commissioned group portrait at the pub for ChiliChill’s Wuhan show",
+						"ja": "ChiliChill武漢公演で集まった仲間のパブでの集合イラスト"
+					}
 				},
 				{
 					"order": 2,
@@ -571,10 +736,20 @@
 					"stillFile": "06-chilichill-wuhan/10-chilichill-comm-sketch.jpg",
 					"orientation": "landscape",
 					"objectPosition": "50% 50%",
-					"alt": "ChiliChill 方街武汉站 · 大家合影线稿委托"
+					"alt": {
+						"zh-cn": "ChiliChill 武汉场合影线稿委托",
+						"zh-tw": "ChiliChill 武漢場合照線稿委託",
+						"en": "Commissioned line drawing of the group at ChiliChill’s Wuhan show",
+						"ja": "ChiliChill武漢公演の集合イラストの線画"
+					}
 				},
 				{
-					"alt": "MVIMG_20260418_172611.jpg",
+					"alt": {
+						"zh-cn": "场外的红色补给点标牌",
+						"zh-tw": "場外的紅色補給站標示",
+						"en": "Red refreshment sign outside the venue",
+						"ja": "会場外の赤い補給所の看板"
+					},
 					"kind": "live",
 					"objectPosition": "50% 40%",
 					"order": 3,
@@ -583,7 +758,12 @@
 					"videoFile": "06-chilichill-wuhan/02-chilichill-02.mp4"
 				},
 				{
-					"alt": "MVIMG_20260418_174230.jpg",
+					"alt": {
+						"zh-cn": "夜色中的演出场地入口",
+						"zh-tw": "夜色中的演出場地入口",
+						"en": "Concert venue entrance at night",
+						"ja": "夜のライブ会場の入口"
+					},
 					"kind": "live",
 					"objectPosition": "50% 50%",
 					"order": 4,
@@ -592,7 +772,12 @@
 					"videoFile": "06-chilichill-wuhan/03-chilichill-03.mp4"
 				},
 				{
-					"alt": "MVIMG_20260418_190046.jpg",
+					"alt": {
+						"zh-cn": "开演前的舞台灯光",
+						"zh-tw": "開演前的舞台燈光",
+						"en": "Stage lights before the show",
+						"ja": "開演前のステージ照明"
+					},
 					"kind": "live",
 					"objectPosition": "50% 50%",
 					"order": 5,
@@ -601,7 +786,12 @@
 					"videoFile": "06-chilichill-wuhan/04-chilichill-04.mp4"
 				},
 				{
-					"alt": "VID_20260418_190405.mp4",
+					"alt": {
+						"zh-cn": "聚光灯下的 ChiliChill 舞台",
+						"zh-tw": "聚光燈下的 ChiliChill 舞台",
+						"en": "ChiliChill on stage under spotlights",
+						"ja": "スポットライトを浴びるChiliChillのステージ"
+					},
 					"kind": "video",
 					"objectPosition": "50% 50%",
 					"order": 6,
@@ -609,7 +799,12 @@
 					"videoFile": "06-chilichill-wuhan/05-chilichill-05.mp4"
 				},
 				{
-					"alt": "MVIMG_20260418_205755.jpg",
+					"alt": {
+						"zh-cn": "舞台屏幕上的「欢迎再来」",
+						"zh-tw": "舞台螢幕上的「歡迎再來」",
+						"en": "Stage screen reading “Come again”",
+						"ja": "ステージに映る「また来てね」の文字"
+					},
 					"kind": "live",
 					"objectPosition": "50% 50%",
 					"order": 7,
@@ -618,7 +813,12 @@
 					"videoFile": "06-chilichill-wuhan/06-chilichill-06.mp4"
 				},
 				{
-					"alt": "D1539C94-ED57-4C35-A905-55D9365E5950.jpg",
+					"alt": {
+						"zh-cn": "聚会时举杯碰杯",
+						"zh-tw": "聚會時舉杯乾杯",
+						"en": "Clinking glasses at the gathering",
+						"ja": "グラスを合わせて乾杯"
+					},
 					"kind": "live",
 					"objectPosition": "50% 50%",
 					"order": 8,
@@ -627,7 +827,12 @@
 					"videoFile": "06-chilichill-wuhan/07-chilichill-07.mp4"
 				},
 				{
-					"alt": "IMG_20260418_222253.jpg",
+					"alt": {
+						"zh-cn": "撒满酱料的薯条",
+						"zh-tw": "淋上醬料的薯條",
+						"en": "Fries drizzled with sauce",
+						"ja": "ソースをかけたフライドポテト"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 9,
@@ -664,7 +869,12 @@
 			"id": "07-may-day",
 			"items": [
 				{
-					"alt": "五一",
+					"alt": {
+						"zh-cn": "摊开的手绘签名本",
+						"zh-tw": "攤開的手繪簽名本",
+						"en": "Open sketchbook with signed drawings",
+						"ja": "サインとイラストのある見開きのスケッチブック"
+					},
 					"kind": "live",
 					"objectPosition": "50% 50%",
 					"order": 1,
@@ -673,7 +883,12 @@
 					"videoFile": "07-may-day/01-mayday-01.mp4"
 				},
 				{
-					"alt": "MVIMG_20260501_153350.jpg",
+					"alt": {
+						"zh-cn": "白色的毛绒角色",
+						"zh-tw": "白色的毛絨角色",
+						"en": "White furry character",
+						"ja": "白いふわふわのキャラクター"
+					},
 					"kind": "live",
 					"objectPosition": "50% 42%",
 					"order": 2,
@@ -682,7 +897,12 @@
 					"videoFile": "07-may-day/02-mayday-02-crop.mp4"
 				},
 				{
-					"alt": "MVIMG_20260501_174701.jpg",
+					"alt": {
+						"zh-cn": "店铺招牌前的纸卡",
+						"zh-tw": "店鋪招牌前的紙卡",
+						"en": "Card held in front of a shop sign",
+						"ja": "お店の看板の前にかざしたカード"
+					},
 					"kind": "live",
 					"objectPosition": "50% 40%",
 					"order": 3,
@@ -691,7 +911,12 @@
 					"videoFile": "07-may-day/03-mayday-03.mp4"
 				},
 				{
-					"alt": "MVIMG_20260501_180117.jpg",
+					"alt": {
+						"zh-cn": "商场里的联动柜台",
+						"zh-tw": "商場裡的聯名櫃台",
+						"en": "Decorated counter in a shopping mall",
+						"ja": "ショッピングモールの飾り付けられたカウンター"
+					},
 					"kind": "live",
 					"objectPosition": "50% 50%",
 					"order": 4,
@@ -729,7 +954,12 @@
 			"id": "08-flashback-may-day",
 			"items": [
 				{
-					"alt": "2026-05-02-flashbackclassic-4.jpg",
+					"alt": {
+						"zh-cn": "托盘上的薯条和饮料",
+						"zh-tw": "托盤上的薯條和飲料",
+						"en": "Fries and a drink on a tray",
+						"ja": "トレーの上のポテトと飲み物"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 1,
@@ -737,7 +967,12 @@
 					"stillFile": "08-flashback-may-day/02-flashback-may-02.jpg"
 				},
 				{
-					"alt": "MVIMG_20260502_184134.jpg",
+					"alt": {
+						"zh-cn": "手里的透明 Flashback 相机",
+						"zh-tw": "手中的透明 Flashback 相機",
+						"en": "Transparent Flashback camera in hand",
+						"ja": "手に持った透明なFlashbackカメラ"
+					},
 					"kind": "live",
 					"objectPosition": "50% 50%",
 					"order": 2,
@@ -746,7 +981,12 @@
 					"videoFile": "08-flashback-may-day/03-flashback-may-03.mp4"
 				},
 				{
-					"alt": "2026-05-03-flashbackgold-0 (1).jpg",
+					"alt": {
+						"zh-cn": "桌上亮着屏幕的手机",
+						"zh-tw": "桌上亮著螢幕的手機",
+						"en": "Phone with its screen lit on a table",
+						"ja": "テーブルの上で画面が光るスマホ"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 3,
@@ -754,7 +994,12 @@
 					"stillFile": "08-flashback-may-day/04-flashback-may-04.jpg"
 				},
 				{
-					"alt": "2026-05-03-flashbackgold-1 (1).jpg",
+					"alt": {
+						"zh-cn": "高架轨道上的列车",
+						"zh-tw": "高架軌道上的列車",
+						"en": "Train on an elevated track",
+						"ja": "高架を走る列車"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 4,
@@ -762,7 +1007,12 @@
 					"stillFile": "08-flashback-may-day/05-flashback-may-05.jpg"
 				},
 				{
-					"alt": "2026-05-03-flashbackgold-14 (2).jpg",
+					"alt": {
+						"zh-cn": "草地上的黄色小花",
+						"zh-tw": "草地上的黃色小花",
+						"en": "Small yellow flowers in the grass",
+						"ja": "草むらに咲く黄色い小花"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 5,
@@ -770,7 +1020,12 @@
 					"stillFile": "08-flashback-may-day/06-flashback-may-06.jpg"
 				},
 				{
-					"alt": "2026-05-03-flashbackgold-20.jpg",
+					"alt": {
+						"zh-cn": "桌边的路卡利欧玩偶",
+						"zh-tw": "桌邊的路卡利歐玩偶",
+						"en": "Lucario plush by the desk",
+						"ja": "机のそばのルカリオのぬいぐるみ"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 6,
@@ -778,7 +1033,12 @@
 					"stillFile": "08-flashback-may-day/08-flashback-may-08.jpg"
 				},
 				{
-					"alt": "2026-05-03-flashbackgold-21 (2).jpg",
+					"alt": {
+						"zh-cn": "手里的路卡利欧玩偶",
+						"zh-tw": "手中的路卡利歐玩偶",
+						"en": "Lucario plush held in one hand",
+						"ja": "手に持ったルカリオのぬいぐるみ"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 7,
@@ -786,7 +1046,12 @@
 					"stillFile": "08-flashback-may-day/09-flashback-may-09.jpg"
 				},
 				{
-					"alt": "2026-05-05-flashbackgold-0.jpg",
+					"alt": {
+						"zh-cn": "机箱上的一排摆件",
+						"zh-tw": "機殼上的一排擺飾",
+						"en": "Figures on top of a computer case",
+						"ja": "パソコンの上に並ぶフィギュア"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 8,
@@ -823,7 +1088,12 @@
 			"id": "09-summer-cup",
 			"items": [
 				{
-					"alt": "内测版肉食狗焦糖勒野夏日杯杯（姑且算是内测吧）",
+					"alt": {
+						"zh-cn": "夏日杯的试制版",
+						"zh-tw": "夏日杯的試製版",
+						"en": "Summer glass prototypes",
+						"ja": "夏のグラスの試作品"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 1,
@@ -831,7 +1101,12 @@
 					"stillFile": "09-summer-cup/01-cup-beta.jpg"
 				},
 				{
-					"alt": "正式版的杯杯",
+					"alt": {
+						"zh-cn": "正式版的两款夏日杯",
+						"zh-tw": "正式版的兩款夏日杯",
+						"en": "The two finished summer glasses",
+						"ja": "完成した2種類の夏のグラス"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 2,
@@ -839,7 +1114,12 @@
 					"stillFile": "09-summer-cup/02-cup-final-01.jpg"
 				},
 				{
-					"alt": "IMG_20260508_203943.jpg",
+					"alt": {
+						"zh-cn": "绿色饮料和杯旁的角色立牌",
+						"zh-tw": "綠色飲料與杯旁的角色立牌",
+						"en": "Green drink beside a character standee",
+						"ja": "緑色のドリンクとキャラクタースタンド"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 3,
@@ -847,7 +1127,12 @@
 					"stillFile": "09-summer-cup/03-cup-final-02.jpg"
 				},
 				{
-					"alt": "IMG_20260508_204050.jpg",
+					"alt": {
+						"zh-cn": "夏日杯和双人立牌",
+						"zh-tw": "夏日杯與雙人立牌",
+						"en": "Summer glass and a standee of two characters",
+						"ja": "夏のグラスと2人のキャラクタースタンド"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 4,
@@ -884,7 +1169,12 @@
 			"id": "29-friend-shop",
 			"items": [
 				{
-					"alt": "在朋友的朋友店里小憩",
+					"alt": {
+						"zh-cn": "朋友店里冒着热气的滤杯",
+						"zh-tw": "朋友店裡冒著熱氣的濾杯",
+						"en": "Steam rising from a coffee dripper",
+						"ja": "湯気の立つコーヒードリッパー"
+					},
 					"kind": "live",
 					"objectPosition": "50% 50%",
 					"order": 1,
@@ -893,7 +1183,12 @@
 					"videoFile": "29-friend-shop/01-friend-shop-01.mp4"
 				},
 				{
-					"alt": "MVIMG_20260510_144732.jpg",
+					"alt": {
+						"zh-cn": "手里的黑红色饮料罐",
+						"zh-tw": "手中的黑紅色飲料罐",
+						"en": "Black and red drink can in hand",
+						"ja": "手に持った黒と赤の缶"
+					},
 					"kind": "live",
 					"objectPosition": "50% 40%",
 					"order": 2,
@@ -931,7 +1226,12 @@
 			"id": "30-fh6",
 			"items": [
 				{
-					"alt": "客厅电视上的极限竞速地平线 6 界面",
+					"alt": {
+						"zh-cn": "客厅电视上的极限竞速地平线 6 界面",
+						"zh-tw": "客廳電視上的極限競速地平線 6 畫面",
+						"en": "Forza Horizon 6 on the living room TV",
+						"ja": "リビングのテレビに映るForza Horizon 6"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 1,
@@ -939,7 +1239,12 @@
 					"stillFile": "30-fh6/01-fh6-tv.jpg"
 				},
 				{
-					"alt": "FH6 相关 见文章",
+					"alt": {
+						"zh-cn": "地平线嘉年华的灯光秀",
+						"zh-tw": "地平線嘉年華的燈光秀",
+						"en": "Horizon Festival light show",
+						"ja": "ホライゾンフェスティバルの光のショー"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 2,
@@ -947,7 +1252,12 @@
 					"stillFile": "30-fh6/02-fh6-01.png"
 				},
 				{
-					"alt": "1707de59-d515-4cb2-b4cc-f5fe43c1eb4e.png",
+					"alt": {
+						"zh-cn": "游戏里樱花树下的小路",
+						"zh-tw": "遊戲中櫻花樹下的小路",
+						"en": "Cherry-lined path in the game",
+						"ja": "ゲームの中の桜並木"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 3,
@@ -984,7 +1294,12 @@
 			"id": "10-coffee-gear",
 			"items": [
 				{
-					"alt": "咖啡机到了所以这一年又开始投入很多时间在这上面了？",
+					"alt": {
+						"zh-cn": "电脑前的双色冰咖啡",
+						"zh-tw": "電腦前的雙色冰咖啡",
+						"en": "Two-tone iced coffee by a laptop",
+						"ja": "パソコンの前の二層のアイスコーヒー"
+					},
 					"kind": "live",
 					"objectPosition": "50% 40%",
 					"order": 1,
@@ -993,7 +1308,12 @@
 					"videoFile": "10-coffee-gear/01-coffee-machine.mp4"
 				},
 				{
-					"alt": "老虎玻璃杯旁的冰气泡咖啡",
+					"alt": {
+						"zh-cn": "老虎玻璃杯旁的冰气泡咖啡",
+						"zh-tw": "老虎玻璃杯旁的冰氣泡咖啡",
+						"en": "Iced sparkling coffee beside a tiger glass",
+						"ja": "トラのグラスの横のアイス炭酸コーヒー"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 2,
@@ -1001,7 +1321,12 @@
 					"stillFile": "10-coffee-gear/02-coffee-iced-tiger.heic"
 				},
 				{
-					"alt": "IMG_20260424_222653.jpg",
+					"alt": {
+						"zh-cn": "曲线玻璃杯里的分层咖啡",
+						"zh-tw": "曲線玻璃杯裡的分層咖啡",
+						"en": "Layered coffee in a curved glass",
+						"ja": "くびれたグラスに入った二層のコーヒー"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 3,
@@ -1009,7 +1334,12 @@
 					"stillFile": "10-coffee-gear/03-coffee-cup.jpg"
 				},
 				{
-					"alt": "工位的冷萃咖啡",
+					"alt": {
+						"zh-cn": "工位的冷萃咖啡",
+						"zh-tw": "座位上的冷萃咖啡",
+						"en": "Cold brew at my desk",
+						"ja": "デスクの水出しコーヒー"
+					},
 					"kind": "live",
 					"objectPosition": "50% 40%",
 					"order": 4,
@@ -1018,7 +1348,12 @@
 					"videoFile": "10-coffee-gear/04-coffee-cold-brew.mp4"
 				},
 				{
-					"alt": "升级了咖啡磨",
+					"alt": {
+						"zh-cn": "新换的白色磨豆机",
+						"zh-tw": "新換的白色磨豆機",
+						"en": "New white coffee grinder",
+						"ja": "新しい白いコーヒーミル"
+					},
 					"kind": "live",
 					"objectPosition": "50% 40%",
 					"order": 5,
@@ -1027,7 +1362,12 @@
 					"videoFile": "10-coffee-gear/05-coffee-grinder.mp4"
 				},
 				{
-					"alt": "咖啡装备",
+					"alt": {
+						"zh-cn": "装咖啡器具的纸箱",
+						"zh-tw": "裝咖啡器具的紙箱",
+						"en": "Boxes of coffee gear",
+						"ja": "コーヒー器具の箱"
+					},
 					"kind": "live",
 					"objectPosition": "50% 40%",
 					"order": 6,
@@ -1036,7 +1376,12 @@
 					"videoFile": "10-coffee-gear/06-coffee-gear-01.mp4"
 				},
 				{
-					"alt": "MVIMG_20260618_200417.jpg",
+					"alt": {
+						"zh-cn": "蓝色透明滤杯",
+						"zh-tw": "藍色透明濾杯",
+						"en": "Transparent blue dripper",
+						"ja": "青い透明なドリッパー"
+					},
 					"kind": "live",
 					"objectPosition": "50% 50%",
 					"order": 7,
@@ -1045,7 +1390,12 @@
 					"videoFile": "10-coffee-gear/07-coffee-gear-02.mp4"
 				},
 				{
-					"alt": "MVIMG_20260622_202710.jpg",
+					"alt": {
+						"zh-cn": "桌上的手摇磨豆机",
+						"zh-tw": "桌上的手搖磨豆機",
+						"en": "Hand grinder on the desk",
+						"ja": "机の上の手挽きミル"
+					},
 					"kind": "live",
 					"objectPosition": "50% 40%",
 					"order": 8,
@@ -1054,7 +1404,12 @@
 					"videoFile": "10-coffee-gear/08-coffee-gear-03.mp4"
 				},
 				{
-					"alt": "升级制冰机",
+					"alt": {
+						"zh-cn": "制冰机里的冰块",
+						"zh-tw": "製冰機裡的冰塊",
+						"en": "Ice in the ice maker",
+						"ja": "製氷機の中の氷"
+					},
 					"kind": "live",
 					"objectPosition": "50% 40%",
 					"order": 9,
@@ -1092,7 +1447,12 @@
 			"id": "41-13-mini-return",
 			"items": [
 				{
-					"alt": "13 mini 回归",
+					"alt": {
+						"zh-cn": "iPhone 13 mini 与另一台手机并排放着",
+						"zh-tw": "iPhone 13 mini 與另一支手機並排放著",
+						"en": "iPhone 13 mini next to another phone",
+						"ja": "別のスマホと並べたiPhone 13 mini"
+					},
 					"kind": "live",
 					"objectPosition": "50% 50%",
 					"order": 1,
@@ -1130,7 +1490,12 @@
 			"id": "11-frank-kayu-summer",
 			"items": [
 				{
-					"alt": "Frank & Kayu 夏日出游 · 四人对镜拍手绘版",
+					"alt": {
+						"zh-cn": "夏日出游的四人对镜自拍手绘版",
+						"zh-tw": "夏日出遊的四人鏡前自拍手繪版",
+						"en": "Drawing of four friends taking a mirror selfie",
+						"ja": "夏のお出かけで鏡越しに自撮りする4人のイラスト"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 35%",
 					"order": 1,
@@ -1138,7 +1503,12 @@
 					"stillFile": "11-frank-kayu-summer/01-fk-summer-01-sketch.jpg"
 				},
 				{
-					"alt": "2026-06-28-flashbackgold-10.jpg",
+					"alt": {
+						"zh-cn": "星形吊灯",
+						"zh-tw": "星形吊燈",
+						"en": "Star-shaped hanging lights",
+						"ja": "星形のペンダントライト"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 2,
@@ -1146,7 +1516,12 @@
 					"stillFile": "11-frank-kayu-summer/02-fk-summer-02.jpg"
 				},
 				{
-					"alt": "R0003620.JPG",
+					"alt": {
+						"zh-cn": "手腕上的彩色表盘",
+						"zh-tw": "手腕上的彩色錶面",
+						"en": "Colorful watch face on a wrist",
+						"ja": "手首のカラフルな文字盤"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 3,
@@ -1154,7 +1529,12 @@
 					"stillFile": "11-frank-kayu-summer/03-fk-summer-03.jpg"
 				},
 				{
-					"alt": "MVIMG_20260628_114646.jpg",
+					"alt": {
+						"zh-cn": "水面上的睡莲与浮叶",
+						"zh-tw": "水面上的睡蓮與浮葉",
+						"en": "Water lilies and floating leaves",
+						"ja": "水面のスイレンと浮かぶ葉"
+					},
 					"kind": "live",
 					"objectPosition": "50% 40%",
 					"order": 4,
@@ -1163,7 +1543,12 @@
 					"videoFile": "11-frank-kayu-summer/04-fk-summer-04.mp4"
 				},
 				{
-					"alt": "MVIMG_20260628_202342.jpg",
+					"alt": {
+						"zh-cn": "桌上的一组插画玻璃杯",
+						"zh-tw": "桌上的一組插畫玻璃杯",
+						"en": "Illustrated glasses on a table",
+						"ja": "テーブルに並ぶイラスト入りのグラス"
+					},
 					"kind": "live",
 					"objectPosition": "50% 50%",
 					"order": 5,
@@ -1172,7 +1557,12 @@
 					"videoFile": "11-frank-kayu-summer/05-fk-summer-05.mp4"
 				},
 				{
-					"alt": "MVIMG_20260628_202825.jpg",
+					"alt": {
+						"zh-cn": "手里拿着的插画玻璃杯",
+						"zh-tw": "手裡拿著的插畫玻璃杯",
+						"en": "Illustrated drinking glass in hand",
+						"ja": "手に持ったイラスト入りのグラス"
+					},
 					"kind": "live",
 					"objectPosition": "50% 50%",
 					"order": 6,
@@ -1181,7 +1571,12 @@
 					"videoFile": "11-frank-kayu-summer/06-fk-summer-06.mp4"
 				},
 				{
-					"alt": "包上的蓝色狼/路卡利欧挂件",
+					"alt": {
+						"zh-cn": "包上的蓝色路卡利欧挂件",
+						"zh-tw": "包包上的藍色路卡利歐吊飾",
+						"en": "Blue Lucario bag charm",
+						"ja": "バッグの青いルカリオのマスコット"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 7,
@@ -1218,7 +1613,12 @@
 			"id": "12-desk-pokemon",
 			"items": [
 				{
-					"alt": "工位陪我一起上班的宝可梦",
+					"alt": {
+						"zh-cn": "显示器上排成一队的宝可梦",
+						"zh-tw": "螢幕上排成一列的寶可夢",
+						"en": "Pokémon lined up on the monitor",
+						"ja": "モニターの上に並ぶポケモンたち"
+					},
 					"kind": "live",
 					"objectPosition": "50% 50%",
 					"order": 1,
@@ -1227,7 +1627,12 @@
 					"videoFile": "12-desk-pokemon/01-desk-pkmn-01.mp4"
 				},
 				{
-					"alt": "MVIMG_20260708_152313.jpg",
+					"alt": {
+						"zh-cn": "一只宝可梦从显示器边缘探出头",
+						"zh-tw": "一隻寶可夢從螢幕邊緣探出頭",
+						"en": "Pokémon peeking over the monitor",
+						"ja": "モニターの縁から顔を出すポケモン"
+					},
 					"kind": "live",
 					"objectPosition": "50% 50%",
 					"order": 2,
@@ -1236,7 +1641,12 @@
 					"videoFile": "12-desk-pokemon/02-desk-pkmn-02.mp4"
 				},
 				{
-					"alt": "MVIMG_20260804_104510.jpg",
+					"alt": {
+						"zh-cn": "工位上的小卡比兽玩偶",
+						"zh-tw": "座位上的小卡比獸玩偶",
+						"en": "Munchlax plush on my desk",
+						"ja": "デスクのゴンベのぬいぐるみ"
+					},
 					"kind": "live",
 					"objectPosition": "50% 40%",
 					"order": 3,
@@ -1245,7 +1655,12 @@
 					"videoFile": "12-desk-pokemon/03-desk-pkmn-03.mp4"
 				},
 				{
-					"alt": "MVIMG_20260804_104515.jpg",
+					"alt": {
+						"zh-cn": "显示器一角的宝可梦摆件",
+						"zh-tw": "螢幕一角的寶可夢擺飾",
+						"en": "Pokémon figure on the corner of the monitor",
+						"ja": "モニターの隅のポケモンのフィギュア"
+					},
 					"kind": "live",
 					"objectPosition": "50% 40%",
 					"order": 4,
@@ -1283,7 +1698,12 @@
 			"id": "13-rocom-world",
 			"items": [
 				{
-					"alt": "洛克王国相关",
+					"alt": {
+						"zh-cn": "洛克王国里的合影",
+						"zh-tw": "洛克王國裡的合照",
+						"en": "Group selfie in Roco Kingdom",
+						"ja": "ロコ・キングダムでの記念写真"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 1,
@@ -1291,7 +1711,12 @@
 					"stillFile": "13-rocom-world/01-rocom-01.png"
 				},
 				{
-					"alt": "MVIMG_20260712_141356.jpg",
+					"alt": {
+						"zh-cn": "黄色玩偶与橙色标牌",
+						"zh-tw": "黃色玩偶與橘色標牌",
+						"en": "Yellow plush and an orange sign",
+						"ja": "黄色いぬいぐるみとオレンジ色の看板"
+					},
 					"kind": "live",
 					"objectPosition": "50% 50%",
 					"order": 2,
@@ -1300,7 +1725,12 @@
 					"videoFile": "13-rocom-world/02-rocom-02.mp4"
 				},
 				{
-					"alt": "15298417873753835081.png",
+					"alt": {
+						"zh-cn": "洛克王国里的飞行画面",
+						"zh-tw": "洛克王國裡的飛行畫面",
+						"en": "Flying in Roco Kingdom",
+						"ja": "ロコ・キングダムで空を飛ぶ場面"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 3,
@@ -1337,7 +1767,12 @@
 			"id": "15-pokemon-summer",
 			"items": [
 				{
-					"alt": "孝宝",
+					"alt": {
+						"zh-cn": "手机上的音乐播放界面",
+						"zh-tw": "手機上的音樂播放畫面",
+						"en": "Music player on a phone",
+						"ja": "スマホの音楽再生画面"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 1,
@@ -1345,7 +1780,12 @@
 					"stillFile": "15-pokemon-summer/01-xiaobao-sum-01.jpg"
 				},
 				{
-					"alt": "mmexport1782691936399.jpg",
+					"alt": {
+						"zh-cn": "屏幕中央的卡比兽",
+						"zh-tw": "螢幕中央的卡比獸",
+						"en": "Snorlax in the center of the screen",
+						"ja": "画面中央のカビゴン"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 2,
@@ -1353,7 +1793,12 @@
 					"stillFile": "15-pokemon-summer/02-xiaobao-sum-02.jpg"
 				},
 				{
-					"alt": "MVIMG_20260629_185852.jpg",
+					"alt": {
+						"zh-cn": "宝可梦主题灯箱",
+						"zh-tw": "寶可夢主題燈箱",
+						"en": "Illuminated Pokémon poster",
+						"ja": "ポケモンの電飾ポスター"
+					},
 					"kind": "live",
 					"objectPosition": "50% 40%",
 					"order": 3,
@@ -1362,7 +1807,12 @@
 					"videoFile": "15-pokemon-summer/03-xiaobao-sum-03.mp4"
 				},
 				{
-					"alt": "MVIMG_20260703_200301.jpg",
+					"alt": {
+						"zh-cn": "通道上方的宝可梦广告",
+						"zh-tw": "走道上方的寶可夢廣告",
+						"en": "Pokémon ad above a passageway",
+						"ja": "通路の上のポケモンの広告"
+					},
 					"kind": "live",
 					"objectPosition": "50% 50%",
 					"order": 4,
@@ -1371,7 +1821,12 @@
 					"videoFile": "15-pokemon-summer/04-xiaobao-sum-04-crop.mp4"
 				},
 				{
-					"alt": "MVIMG_20260704_194851.jpg",
+					"alt": {
+						"zh-cn": "手里的宝可梦卡牌",
+						"zh-tw": "手中的寶可夢卡牌",
+						"en": "Pokémon card in hand",
+						"ja": "手に持ったポケモンカード"
+					},
 					"kind": "live",
 					"objectPosition": "50% 40%",
 					"order": 5,
@@ -1380,7 +1835,12 @@
 					"videoFile": "15-pokemon-summer/05-xiaobao-sum-05.mp4"
 				},
 				{
-					"alt": "MVIMG_20260708_222809.jpg",
+					"alt": {
+						"zh-cn": "掌机上的像素游戏",
+						"zh-tw": "掌機上的像素遊戲",
+						"en": "Pixel art game on a handheld",
+						"ja": "携帯ゲーム機のドット絵ゲーム"
+					},
 					"kind": "live",
 					"objectPosition": "50% 40%",
 					"order": 6,
@@ -1389,7 +1849,12 @@
 					"videoFile": "15-pokemon-summer/06-xiaobao-sum-06.mp4"
 				},
 				{
-					"alt": "又开始孝宝 因为不能不玩 Pokemon Sleep 但又不想每天充电从 AppleWatch 换到了 Garmin",
+					"alt": {
+						"zh-cn": "手腕上的 Garmin 手表",
+						"zh-tw": "手腕上的 Garmin 手錶",
+						"en": "Garmin watch on a wrist",
+						"ja": "手首のGarminウォッチ"
+					},
 					"kind": "live",
 					"objectPosition": "50% 40%",
 					"order": 7,
@@ -1398,7 +1863,12 @@
 					"videoFile": "15-pokemon-summer/07-garmin-sleep-01.mp4"
 				},
 				{
-					"alt": "换上 Pokemon Sleep 火球鼠表盘的 Garmin 手表",
+					"alt": {
+						"zh-cn": "换上 Pokémon Sleep 火球鼠表盘的 Garmin 手表",
+						"zh-tw": "換上 Pokémon Sleep 火球鼠錶面的 Garmin 手錶",
+						"en": "Garmin with a Pokémon Sleep Cyndaquil watch face",
+						"ja": "Pokémon Sleepのヒノアラシの文字盤に替えたGarmin"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 8,
@@ -1435,7 +1905,12 @@
 			"id": "14-spots-midsummer",
 			"items": [
 				{
-					"alt": "斑点来袭和盛夏来袭",
+					"alt": {
+						"zh-cn": "带斑点插画的周边",
+						"zh-tw": "印有斑點插畫的周邊商品",
+						"en": "Merchandise illustrated with Spot",
+						"ja": "スポットのイラスト入りグッズ"
+					},
 					"kind": "live",
 					"objectPosition": "50% 40%",
 					"order": 1,
@@ -1444,7 +1919,12 @@
 					"videoFile": "14-spots-midsummer/01-spots-01.mp4"
 				},
 				{
-					"alt": "MVIMG_20260731_134453.jpg",
+					"alt": {
+						"zh-cn": "两杯橙色饮料",
+						"zh-tw": "兩杯橘色飲料",
+						"en": "Two orange-colored drinks",
+						"ja": "オレンジ色の飲み物が2杯"
+					},
 					"kind": "live",
 					"objectPosition": "50% 40%",
 					"order": 2,
@@ -1453,7 +1933,12 @@
 					"videoFile": "14-spots-midsummer/02-spots-02.mp4"
 				},
 				{
-					"alt": "MVIMG_20260731_160929.jpg",
+					"alt": {
+						"zh-cn": "绿荫映衬的窗户",
+						"zh-tw": "綠蔭映襯的窗戶",
+						"en": "Sunlit greenery through a window",
+						"ja": "窓越しに見える日なたの緑"
+					},
 					"kind": "live",
 					"objectPosition": "50% 40%",
 					"order": 3,
@@ -1462,7 +1947,12 @@
 					"videoFile": "14-spots-midsummer/03-spots-03.mp4"
 				},
 				{
-					"alt": "MVIMG_20260731_160936.jpg",
+					"alt": {
+						"zh-cn": "窗棂上的树影",
+						"zh-tw": "窗櫺上的樹影",
+						"en": "Tree shadows on the window",
+						"ja": "窓に映る木の影"
+					},
 					"kind": "live",
 					"objectPosition": "50% 40%",
 					"order": 4,
@@ -1500,7 +1990,12 @@
 			"id": "43-qixi-art",
 			"items": [
 				{
-					"alt": "七夕的图",
+					"alt": {
+						"zh-cn": "围绕花朵的七夕插画",
+						"zh-tw": "以花朵為主題的七夕插畫",
+						"en": "Qixi illustration with flowers",
+						"ja": "花をあしらった七夕のイラスト"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 1,
@@ -1537,7 +2032,12 @@
 			"id": "44-kindle-eink",
 			"items": [
 				{
-					"alt": "许愿中 老 kindle 改造成了墨水屏看板",
+					"alt": {
+						"zh-cn": "旧 Kindle 上的墨水屏看板",
+						"zh-tw": "舊 Kindle 上的電子紙看板",
+						"en": "E-ink dashboard on an old Kindle",
+						"ja": "古いKindleに表示した電子ペーパーのダッシュボード"
+					},
 					"kind": "live",
 					"objectPosition": "50% 40%",
 					"order": 1,
@@ -1575,7 +2075,12 @@
 			"id": "31-liaotang-sign",
 			"items": [
 				{
-					"alt": "人没到但是签绘到了感谢廖糖老师呜呜呜",
+					"alt": {
+						"zh-cn": "手里拿着的签绘",
+						"zh-tw": "手中拿著的簽繪",
+						"en": "Signed sketch held in one hand",
+						"ja": "手に持った直筆イラスト"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 1,
@@ -1583,7 +2088,12 @@
 					"stillFile": "31-liaotang-sign/01-liaotang-sign-01.jpg"
 				},
 				{
-					"alt": "签绘（同上）",
+					"alt": {
+						"zh-cn": "签绘上的角色特写",
+						"zh-tw": "簽繪上的角色特寫",
+						"en": "Close-up of the signed character sketch",
+						"ja": "直筆のキャラクターイラストのアップ"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 2,
@@ -1620,7 +2130,12 @@
 			"id": "45-barista-last-comm",
 			"items": [
 				{
-					"alt": "如果没记错大概是这一年这段时间里最后一张咖啡师头的稿子 后面就开始养鬣狗了！",
+					"alt": {
+						"zh-cn": "捧着咖啡的咖啡师角色委托",
+						"zh-tw": "捧著咖啡的咖啡師角色委託",
+						"en": "Commissioned portrait of the barista holding coffee",
+						"ja": "コーヒーを手にしたバリスタの依頼イラスト"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 1,
@@ -1657,7 +2172,12 @@
 			"id": "16-fursuit-shoot",
 			"items": [
 				{
-					"alt": "有毛了？！",
+					"alt": {
+						"zh-cn": "兽装的鼻子和舌头特写",
+						"zh-tw": "獸裝的鼻子和舌頭特寫",
+						"en": "Close-up of the fursuit’s nose and tongue",
+						"ja": "着ぐるみの鼻と舌のアップ"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 1,
@@ -1665,7 +2185,12 @@
 					"stillFile": "16-fursuit-shoot/01-fursuit-01.jpg"
 				},
 				{
-					"alt": "拍毛",
+					"alt": {
+						"zh-cn": "穿着背带裤的狼兽装",
+						"zh-tw": "穿著吊帶褲的狼獸裝",
+						"en": "Wolf fursuit in overalls",
+						"ja": "オーバーオール姿のオオカミの着ぐるみ"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 2,
@@ -1673,7 +2198,12 @@
 					"stillFile": "16-fursuit-shoot/02-fursuit-02.jpg"
 				},
 				{
-					"alt": "IMG_20261002_182844.jpg",
+					"alt": {
+						"zh-cn": "狼兽装举起双爪",
+						"zh-tw": "狼獸裝舉起雙爪",
+						"en": "Wolf fursuit with both paws raised",
+						"ja": "両手を上げたオオカミの着ぐるみ"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 3,
@@ -1681,7 +2211,12 @@
 					"stillFile": "16-fursuit-shoot/03-fursuit-03.jpg"
 				},
 				{
-					"alt": "IMG_20261002_182721.jpg",
+					"alt": {
+						"zh-cn": "狼兽装与角色立牌合影",
+						"zh-tw": "狼獸裝與角色立牌合照",
+						"en": "Wolf fursuit beside a character standee",
+						"ja": "キャラクターパネルと並ぶオオカミの着ぐるみ"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 4,
@@ -1689,7 +2224,12 @@
 					"stillFile": "16-fursuit-shoot/05-fursuit-05.jpg"
 				},
 				{
-					"alt": "Image_1792338509971_461.jpg",
+					"alt": {
+						"zh-cn": "白边相片里的狼兽装",
+						"zh-tw": "白框照片裡的狼獸裝",
+						"en": "White-bordered photo of the wolf fursuit",
+						"ja": "白い縁の写真に写るオオカミの着ぐるみ"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 5,
@@ -1726,7 +2266,12 @@
 			"id": "18-huangshi-trip",
 			"items": [
 				{
-					"alt": "在黄石 这里我会多写",
+					"alt": {
+						"zh-cn": "黄石阴天里的高烟囱",
+						"zh-tw": "黃石陰天裡的高煙囪",
+						"en": "Tall smokestack under cloudy skies in Huangshi",
+						"ja": "黄石の曇り空に伸びる煙突"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 1,
@@ -1734,7 +2279,12 @@
 					"stillFile": "18-huangshi-trip/01-huangshi-01.jpg"
 				},
 				{
-					"alt": "IMG20261003112747_30650.jpg",
+					"alt": {
+						"zh-cn": "云雾里的烟囱顶端",
+						"zh-tw": "雲霧裡的煙囪頂端",
+						"en": "Top of a smokestack in the mist",
+						"ja": "霧の中の煙突の先端"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 2,
@@ -1742,7 +2292,12 @@
 					"stillFile": "18-huangshi-trip/02-huangshi-02.jpg"
 				},
 				{
-					"alt": "IMG20261003112926_30686.jpg",
+					"alt": {
+						"zh-cn": "混凝土墙上的笑脸涂鸦",
+						"zh-tw": "混凝土牆上的笑臉塗鴉",
+						"en": "Smiling face painted on a concrete wall",
+						"ja": "コンクリートの壁に描かれた笑顔"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 3,
@@ -1750,7 +2305,12 @@
 					"stillFile": "18-huangshi-trip/03-huangshi-03.jpg"
 				},
 				{
-					"alt": "IMG20261003114749_30609.jpg",
+					"alt": {
+						"zh-cn": "厂房的外部楼梯",
+						"zh-tw": "廠房的外部樓梯",
+						"en": "Exterior staircase on a factory building",
+						"ja": "工場の外階段"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 4,
@@ -1758,7 +2318,12 @@
 					"stillFile": "18-huangshi-trip/04-huangshi-04.jpg"
 				},
 				{
-					"alt": "IMG20261003115648_30621.jpg",
+					"alt": {
+						"zh-cn": "蓝色厂房旁的人影",
+						"zh-tw": "藍色廠房旁的人影",
+						"en": "Figure next to a blue industrial building",
+						"ja": "青い工場のそばの人影"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 5,
@@ -1766,7 +2331,12 @@
 					"stillFile": "18-huangshi-trip/05-huangshi-05.jpg"
 				},
 				{
-					"alt": "IMG20261003120043_30636.jpg",
+					"alt": {
+						"zh-cn": "树下红蓝相间的人形雕塑",
+						"zh-tw": "樹下紅藍相間的人形雕塑",
+						"en": "Red and blue figures beneath trees",
+						"ja": "木の下の赤と青の人型の彫刻"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 6,
@@ -1774,7 +2344,12 @@
 					"stillFile": "18-huangshi-trip/06-huangshi-06.jpg"
 				},
 				{
-					"alt": "IMG20261003120158_30626.jpg",
+					"alt": {
+						"zh-cn": "墙上的竖排文字",
+						"zh-tw": "牆上的直排文字",
+						"en": "Vertical lettering on a wall",
+						"ja": "壁に並ぶ縦書きの文字"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 7,
@@ -1782,7 +2357,12 @@
 					"stillFile": "18-huangshi-trip/07-huangshi-07.jpg"
 				},
 				{
-					"alt": "IMG20261003121112_30677.jpg",
+					"alt": {
+						"zh-cn": "楼外的金属楼梯",
+						"zh-tw": "樓外的金屬樓梯",
+						"en": "Metal stairs outside a building",
+						"ja": "建物の外の金属製の階段"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 8,
@@ -1790,7 +2370,12 @@
 					"stillFile": "18-huangshi-trip/08-huangshi-08.jpg"
 				},
 				{
-					"alt": "IMG20261003121436_30687.jpg",
+					"alt": {
+						"zh-cn": "玻璃门上的白色图案",
+						"zh-tw": "玻璃門上的白色圖案",
+						"en": "White graphic on a glass door",
+						"ja": "ガラス扉の白い絵柄"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 9,
@@ -1798,7 +2383,12 @@
 					"stillFile": "18-huangshi-trip/09-huangshi-09.jpg"
 				},
 				{
-					"alt": "IMG20261003142130_30640.jpg",
+					"alt": {
+						"zh-cn": "雨伞上方的天坑指路牌",
+						"zh-tw": "雨傘上方的天坑指標",
+						"en": "Umbrella beneath a sign pointing to the pit",
+						"ja": "傘の上に見える「天坑」の案内板"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 10,
@@ -1806,7 +2396,12 @@
 					"stillFile": "18-huangshi-trip/10-huangshi-10.jpg"
 				},
 				{
-					"alt": "IMG20261003142139_30606.jpg",
+					"alt": {
+						"zh-cn": "写着「天坑」的路牌特写",
+						"zh-tw": "寫著「天坑」的路牌特寫",
+						"en": "Close-up of the sign for the pit",
+						"ja": "「天坑」の案内板のアップ"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 11,
@@ -1814,7 +2409,12 @@
 					"stillFile": "18-huangshi-trip/11-huangshi-11.jpg"
 				},
 				{
-					"alt": "IMG20261003142646_30634.jpg",
+					"alt": {
+						"zh-cn": "雾气笼罩的山坡",
+						"zh-tw": "霧氣籠罩的山坡",
+						"en": "Hillside shrouded in mist",
+						"ja": "霧に包まれた斜面"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 12,
@@ -1822,7 +2422,12 @@
 					"stillFile": "18-huangshi-trip/12-huangshi-12.jpg"
 				},
 				{
-					"alt": "VID20261003142701_1793109770604.mp4",
+					"alt": {
+						"zh-cn": "雾中的层层岩壁",
+						"zh-tw": "霧中的層層岩壁",
+						"en": "Terraced rock face in the fog",
+						"ja": "霧の中の段状の岩壁"
+					},
 					"kind": "video",
 					"objectPosition": "50% 50%",
 					"order": 13,
@@ -1830,7 +2435,12 @@
 					"videoFile": "18-huangshi-trip/13-huangshi-13.mp4"
 				},
 				{
-					"alt": "IMG20261003143108_30572.jpg",
+					"alt": {
+						"zh-cn": "俯瞰雾气中的山谷",
+						"zh-tw": "俯瞰霧氣中的山谷",
+						"en": "Looking down into a misty valley",
+						"ja": "霧の谷を見下ろした風景"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 14,
@@ -1838,7 +2448,12 @@
 					"stillFile": "18-huangshi-trip/14-huangshi-14.jpg"
 				},
 				{
-					"alt": "IMG20261003153535_30602.jpg",
+					"alt": {
+						"zh-cn": "通往矿洞深处的轨道",
+						"zh-tw": "通往礦坑深處的軌道",
+						"en": "Rails leading into a mine tunnel",
+						"ja": "坑道の奥へと続く線路"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 15,
@@ -1846,7 +2461,12 @@
 					"stillFile": "18-huangshi-trip/15-huangshi-15.jpg"
 				},
 				{
-					"alt": "IMG20261003163150_30635.jpg",
+					"alt": {
+						"zh-cn": "铁路道口的信号灯",
+						"zh-tw": "鐵路平交道的號誌燈",
+						"en": "Railway crossing signal",
+						"ja": "踏切の信号機"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 16,
@@ -1854,7 +2474,12 @@
 					"stillFile": "18-huangshi-trip/16-huangshi-16.jpg"
 				},
 				{
-					"alt": "IMG20261003164222_30593.jpg",
+					"alt": {
+						"zh-cn": "手表上的运动数据",
+						"zh-tw": "手錶上的運動數據",
+						"en": "Activity stats on a watch",
+						"ja": "腕時計の運動データ"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 17,
@@ -1862,7 +2487,12 @@
 					"stillFile": "18-huangshi-trip/17-huangshi-17.jpg"
 				},
 				{
-					"alt": "Flashback 胶片风格炸鸡餐",
+					"alt": {
+						"zh-cn": "Flashback 拍下的炸鸡餐",
+						"zh-tw": "Flashback 拍下的炸雞餐",
+						"en": "Fried chicken meal photographed with Flashback",
+						"ja": "Flashbackで撮ったフライドチキンの食事"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 18,
@@ -1899,7 +2529,12 @@
 			"id": "32-tiger-bday",
 			"items": [
 				{
-					"alt": "虎的生日",
+					"alt": {
+						"zh-cn": "点着蜡烛的生日蛋糕",
+						"zh-tw": "點著蠟燭的生日蛋糕",
+						"en": "Birthday cake with a lit candle",
+						"ja": "ろうそくを灯した誕生日ケーキ"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 1,
@@ -1907,7 +2542,12 @@
 					"stillFile": "32-tiger-bday/01-tiger-bday-01.jpg"
 				},
 				{
-					"alt": "虎的生日（同上）",
+					"alt": {
+						"zh-cn": "蓝色调的生日插画",
+						"zh-tw": "藍色調的生日插畫",
+						"en": "Birthday illustration in shades of blue",
+						"ja": "青を基調にした誕生日イラスト"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 2,
@@ -1944,7 +2584,12 @@
 			"id": "19-desk-keyboard",
 			"items": [
 				{
-					"alt": "工位的新键盘 本来只是单纯想换结果换了之后发现矮轴打字真舒服啊还是应该在工位打字最多的地方换个看着喜欢打字喜欢的键盘",
+					"alt": {
+						"zh-cn": "工位上新换的白色矮轴键盘",
+						"zh-tw": "座位上新換的白色矮軸鍵盤",
+						"en": "New white low-profile keyboard at my desk",
+						"ja": "デスクに置いた新しい白い薄型キーボード"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 1,
@@ -1952,7 +2597,12 @@
 					"stillFile": "19-desk-keyboard/01-keyboard-01.jpg"
 				},
 				{
-					"alt": "IMG20261023111114_30057.jpg",
+					"alt": {
+						"zh-cn": "键盘左上角的薄荷绿键帽",
+						"zh-tw": "鍵盤左上角的薄荷綠鍵帽",
+						"en": "Mint green keycap at the top left",
+						"ja": "キーボード左上のミント色のキー"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 2,
@@ -1960,7 +2610,12 @@
 					"stillFile": "19-desk-keyboard/02-keyboard-02.jpg"
 				},
 				{
-					"alt": "IMG20261023111152_30065.jpg",
+					"alt": {
+						"zh-cn": "键盘右上角的黄红键帽",
+						"zh-tw": "鍵盤右上角的黃紅鍵帽",
+						"en": "Yellow and red keycaps at the top right",
+						"ja": "キーボード右上の黄色と赤のキー"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 3,
@@ -1968,7 +2623,12 @@
 					"stillFile": "19-desk-keyboard/03-keyboard-03.jpg"
 				},
 				{
-					"alt": "VID20261023111545.mp4",
+					"alt": {
+						"zh-cn": "皮卡丘前的绿色键帽特写",
+						"zh-tw": "皮卡丘前的綠色鍵帽特寫",
+						"en": "Close-up of a green keycap with Pikachu behind it",
+						"ja": "ピカチュウの手前にある緑色のキーのアップ"
+					},
 					"kind": "video",
 					"objectPosition": "50% 50%",
 					"order": 4,
@@ -1976,7 +2636,12 @@
 					"videoFile": "19-desk-keyboard/04-keyboard-04.mp4"
 				},
 				{
-					"alt": "VID20261023113310.mp4",
+					"alt": {
+						"zh-cn": "显示器下方的矮轴键盘",
+						"zh-tw": "螢幕下方的矮軸鍵盤",
+						"en": "Low-profile keyboard beneath a monitor",
+						"ja": "モニターの下の薄型キーボード"
+					},
 					"kind": "video",
 					"objectPosition": "50% 50%",
 					"order": 5,
@@ -2013,7 +2678,12 @@
 			"id": "21-halloween-gym",
 			"items": [
 				{
-					"alt": "宝可梦门店橱窗「什么是你的最爱？」",
+					"alt": {
+						"zh-cn": "宝可梦门店橱窗「什么是你的最爱？」",
+						"zh-tw": "寶可夢門市櫥窗「什麼是你的最愛？」",
+						"en": "Pokémon store window asking “What’s your favorite?”",
+						"ja": "「好きなものは何？」と書かれたポケモンのお店のショーウィンドウ"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 1,
@@ -2021,7 +2691,12 @@
 					"stillFile": "21-halloween-gym/01-pkmn-window.heic"
 				},
 				{
-					"alt": "万圣节出去结果最后绕了一大圈还是在家最近的道馆买到了万圣节火球鼠",
+					"alt": {
+						"zh-cn": "车厢里的线路图",
+						"zh-tw": "車廂裡的路線圖",
+						"en": "Route map inside a train",
+						"ja": "電車内の路線図"
+					},
 					"kind": "live",
 					"objectPosition": "50% 50%",
 					"order": 2,
@@ -2030,7 +2705,12 @@
 					"videoFile": "21-halloween-gym/02-halloween-01.mp4"
 				},
 				{
-					"alt": "MVIMG_20261031_183752.jpg",
+					"alt": {
+						"zh-cn": "万圣节装扮的火球鼠玩偶",
+						"zh-tw": "萬聖節裝扮的火球鼠玩偶",
+						"en": "Cyndaquil plush in a Halloween costume",
+						"ja": "ハロウィン衣装のヒノアラシのぬいぐるみ"
+					},
 					"kind": "live",
 					"objectPosition": "50% 40%",
 					"order": 3,
@@ -2039,7 +2719,12 @@
 					"videoFile": "21-halloween-gym/03-halloween-02.mp4"
 				},
 				{
-					"alt": "家附近道馆的周边",
+					"alt": {
+						"zh-cn": "附近道馆的宝可梦周边",
+						"zh-tw": "附近道館的寶可夢周邊",
+						"en": "Pokémon merchandise from the local Gym",
+						"ja": "近所のジムのポケモングッズ"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 4,
@@ -2076,7 +2761,12 @@
 			"id": "22-glance-mini-screen",
 			"items": [
 				{
-					"alt": "vibe 复刻 glance 小屏",
+					"alt": {
+						"zh-cn": "Glance 小屏上的时钟和月亮",
+						"zh-tw": "Glance 小螢幕上的時鐘與月亮",
+						"en": "Clock and moon on the Glance display",
+						"ja": "Glanceの小さな画面に映る時計と月"
+					},
 					"kind": "live",
 					"objectPosition": "50% 40%",
 					"order": 1,
@@ -2085,7 +2775,12 @@
 					"videoFile": "22-glance-mini-screen/01-glance-01.mp4"
 				},
 				{
-					"alt": "IMG_20261121_160239.jpg",
+					"alt": {
+						"zh-cn": "显示器下方的两台小屏",
+						"zh-tw": "螢幕下方的兩台小螢幕",
+						"en": "Two mini displays below a monitor",
+						"ja": "モニターの下の小さな画面2台"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 2,
@@ -2093,7 +2788,12 @@
 					"stillFile": "22-glance-mini-screen/02-glance-02.jpg"
 				},
 				{
-					"alt": "VID_20261123_214509.mp4",
+					"alt": {
+						"zh-cn": "小屏上显示「all set」",
+						"zh-tw": "小螢幕上顯示「all set」",
+						"en": "Mini display reading “all set”",
+						"ja": "「all set」と表示された小さな画面"
+					},
 					"kind": "video",
 					"objectPosition": "50% 50%",
 					"order": 3,
@@ -2130,7 +2830,12 @@
 			"id": "20-atheon-hyena",
 			"items": [
 				{
-					"alt": "养鬣狗头 あておん 合集",
+					"alt": {
+						"zh-cn": "あておん 绘制的鬣狗头头插画合集",
+						"zh-tw": "あておん 繪製的鬣狗頭頭插畫合輯",
+						"en": "Hyena Tito illustrations by あておん",
+						"ja": "あておん作のハイエナ姿のトトのイラスト集"
+					},
 					"kind": "video",
 					"objectPosition": "50% 50%",
 					"order": 1,
@@ -2138,7 +2843,12 @@
 					"videoFile": "20-atheon-hyena/01-atheon-01.mp4"
 				},
 				{
-					"alt": "4178526-1.png",
+					"alt": {
+						"zh-cn": "两只角色举起爪子的插画",
+						"zh-tw": "兩隻角色舉起爪子的插畫",
+						"en": "Illustration of two characters raising their paws",
+						"ja": "2人のキャラクターが手を上げるイラスト"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 2,
@@ -2146,7 +2856,12 @@
 					"stillFile": "20-atheon-hyena/02-atheon-02.png"
 				},
 				{
-					"alt": "IMG_20261123_204912.jpg",
+					"alt": {
+						"zh-cn": "桌上摆放的双人插画",
+						"zh-tw": "桌上擺放的雙人插畫",
+						"en": "Two-character illustration displayed on a desk",
+						"ja": "机に飾られた2人のイラスト"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 3,
@@ -2154,7 +2869,12 @@
 					"stillFile": "20-atheon-hyena/03-atheon-03.jpg"
 				},
 				{
-					"alt": "养鬣狗头",
+					"alt": {
+						"zh-cn": "蓝黄配色的鬣狗角色图",
+						"zh-tw": "藍黃配色的鬣狗角色圖",
+						"en": "Blue and yellow hyena character illustration",
+						"ja": "青と黄色のハイエナのキャラクターイラスト"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 4,
@@ -2162,7 +2882,12 @@
 					"stillFile": "20-atheon-hyena/05-hyena-extra-01.png"
 				},
 				{
-					"alt": "养鬣狗头",
+					"alt": {
+						"zh-cn": "黄底的鬣狗头头插画",
+						"zh-tw": "黃底的鬣狗頭頭插畫",
+						"en": "Hyena Tito on a yellow background",
+						"ja": "黄色い背景のハイエナ姿のトト"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 5,
@@ -2199,7 +2924,12 @@
 			"id": "48-mint-choc-tea",
 			"items": [
 				{
-					"alt": "没事冲了薄荷巧克力红茶的茶汤 还挺好喝的按照手冲咖啡的方式冲的",
+					"alt": {
+						"zh-cn": "玻璃壶里的薄荷巧克力红茶",
+						"zh-tw": "玻璃壺裡的薄荷巧克力紅茶",
+						"en": "Mint chocolate black tea in a glass pot",
+						"ja": "ガラスポットに入ったミントチョコの紅茶"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 1,
@@ -2236,7 +2966,12 @@
 			"id": "34-maximize-self",
 			"items": [
 				{
-					"alt": "Image_1795000840360_606.png",
+					"alt": {
+						"zh-cn": "蓝色头发的角色特写",
+						"zh-tw": "藍色頭髮的角色特寫",
+						"en": "Close-up of a blue-haired character",
+						"ja": "青い髪のキャラクターのアップ"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 1,
@@ -2273,7 +3008,12 @@
 			"id": "23-rachel-offer-bbq",
 			"items": [
 				{
-					"alt": "祝贺 Rachel 斩获 offer 的烧烤！",
+					"alt": {
+						"zh-cn": "撒着蒜末和葱花的烤串",
+						"zh-tw": "撒上蒜末與蔥花的烤串",
+						"en": "Skewers topped with garlic and scallions",
+						"ja": "にんにくとねぎをのせた串焼き"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 1,
@@ -2281,7 +3021,12 @@
 					"stillFile": "23-rachel-offer-bbq/01-rachel-bbq-01.jpg"
 				},
 				{
-					"alt": "IMG_20261127_193247.jpg",
+					"alt": {
+						"zh-cn": "一排金黄的烤肉串",
+						"zh-tw": "一排金黃的烤肉串",
+						"en": "Row of golden grilled skewers",
+						"ja": "こんがり焼けた肉の串焼き"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 2,
@@ -2289,7 +3034,12 @@
 					"stillFile": "23-rachel-offer-bbq/02-rachel-bbq-02.jpg"
 				},
 				{
-					"alt": "IMG_20261127_194603.jpg",
+					"alt": {
+						"zh-cn": "烤鸡翅特写",
+						"zh-tw": "烤雞翅特寫",
+						"en": "Grilled chicken wings up close",
+						"ja": "手羽先の串焼きのアップ"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 3,
@@ -2297,7 +3047,12 @@
 					"stillFile": "23-rachel-offer-bbq/03-rachel-bbq-03.jpg"
 				},
 				{
-					"alt": "IMG_20261127_200232.jpg",
+					"alt": {
+						"zh-cn": "撒满香料的烤串",
+						"zh-tw": "撒滿香料的烤串",
+						"en": "Spice-coated skewers",
+						"ja": "スパイスをまぶした串焼き"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 4,
@@ -2305,7 +3060,12 @@
 					"stillFile": "23-rachel-offer-bbq/04-rachel-bbq-04.jpg"
 				},
 				{
-					"alt": "IMG_20261127_200630.jpg",
+					"alt": {
+						"zh-cn": "葱花盖着的烧烤",
+						"zh-tw": "鋪滿蔥花的燒烤",
+						"en": "Grilled food covered in scallions",
+						"ja": "刻みねぎをたっぷりのせた炭火焼き"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 5,
@@ -2313,7 +3073,12 @@
 					"stillFile": "23-rachel-offer-bbq/05-rachel-bbq-05.jpg"
 				},
 				{
-					"alt": "IMG_20261127_202759.jpg",
+					"alt": {
+						"zh-cn": "纸盒里铺开的烤串",
+						"zh-tw": "紙盒裡排開的烤串",
+						"en": "Skewers arranged in a takeout box",
+						"ja": "紙の箱に並ぶ串焼き"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 6,
@@ -2350,7 +3115,12 @@
 			"id": "24-halu-bbq",
 			"items": [
 				{
-					"alt": "双十一烧烤 100 元代金券截图",
+					"alt": {
+						"zh-cn": "双十一烧烤 100 元代金券截图",
+						"zh-tw": "雙十一燒烤 100 元抵用券截圖",
+						"en": "Screenshot of a 100-yuan barbecue voucher for Singles’ Day",
+						"ja": "11月11日のバーベキュー用100元クーポンの画面"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 1,
@@ -2358,7 +3128,12 @@
 					"stillFile": "24-halu-bbq/01-bbq-voucher.png"
 				},
 				{
-					"alt": "和 halu 一起的烧烤！",
+					"alt": {
+						"zh-cn": "围着烤炉吃烧烤的插画",
+						"zh-tw": "圍著烤爐吃燒烤的插畫",
+						"en": "Illustration of friends gathered around a grill",
+						"ja": "みんなで焼き台を囲むイラスト"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 2,
@@ -2395,7 +3170,12 @@
 			"id": "25-autumn-maple",
 			"items": [
 				{
-					"alt": "枫叶红了",
+					"alt": {
+						"zh-cn": "逆光下的红枫叶",
+						"zh-tw": "逆光下的紅楓葉",
+						"en": "Backlit red maple leaves",
+						"ja": "逆光に透ける赤いもみじ"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 1,
@@ -2403,7 +3183,12 @@
 					"stillFile": "25-autumn-maple/01-maple-01.jpg"
 				},
 				{
-					"alt": "IMG_20261129_134156.jpg",
+					"alt": {
+						"zh-cn": "染红的枫树林",
+						"zh-tw": "染紅的楓樹林",
+						"en": "Grove of red maples",
+						"ja": "赤く染まったカエデの林"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 2,
@@ -2411,7 +3196,12 @@
 					"stillFile": "25-autumn-maple/02-maple-02.jpg"
 				},
 				{
-					"alt": "MVIMG_20261129_135515.jpg",
+					"alt": {
+						"zh-cn": "走在落叶间的行人",
+						"zh-tw": "走在落葉間的行人",
+						"en": "Person walking through fallen leaves",
+						"ja": "落ち葉の上を歩く人"
+					},
 					"kind": "live",
 					"objectPosition": "50% 40%",
 					"order": 3,
@@ -2420,7 +3210,12 @@
 					"videoFile": "25-autumn-maple/03-maple-03.mp4"
 				},
 				{
-					"alt": "IMG_20261129_135808.jpg",
+					"alt": {
+						"zh-cn": "蓝天下的红枫枝",
+						"zh-tw": "藍天下的紅楓枝",
+						"en": "Red maple branches against a blue sky",
+						"ja": "青空に映える紅葉したカエデ"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 4,
@@ -2457,7 +3252,12 @@
 			"id": "35-candy-apple",
 			"items": [
 				{
-					"alt": "苹果糖～",
+					"alt": {
+						"zh-cn": "杯里切块的苹果糖",
+						"zh-tw": "杯中切塊的蘋果糖",
+						"en": "Sliced candy apple in a cup",
+						"ja": "カップに入ったカットりんご飴"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 1,
@@ -2465,7 +3265,12 @@
 					"stillFile": "35-candy-apple/01-candy-apple-01.jpg"
 				},
 				{
-					"alt": "苹果糖（同上）",
+					"alt": {
+						"zh-cn": "两杯苹果糖",
+						"zh-tw": "兩杯蘋果糖",
+						"en": "Two cups of candy apples",
+						"ja": "りんご飴のカップが2つ"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 2,
@@ -2502,7 +3307,12 @@
 			"id": "49-yearly-playlist",
 			"items": [
 				{
-					"alt": "这么早就出年度歌单了果然是辞职信",
+					"alt": {
+						"zh-cn": "年度歌单截图",
+						"zh-tw": "年度歌單截圖",
+						"en": "Screenshot of the year-end playlist",
+						"ja": "年間プレイリストの画面"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 1,
@@ -2539,7 +3349,12 @@
 			"id": "26-lucario-winter",
 			"items": [
 				{
-					"alt": "路卡利欧手套 也是孝宝",
+					"alt": {
+						"zh-cn": "路卡利欧手套的爪子特写",
+						"zh-tw": "路卡利歐手套的爪子特寫",
+						"en": "Close-up of a Lucario glove",
+						"ja": "ルカリオの手袋のアップ"
+					},
 					"kind": "video",
 					"objectPosition": "50% 50%",
 					"order": 1,
@@ -2547,7 +3362,12 @@
 					"videoFile": "26-lucario-winter/01-lucario-gloves.mp4"
 				},
 				{
-					"alt": "第一发抽到了利欧路 孝宝",
+					"alt": {
+						"zh-cn": "精灵球图案上的利欧路玩偶",
+						"zh-tw": "精靈球圖案上的利歐路玩偶",
+						"en": "Riolu plush lying on a Poké Ball design",
+						"ja": "モンスターボール柄の上に寝そべるリオルのぬいぐるみ"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 2,
@@ -2555,7 +3375,12 @@
 					"stillFile": "26-lucario-winter/02-riolu-pull.jpg"
 				},
 				{
-					"alt": "IMG_20261212_174103.jpg",
+					"alt": {
+						"zh-cn": "穿着夹克戴着手套的镜前自拍",
+						"zh-tw": "穿著夾克戴著手套的鏡前自拍",
+						"en": "Mirror selfie in a jacket and gloves",
+						"ja": "ジャケットと手袋を着けて鏡越しに自撮り"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 3,
@@ -2563,7 +3388,12 @@
 					"stillFile": "26-lucario-winter/04-lucario-jacket-02.jpg"
 				},
 				{
-					"alt": "孝宝 利欧路真的很萌有没有动一下的",
+					"alt": {
+						"zh-cn": "戴着蓝色帽子的利欧路玩偶",
+						"zh-tw": "戴著藍色帽子的利歐路玩偶",
+						"en": "Riolu plush in a blue hat",
+						"ja": "青い帽子をかぶったリオルのぬいぐるみ"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 4,
@@ -2571,7 +3401,12 @@
 					"stillFile": "26-lucario-winter/05-riolu-01.jpg"
 				},
 				{
-					"alt": "IMG_20261215_223531.jpg",
+					"alt": {
+						"zh-cn": "利欧路玩偶举起双爪",
+						"zh-tw": "利歐路玩偶舉起雙爪",
+						"en": "Riolu plush with raised paws",
+						"ja": "両手を上げたリオルのぬいぐるみ"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 5,
@@ -2579,7 +3414,12 @@
 					"stillFile": "26-lucario-winter/06-riolu-02.jpg"
 				},
 				{
-					"alt": "IMG_20261215_223611.jpg",
+					"alt": {
+						"zh-cn": "利欧路抱着灰色小狗玩偶",
+						"zh-tw": "利歐路抱著灰色小狗玩偶",
+						"en": "Riolu holding a gray dog plush",
+						"ja": "灰色の犬のぬいぐるみを抱くリオル"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 6,
@@ -2587,7 +3427,12 @@
 					"stillFile": "26-lucario-winter/07-riolu-03.jpg"
 				},
 				{
-					"alt": "IMG_20261215_223626.jpg",
+					"alt": {
+						"zh-cn": "利欧路抱着棕色小狗玩偶",
+						"zh-tw": "利歐路抱著棕色小狗玩偶",
+						"en": "Riolu holding a brown dog plush",
+						"ja": "茶色の犬のぬいぐるみを抱くリオル"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 7,
@@ -2595,7 +3440,12 @@
 					"stillFile": "26-lucario-winter/08-riolu-04.jpg"
 				},
 				{
-					"alt": "IMG_20261215_223648.jpg",
+					"alt": {
+						"zh-cn": "利欧路抱着绿衣小玩偶",
+						"zh-tw": "利歐路抱著綠衣小玩偶",
+						"en": "Riolu holding a small plush dressed in green",
+						"ja": "緑の服のぬいぐるみを抱くリオル"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 8,
@@ -2603,7 +3453,12 @@
 					"stillFile": "26-lucario-winter/09-riolu-05.jpg"
 				},
 				{
-					"alt": "带狗回家！",
+					"alt": {
+						"zh-cn": "从袋子里探出头的利欧路",
+						"zh-tw": "從袋子裡探出頭的利歐路",
+						"en": "Riolu peeking out of a bag",
+						"ja": "袋から顔を出すリオル"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 9,
@@ -2611,7 +3466,12 @@
 					"stillFile": "26-lucario-winter/10-dog-home-01.jpg"
 				},
 				{
-					"alt": "IMG_20261204_224741.jpg",
+					"alt": {
+						"zh-cn": "利欧路玩偶和身后的狼兽装",
+						"zh-tw": "利歐路玩偶和身後的狼獸裝",
+						"en": "Riolu plush with a wolf fursuit behind it",
+						"ja": "リオルのぬいぐるみと後ろのオオカミの着ぐるみ"
+					},
 					"kind": "live",
 					"objectPosition": "50% 50%",
 					"order": 10,
@@ -2649,7 +3509,12 @@
 			"id": "51-annual-comm-home",
 			"items": [
 				{
-					"alt": "拜托了年度委托的其中之一，因为感觉看起来很温暖所以就用作了新的 home 页图！",
+					"alt": {
+						"zh-cn": "新首页的冬日委托插画",
+						"zh-tw": "新首頁的冬日委託插畫",
+						"en": "Commissioned winter illustration for the new homepage",
+						"ja": "新しいホームページ用に依頼した冬のイラスト"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 1,
@@ -2686,7 +3551,12 @@
 			"id": "37-first-snow",
 			"items": [
 				{
-					"alt": "真的下雪了 好大学",
+					"alt": {
+						"zh-cn": "路边覆雪的灌木和车辆",
+						"zh-tw": "路旁覆雪的灌木與車輛",
+						"en": "Snow-covered bushes and cars by the road",
+						"ja": "道沿いの雪をかぶった植え込みと車"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 1,
@@ -2694,7 +3564,12 @@
 					"stillFile": "37-first-snow/01-snow-01.jpg"
 				},
 				{
-					"alt": "IMG_20261216_095415.jpg",
+					"alt": {
+						"zh-cn": "楼宇间雪地上的脚印",
+						"zh-tw": "大樓之間雪地上的腳印",
+						"en": "Footprints in the snow between buildings",
+						"ja": "建物の間の雪に残る足跡"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 50%",
 					"order": 2,
@@ -2731,7 +3606,12 @@
 			"id": "52-glass-pine",
 			"items": [
 				{
-					"alt": "黑金小玻璃松！虽然自己没抽但是刚好收到了想要的颜色真不错啊",
+					"alt": {
+						"zh-cn": "黑金色玻璃小松树",
+						"zh-tw": "黑金色玻璃小松樹",
+						"en": "Small black and gold glass pine tree",
+						"ja": "黒と金の小さなガラスの松の木"
+					},
 					"kind": "photo",
 					"objectPosition": "50% 40%",
 					"order": 1,

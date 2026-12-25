@@ -52,7 +52,12 @@ const displayTags = show('tags') ? getDisplayTags(tags) : [];
 const blogHref = localizePath('/blog', locale);
 ---
 
-<ScaffoldLayout {...Astro.props} locale={locale} alternatePaths={alternatePaths}>
+<ScaffoldLayout
+	{...Astro.props}
+	locale={locale}
+	alternatePaths={alternatePaths}
+	noindex={Astro.props.hidden}
+>
 	<article class="paper-sheet paper-page post-page">
 		<p class="post-back">
 			<a href={blogHref}>{t.post.backToPosts}</a>

@@ -37,7 +37,7 @@ interface RawManifestItem {
 	takenAt?: string;
 	orientation?: 'landscape' | 'portrait' | 'square';
 	objectPosition?: string;
-	alt?: string;
+	alt?: string | Record<RewindLocale, string>;
 	caption?: string;
 }
 
@@ -471,11 +471,16 @@ export function loadRewind26Preview(
 				}
 			}
 
+			// Older local preview manifests only have Chinese alt text or camera filenames.
+			const alt =
+				typeof item.alt === 'string'
+					? locale === 'zh-cn' && !/\.\w{2,5}$/i.test(item.alt) && item.alt
+					: item.alt?.[locale];
 			return {
 				kind: item.kind,
 				src: stillUrl,
 				videoSrc: videoUrl,
-				alt: item.alt || `${clusterTitle} #${item.order}`,
+				alt: alt || `${clusterTitle} #${item.order}`,
 				// Keep per-slide caption clean (cluster-level narrative lives in storyHtml)
 				caption: '',
 				duration,

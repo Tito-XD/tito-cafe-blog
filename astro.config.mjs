@@ -45,7 +45,7 @@ export default defineConfig({
 		pagefind(),
 		sitemap({
 			filter: (page) =>
-				!/^\/(?:(?:zh-tw|en|ja)\/)?ref(?:\/|\.html|$)/.test(
+				!/^\/(?:(?:zh-tw|en|ja)\/)?(?:ref|gallery)(?:\/|\.html|$)/.test(
 					new URL(page).pathname,
 				) && !excludeSitemapFiles.some((entry) => entry.url.href === page),
 		}),

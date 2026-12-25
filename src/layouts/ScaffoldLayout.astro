@@ -23,6 +23,8 @@ interface Props {
 const locale = Astro.props.locale ?? getLocaleFromPath(Astro.url.pathname);
 const { wide = false } = Astro.props;
 const t = getMessages(locale);
+// Pagefind indexes only marked main content, excluding shared UI and unlisted pages.
+const searchable = !Astro.props.noindex && Astro.props.currentNav !== 'Search';
 ---
 
 <BaseLayout {...Astro.props} locale={locale} bodyClass="cafe-body">
@@ -33,14 +35,14 @@ const t = getMessages(locale);
 			id="main-content"
 			class="cafe-main"
 			transition:name="cafe-main"
-			data-pagefind-ignore={Astro.props.noindex ? 'all' : undefined}
+			data-pagefind-body={searchable ? '' : undefined}
 		>
 			<slot />
 		</main>
 		<Footer locale={locale} alternatePaths={Astro.props.alternatePaths} />
+		<BackToTop locale={locale} />
 	</div>
 	<CafeFeedback locale={locale} />
-	<BackToTop locale={locale} />
 </BaseLayout>
 
 <style>

@@ -46,19 +46,4 @@ export const tools: ToolLink[] = [
 		tag: '下载',
 		featured: true,
 	},
-	{
-		title: 'Markdown',
-		href: '/markdown',
-		description: '本地 Markdown 写作，导出 .md 或带图 .zip。',
-		icon: 'ri:quill-pen-line',
-		tag: '写作',
-	},
-	{
-		title: 'Think',
-		href: '/think',
-		description: '本地优先的短文写作台，随手记下一点碎片。',
-		icon: 'ri:sticky-note-line',
-		tag: '笔记',
-		subLinks: [{ label: '翻看写过的条目（Thinks）', href: '/thinks' }],
-	},
 ];

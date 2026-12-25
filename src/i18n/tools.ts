@@ -97,62 +97,6 @@ const TOOL_TRANSLATIONS: Record<string, Record<Locale, LocalizedToolCopy>> = {
 			tag: '配布',
 		},
 	},
-	'/markdown': {
-		'zh-cn': {
-			title: 'Markdown',
-			description: '本地 Markdown 写作，导出 .md 或带图 .zip。',
-			tag: '写作',
-		},
-		'zh-tw': {
-			title: 'Markdown',
-			description: '本地 Markdown 寫作，匯出 .md 或含圖 .zip。',
-			tag: '寫作',
-		},
-		en: {
-			title: 'Markdown',
-			description: 'Local Markdown editor with .md and bundled .zip export.',
-			tag: 'Writing',
-		},
-		ja: {
-			title: 'Markdown',
-			description: 'ローカル完結の Markdown エディタ。.md / .zip 書き出し。',
-			tag: '執筆',
-		},
-	},
-	'/think': {
-		'zh-cn': {
-			title: 'Think',
-			description: '本地优先的短文写作台，随手记下一点碎片。',
-			tag: '笔记',
-			subLinkLabels: {
-				'/thinks': '翻看写过的条目（Thinks）',
-			},
-		},
-		'zh-tw': {
-			title: 'Think',
-			description: '本地優先的短文寫作台，隨手記下一點碎片。',
-			tag: '筆記',
-			subLinkLabels: {
-				'/thinks': '翻看寫過的條目（Thinks）',
-			},
-		},
-		en: {
-			title: 'Think',
-			description: 'Local-first scratchpad for quick notes and fragments.',
-			tag: 'Notes',
-			subLinkLabels: {
-				'/thinks': 'Browse saved notes (Thinks)',
-			},
-		},
-		ja: {
-			title: 'Think',
-			description: 'ローカル優先の短文メモ帳。思いついた断片をさっと記録。',
-			tag: 'メモ',
-			subLinkLabels: {
-				'/thinks': '書いたメモを見る（Thinks）',
-			},
-		},
-	},
 };
 
 function resolveToolHref(href: string, locale: Locale): string {

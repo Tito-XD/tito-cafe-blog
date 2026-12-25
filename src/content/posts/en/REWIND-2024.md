@@ -207,7 +207,7 @@ It was so packed that night that we sat under an outdoor tent, gathered around a
 
 ## And Finally, One Last Thing
 
-This is the real Tito you saw on the [homepage](/index) before clicking in to read all my rambling above. When I first decided to write this year's REWIND, I hadn't settled on a theme yet. I figured I'd just dump a bunch of photos like in previous years and jot down what happened—and while I still did that, I also ended up writing a bunch of sentimental stuff anyway. By sheer coincidence, this commission arrived right at that exact moment.
+This is the real Tito you saw on the [homepage](/en) before clicking in to read all my rambling above. When I first decided to write this year's REWIND, I hadn't settled on a theme yet. I figured I'd just dump a bunch of photos like in previous years and jot down what happened—and while I still did that, I also ended up writing a bunch of sentimental stuff anyway. By sheer coincidence, this commission arrived right at that exact moment.
 
 To me, whether it's Tito or Toutou, it's all just me. I don't have the imagination to build an entire fictional universe around my persona, nor any fantasy lore tacked on. Toutou is Tito, and Tito is me. Even in this form, I hope it stays as grounded, everyday, and true to myself as possible. The [artist](https://x.com/FrankUwu71426) captured exactly what I wanted to convey—my usual everyday outfits paired with a natural, lived-in pose gave me a ton of inspiration and encouragement. Wishing him even more recognition ahead, and all the best as he journeys toward wider horizons and bigger creations.
 
