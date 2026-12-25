@@ -286,7 +286,8 @@ const sprockets = Array.from({ length: sprocketCount }, (_, i) => i);
 <script>
 	function setupRewindWindow() {
 		const win = window as Window & { __rewindWindowCleanup?: () => void };
-		win.__rewindWindowCleanup?.();
+		// The first astro:page-load can arrive after an early interaction.
+		if (win.__rewindWindowCleanup) return;
 
 		const roots = Array.from(
 			document.querySelectorAll<HTMLElement>('[data-rewind-window]'),
@@ -802,6 +803,7 @@ const sprockets = Array.from({ length: sprocketCount }, (_, i) => i);
 		}
 
 		win.__rewindWindowCleanup = () => {
+			win.__rewindWindowCleanup = undefined;
 			for (const fn of cleanups) fn();
 		};
 	}

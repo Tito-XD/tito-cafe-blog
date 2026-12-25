@@ -443,7 +443,8 @@ const firstHasMeta =
 <script>
 	function setupRewindPhotoClusters() {
 		const win = window as Window & { __rewindClustersCleanup?: () => void };
-		win.__rewindClustersCleanup?.();
+		// The first astro:page-load can arrive after an early interaction.
+		if (win.__rewindClustersCleanup) return;
 
 		const clusters = Array.from(
 			document.querySelectorAll<HTMLElement>('[data-rpc]'),
@@ -972,6 +973,7 @@ const firstHasMeta =
 		}
 
 		win.__rewindClustersCleanup = () => {
+			win.__rewindClustersCleanup = undefined;
 			io?.disconnect();
 			for (const fn of cleanupFns) fn();
 			controller.abort();
