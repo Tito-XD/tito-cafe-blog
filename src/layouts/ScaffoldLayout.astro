@@ -5,12 +5,12 @@ import Footer from '~/components/Footer.astro';
 import Header from '~/components/Header.astro';
 import { type Locale, getLocaleFromPath } from '~/i18n/config';
 import { getMessages } from '~/i18n/messages';
-import BaseLayout from './BaseLayout.astro';
+import BaseLayout, { type Props as BaseLayoutProps } from './BaseLayout.astro';
 
 interface Props {
 	title?: string;
 	description?: string;
-	socialImage?: string;
+	socialImage?: BaseLayoutProps['socialImage'];
 	canonicalPath?: string;
 	currentNav?: string;
 	noindex?: boolean;

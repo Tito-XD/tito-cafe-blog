@@ -35,7 +35,9 @@ const brandZhDataUri = readFontDataUri(FontConfig.brandZhPath, 'font/woff');
 export interface Props {
 	title?: string;
 	description?: string;
-	socialImage?: string;
+	socialImage?:
+		| string
+		| { src: string; width: number; height: number; type: string; alt: string };
 	canonicalPath?: string;
 	noindex?: boolean;
 	locale?: Locale;
@@ -72,7 +74,11 @@ const defaultOgPath =
 	locale === DEFAULT_LOCALE
 		? `/og.png?v=${OpenGraphConfig.version}`
 		: `/${locale}/og.png?v=${OpenGraphConfig.version}`;
-const resolvedSocialPath = socialImage ?? defaultOgPath;
+const imageInfo = typeof socialImage === 'object' ? socialImage : undefined;
+const resolvedSocialPath =
+	typeof socialImage === 'string'
+		? socialImage
+		: (imageInfo?.src ?? defaultOgPath);
 const socialImg = new URL(resolvedSocialPath, Astro.site ?? Astro.url).href;
 const isStandardOgCard =
 	!socialImage || /\/(?:og|posts\/.+)\.png(?:\?|$)/.test(resolvedSocialPath);
@@ -253,7 +259,14 @@ const fontFaceStyles = `
 		<meta property="og:description" content={description} />
 		<meta property="og:image" content={socialImg} />
 		{
-			isStandardOgCard && (
+			imageInfo ? (
+				<>
+					<meta property="og:image:type" content={imageInfo.type} />
+					<meta property="og:image:width" content={String(imageInfo.width)} />
+					<meta property="og:image:height" content={String(imageInfo.height)} />
+					<meta property="og:image:alt" content={imageInfo.alt} />
+				</>
+			) : isStandardOgCard && (
 				<>
 					<meta property="og:image:width" content="1200" />
 					<meta property="og:image:height" content="630" />
@@ -266,6 +279,7 @@ const fontFaceStyles = `
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={socialImg} />
+		{imageInfo && <meta name="twitter:image:alt" content={imageInfo.alt} />}
 		<ClientRouter />
 
 		{

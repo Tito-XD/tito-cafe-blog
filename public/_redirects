@@ -15,5 +15,6 @@
 /tags /blog 302!
 /tags/* /blog 302!
 /blog/* /blog 302!
+/rewind-demo/og-rewind-2026.png /rewind-demo/og-rewind-2026-window.jpg 302
 /redesign-demo / 302!
 /redesign-demo/* / 302!

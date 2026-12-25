@@ -11,7 +11,12 @@ import {
 	type RewindLocale,
 	loadRewind26Preview,
 } from '~/utils/rewind26PreviewData';
-import { articlePath, filmPath, variants } from '~/utils/rewind26Routes';
+import {
+	articlePath,
+	filmPath,
+	rewindSocialImage,
+	variants,
+} from '~/utils/rewind26Routes';
 
 interface Props {
 	preview?: boolean;
@@ -136,13 +141,12 @@ const alternatePaths = preview
 			ja: '/ja/rewind-demo',
 		}
 	: variants(articlePath);
-const ogImage = '/rewind-demo/og-rewind-2026.png';
 ---
 
 <ScaffoldLayout
 	title={preview ? bundle.pageTitle : bundle.windowTitle}
 	description={bundle.windowTitle}
-	socialImage={ogImage}
+	socialImage={rewindSocialImage}
 	locale={locale}
 	canonicalPath={preview ? undefined : articlePath(locale)}
 	alternatePaths={alternatePaths}

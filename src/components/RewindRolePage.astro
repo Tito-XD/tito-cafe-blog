@@ -5,7 +5,12 @@ import type { Locale } from '~/i18n/config';
 import { filmText } from '~/i18n/rewindFilm';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { REWIND26_R2_BASE } from '~/utils/rewind26PreviewData';
-import { articlePath, filmPath, variants } from '~/utils/rewind26Routes';
+import {
+	articlePath,
+	filmPath,
+	rewindSocialImage,
+	variants,
+} from '~/utils/rewind26Routes';
 
 interface Props {
 	locale: Locale;
@@ -22,7 +27,7 @@ const track = `${REWIND26_R2_BASE}/film/role-v21-9475c8c8.mp3`;
 	locale={locale}
 	canonicalPath={filmPath(locale)}
 	alternatePaths={variants(filmPath)}
-	socialImage="/rewind-demo/og-rewind-2026.png"
+	socialImage={rewindSocialImage}
 	bodyClass="role-page"
 >
 	<main data-rewind-film data-locale={locale} data-pagefind-ignore="all">
