@@ -34,6 +34,38 @@ const yearGroups = Array.from(byYearMap.entries()).sort((a, b) =>
 	b[0].localeCompare(a[0], 'en'),
 );
 
+// Keep old ?tag= bookmarks working without adding retired labels to the menu.
+const formerTags: Record<string, string[]> = {
+	'zh-cn': {
+		年度: ['年终总结', '新年伊始', 'ChiliChill'],
+		周末日记: ['周末', '独自', '摄影'],
+		生活: ['情绪', '穿搭'],
+		回忆: ['小时候', '新旅途', '新气象', '24岁', '游戏'],
+		陪伴: ['家人', '家', '朋友', '故乡', '爱情'],
+	},
+	'zh-tw': {
+		年度: ['年終總結', '新年伊始', 'ChiliChill'],
+		週末日記: ['週末', '獨自', '攝影'],
+		生活: ['情緒', '穿搭'],
+		回憶: ['小時候', '新旅途', '新氣象', '24歲', '遊戲'],
+		陪伴: ['家人', '家', '朋友', '故鄉', '愛情'],
+	},
+	en: {
+		Annual: ['Year in Review', 'New Year', 'ChiliChill'],
+		'Weekend Diary': ['Weekend', 'Solo', 'Photography'],
+		Life: ['Mood', 'Style'],
+		Memories: ['Childhood', 'New Journey', 'Fresh Start', 'Age 24', 'Games'],
+		Together: ['Family', 'Home', 'Friends', 'Hometown', 'Love'],
+	},
+	ja: {
+		一年の記録: ['年次振り返り', '新年の抱負', 'ChiliChill'],
+		週末日記: ['週末', 'ひとり時間', '写真'],
+		日常: ['気持ち', 'コーデ'],
+		思い出: ['子どもの頃', '新しい旅', '心機一転', '24歳', 'ゲーム'],
+		大切な人: ['家族', '家', '友だち', '故郷', '恋愛'],
+	},
+}[locale];
+
 const tagChips = Array.from(tagCountMap.entries())
 	.map(([tag, count]) => ({ tag, count }))
 	.sort(
@@ -75,6 +107,7 @@ const tagChips = Array.from(tagCountMap.entries())
 							type="button"
 							class="tag-chip"
 							data-tag-chip={tag}
+							data-former-tags={Object.hasOwn(formerTags, tag) ? formerTags[tag].join(',') : undefined}
 							aria-pressed="false"
 						>
 							<span>{tag}</span>
@@ -224,13 +257,12 @@ const tagChips = Array.from(tagCountMap.entries())
 			document.querySelectorAll<HTMLElement>('[data-year-sec]'),
 		);
 
-		let activeTag = new URLSearchParams(window.location.search).get('tag');
-		if (
-			activeTag &&
-			!chipBtns.some((btn) => btn.dataset.tagChip === activeTag)
-		) {
-			activeTag = null;
-		}
+		const requestedTag = new URLSearchParams(window.location.search).get('tag');
+		const match = requestedTag && (
+			chipBtns.find((btn) => btn.dataset.tagChip === requestedTag) ??
+			chipBtns.find((btn) => btn.dataset.formerTags?.split(',').includes(requestedTag))
+		);
+		let activeTag = match ? match.dataset.tagChip ?? null : null;
 
 		const applyFilter = (syncUrl: boolean) => {
 			let shownTotal = 0;

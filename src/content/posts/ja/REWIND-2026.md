@@ -8,7 +8,7 @@ date: 2026-12-25T11:32:00+08:00
 lastmod: 2026-12-25T11:32:00+08:00
 tags:
   - REWIND
-  - 年次振り返り
+  - 一年の記録
 readingTime:
   text: 約47分
   time: 2793000

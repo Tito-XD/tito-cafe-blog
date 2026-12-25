@@ -8,9 +8,6 @@ date: 2026-03-22 21:52:00
 lastmod: 2026-03-22 21:52:00
 tags:
   - Weekend Diary
-  - Life
-  - Weekend
-  - "2026"
 ---
 
 Pic 1: Got a bonus gift drawing from the artist on my commission—so adorable.

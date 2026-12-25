@@ -8,10 +8,7 @@ date: 2025-12-19 23:45:00
 lastmod: 2025-12-19 23:45:00
 tags:
   - Life
-  - New Journey
-  - Fresh Start
-  - Age 24
-  - "2025"
+  - Memories
 ---
 
 ---

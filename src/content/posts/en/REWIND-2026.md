@@ -8,7 +8,7 @@ date: 2026-12-25T11:32:00+08:00
 lastmod: 2026-12-25T11:32:00+08:00
 tags:
   - REWIND
-  - Year in Review
+  - Annual
 readingTime:
   text: 35 min read
   time: 2074350

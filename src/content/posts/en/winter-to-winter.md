@@ -8,10 +8,7 @@ date: 2026-10-26 10:15:00
 lastmod: 2026-10-26 10:15:00
 tags:
   - Life
-  - Mood
   - Work
-  - Music
-  - "2026"
 ---
 
 I don't want to put my phone down before bed because waking up just means another workday. When I do wake up, I drag myself out of bed, rush through washing up, and cram myself right back into the subway. Packed into the crowd with barely room to move my hands, Guiano's "風景を見るあなたの瞳に、神はいた" happens to come back around on loop in my earbuds.

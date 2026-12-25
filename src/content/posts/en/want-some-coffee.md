@@ -7,11 +7,8 @@ description: "What do these two have to do with each other? Doesn't matter"
 date: 2025-03-06 11:30:00
 lastmod: 2025-03-06 11:30:00
 tags:
-  - Mood
-  - Life
-  - Work
   - Coffee
-  - "2025"
+  - Memories
 ---
 
 ---

@@ -8,9 +8,7 @@ date: 2026-05-25 08:25:00
 lastmod: 2026-05-25 08:25:00
 tags:
   - Weekend Diary
-  - Life
-  - Weekend
-  - "2026"
+  - Together
 ---
 
 I'm not sure when it started, but going out on the weekend has somehow turned into a fixed SOP: sleep in naturally until almost noon, agonize over where to eat as we head out ➡️ hop on the subway ➡️ pick out a new drink to try ➡️ eat from start to finish ➡️ wander through some fun little shops ➡️ head home.

@@ -7,9 +7,8 @@ description: Busy busy busy, vibing vibing vibing, busy busy busy, bouncing my l
 date: 2025-03-19 16:00:00
 lastmod: 2025-03-19 16:00:00
 tags:
-  - Work
   - Music
-  - "2025"
+  - Work
 ---
 
 ---

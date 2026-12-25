@@ -7,11 +7,8 @@ description: "Listening to the wind alone isn't bad either"
 date: 2025-03-08 21:15:00
 lastmod: 2025-03-08 21:15:00
 tags:
-  - Life
-  - Solo
+  - Weekend Diary
   - Coffee
-  - Friends
-  - "2025"
 ---
 
 ---

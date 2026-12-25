@@ -8,10 +8,6 @@ date: 2026-05-06 11:29:00
 lastmod: 2026-05-06 11:29:00
 tags:
   - Weekend Diary
-  - Life
-  - Weekend
-  - Photography
-  - "2026"
 ---
 
 Even though I went into the holiday determined to avoid the crowds, it felt like everywhere was packed anyway. Aside from the first day spent lining up here and there, we still headed out on all the following days too.

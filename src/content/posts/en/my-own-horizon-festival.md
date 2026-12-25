@@ -7,10 +7,8 @@ description: The moment the game launches, this becomes my own festival.
 date: 2026-05-25 09:08:00
 lastmod: 2026-05-25 09:08:00
 tags:
+  - Memories
   - Weekend Diary
-  - Life
-  - Games
-  - "2026"
 ---
 
 If I think back to the first game that truly made me feel the magic of gaming, it would probably be Forza Horizon 4.

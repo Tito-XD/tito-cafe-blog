@@ -7,11 +7,8 @@ description: "If you're reading this, that's nice too"
 date: 2025-03-03 18:00:00
 lastmod: 2025-03-03 18:00:00
 tags:
-  - Mood
-  - Life
-  - Work
-  - Weekend
-  - "2025"
+  - Weekend Diary
+  - Together
 ---
 
 ---

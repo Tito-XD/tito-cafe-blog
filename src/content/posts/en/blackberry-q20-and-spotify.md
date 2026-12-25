@@ -7,10 +7,8 @@ description: Memories that have managed to stay intact all the way to today are 
 date: 2026-05-25 09:27:00
 lastmod: 2026-05-25 09:27:00
 tags:
-  - Weekend Diary
-  - Life
   - Music
-  - "2026"
+  - Memories
 ---
 
 Right before going to sleep, I noticed Spotify put out a "Your All-time Top Songs" playlist. How did I end up using Spotify in the first place? Telling the story feels a little bittersweet (probably): back in high school, my family generally felt smartphones were too much of a distraction from studying, yet since I was often away from home, they still needed a way to call me. So all through high school, I used a BlackBerry Q20—a phone covered in physical keys that didn't look all that smart.

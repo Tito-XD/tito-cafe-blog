@@ -7,9 +7,7 @@ description: Back when I was little
 date: 2025-03-24 15:55:00
 lastmod: 2025-03-24 15:55:00
 tags:
-  - Life
-  - Childhood
-  - "2025"
+  - Memories
 ---
 
 ---

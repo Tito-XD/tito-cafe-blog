@@ -8,11 +8,7 @@ date: 2024-12-30 10:00:00
 lastmod: 2024-12-30 10:00:00
 tags:
   - REWIND
-  - Year in Review
-  - "2024"
-  - ChiliChill
-  - Friends
-  - Work
+  - Annual
 ---
 
 # Move Forward, Look Back.

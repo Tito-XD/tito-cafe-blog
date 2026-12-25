@@ -8,10 +8,8 @@ date: 2026-02-21 13:00:00
 lastmod: 2026-02-21 13:00:00
 tags:
   - ONWARD
-  - New Year
-  - "2026"
-  - Family
-  - Hometown
+  - Annual
+  - Together
 ---
 
 The 4:30 AM alarm had just gone off. My body didn't quite feel awake yet, but knowing it was time to leave home again, I wrestled with the blankets for a second before getting up and walking out of my room.

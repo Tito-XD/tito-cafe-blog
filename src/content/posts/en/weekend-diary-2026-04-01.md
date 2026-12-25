@@ -7,10 +7,8 @@ description: Even though it's already Wednesday, I'm in a good mood today and fe
 date: 2026-04-01 09:04:00
 lastmod: 2026-04-01 09:04:00
 tags:
-  - Weekend Diary
-  - Life
   - Coffee
-  - "2026"
+  - Weekend Diary
 ---
 
 Even though it's already Wednesday, I'm in a good mood today and felt like posting.

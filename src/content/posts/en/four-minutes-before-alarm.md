@@ -8,8 +8,6 @@ date: 2026-11-12 07:40:00
 lastmod: 2026-11-12 07:40:00
 tags:
   - Life
-  - Mood
-  - "2026"
 ---
 
 Last night I went to bed half an hour earlier than usual—no special reason, just plain tired from a busy day...

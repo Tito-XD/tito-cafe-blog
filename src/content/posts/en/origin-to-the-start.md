@@ -7,12 +7,8 @@ description: "Spring is here, and it's so good to have you"
 date: 2025-02-08 14:00:00
 lastmod: 2025-02-08 14:00:00
 tags:
-  - Style
+  - Together
   - Life
-  - Home
-  - Love
-  - Work
-  - "2025"
 ---
 
 ---

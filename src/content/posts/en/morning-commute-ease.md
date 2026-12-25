@@ -8,9 +8,7 @@ date: 2026-04-07 08:06:00
 lastmod: 2026-04-07 08:06:00
 tags:
   - Life
-  - Mood
-  - Music
-  - "2026"
+  - Work
 ---
 
 I opened my eyes to the dim light of dawn again, though it's already much brighter than it was a month ago. I tapped through the turnstile right on the dot and heard the train motors spooling up, so I didn't bother speeding up—that was the train I'd just missed. Luckily, a quick little jog later on kept me from missing my transfer.

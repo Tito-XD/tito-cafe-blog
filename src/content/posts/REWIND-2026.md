@@ -8,7 +8,7 @@ date: 2026-12-25T11:32:00+08:00
 lastmod: 2026-12-25T11:32:00+08:00
 tags:
   - REWIND
-  - 年终总结
+  - 年度
 readingTime:
   text: 读完大约 32 分钟
   time: 1910400

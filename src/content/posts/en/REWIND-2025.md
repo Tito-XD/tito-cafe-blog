@@ -8,10 +8,7 @@ date: 2026-01-31 10:00:00
 lastmod: 2026-01-31 10:00:00
 tags:
   - REWIND
-  - Year in Review
-  - "2025"
-  - Friends
-  - Work
+  - Annual
 ---
 
 # All These Versions of Me Make Up Who I Am.

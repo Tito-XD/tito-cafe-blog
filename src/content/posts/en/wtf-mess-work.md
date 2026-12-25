@@ -7,10 +7,7 @@ description: Where did my work rhythm go?! Where is it?!
 date: 2025-02-21 16:00:00
 lastmod: 2025-02-21 16:00:00
 tags:
-  - Mood
-  - Life
   - Work
-  - "2025"
 ---
 
 ---

@@ -8,10 +8,7 @@ date: 2026-04-04 18:42:00
 lastmod: 2026-04-04 18:42:00
 tags:
   - Weekend Diary
-  - Life
-  - Weekend
-  - Mood
-  - "2026"
+  - Memories
 ---
 
 Today I had a rare chance to sleep in until I woke up naturally. The two of us hurriedly cleared out the pile of cardboard boxes and clutter that had built up at home, and by the time we stepped out the door, it was already almost afternoon.
