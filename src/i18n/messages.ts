@@ -215,7 +215,7 @@ export const messages: Record<Locale, SiteMessages> = {
 				headingLine2: '有没有下雪呀～',
 				intro: '我是 Tito_XD，本店的店长，也可以叫我头头。',
 				snowLine: '推开门是一片茫茫雪景的话，也许就会想像这样躺平一下？',
-				rewindLine: '今年的 REWIND 在筹备啦。',
+				rewindLine: '今年的 REWIND 上桌啦。',
 				signoff: '欢迎入冬，请开心。',
 			},
 			heroArtAlt:
@@ -391,7 +391,7 @@ export const messages: Record<Locale, SiteMessages> = {
 				headingLine2: '有沒有下雪呀～',
 				intro: '我是 Tito_XD，本店的店長，也可以叫我頭頭。',
 				snowLine: '推開門是一片茫茫雪景的話，也許就會想像這樣躺平一下？',
-				rewindLine: '今年的 REWIND 在籌備啦。',
+				rewindLine: '今年的 REWIND 上桌啦。',
 				signoff: '歡迎入冬，請開心。',
 			},
 			heroArtAlt:
@@ -568,7 +568,7 @@ export const messages: Record<Locale, SiteMessages> = {
 				intro: "I'm Tito_XD, your host here — feel free to call me Tito.",
 				snowLine:
 					'If you opened the door to a wide blanket of snow, wouldn’t you want to sprawl out just like this?',
-				rewindLine: "This year's REWIND is in the works.",
+				rewindLine: "This year's REWIND is served.",
 				signoff: 'Welcome to winter — stay happy.',
 			},
 			heroArtAlt:
@@ -748,7 +748,7 @@ export const messages: Record<Locale, SiteMessages> = {
 				intro: '店主の Tito_XD です。Tito って呼んでね。',
 				snowLine:
 					'ドアを開けて一面の銀世界が広がっていたら、こんなふうにごろんと寝転がりたくなるかも？',
-				rewindLine: '今年の REWIND も準備中だよ。',
+				rewindLine: '今年の REWIND、できあがりました。',
 				signoff: '冬へようこそ、たのしく過ごしてね。',
 			},
 			heroArtAlt:

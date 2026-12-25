@@ -1,0 +1,1322 @@
+{
+	"images": {
+		"01-nanjing-trip/01-nanjing-01.jpg": {
+			"height": 1600,
+			"webRel": "01-nanjing-trip/01-nanjing-01.webp",
+			"width": 1600
+		},
+		"01-nanjing-trip/02-nanjing-02.jpg": {
+			"height": 1600,
+			"webRel": "01-nanjing-trip/02-nanjing-02.webp",
+			"width": 1600
+		},
+		"01-nanjing-trip/03-nanjing-03.jpg": {
+			"height": 1200,
+			"webRel": "01-nanjing-trip/03-nanjing-03.webp",
+			"width": 1600
+		},
+		"01-nanjing-trip/04-nanjing-04.jpg": {
+			"height": 1600,
+			"webRel": "01-nanjing-trip/04-nanjing-04.webp",
+			"width": 1200
+		},
+		"01-nanjing-trip/05-nanjing-05.jpg": {
+			"height": 1600,
+			"webRel": "01-nanjing-trip/05-nanjing-05.webp",
+			"width": 1200
+		},
+		"01-nanjing-trip/06-nanjing-drinks.jpg": {
+			"height": 1199,
+			"webRel": "01-nanjing-trip/06-nanjing-drinks.webp",
+			"width": 1600
+		},
+		"02-spring-drinks/01-drinks-01.jpg": {
+			"height": 1600,
+			"webRel": "02-spring-drinks/01-drinks-01.webp",
+			"width": 1200
+		},
+		"02-spring-drinks/02-drinks-02.jpg": {
+			"height": 1600,
+			"webRel": "02-spring-drinks/02-drinks-02.webp",
+			"width": 1200
+		},
+		"02-spring-drinks/03-drinks-03.jpg": {
+			"height": 1200,
+			"webRel": "02-spring-drinks/03-drinks-03.webp",
+			"width": 1600
+		},
+		"02-spring-drinks/04-drinks-04.jpg": {
+			"height": 1200,
+			"webRel": "02-spring-drinks/04-drinks-04.webp",
+			"width": 1600
+		},
+		"03-march-sakura/01-sakura-01.jpg": {
+			"height": 1600,
+			"webRel": "03-march-sakura/01-sakura-01.webp",
+			"width": 1200
+		},
+		"03-march-sakura/02-sakura-02.jpg": {
+			"height": 1600,
+			"webRel": "03-march-sakura/02-sakura-02.webp",
+			"width": 1200
+		},
+		"03-march-sakura/03-sakura-03.jpg": {
+			"height": 1600,
+			"webRel": "03-march-sakura/03-sakura-03.webp",
+			"width": 900
+		},
+		"03-march-sakura/04-sakura-04.jpg": {
+			"height": 1200,
+			"webRel": "03-march-sakura/04-sakura-04.webp",
+			"width": 1600
+		},
+		"03-march-sakura/05-sakura-05.jpg": {
+			"height": 1600,
+			"webRel": "03-march-sakura/05-sakura-05.webp",
+			"width": 1200
+		},
+		"03-march-sakura/06-sakura-avenue.jpg": {
+			"height": 1200,
+			"webRel": "03-march-sakura/06-sakura-avenue.webp",
+			"width": 1600
+		},
+		"04-polar-park/01-polar-01.jpg": {
+			"height": 1600,
+			"webRel": "04-polar-park/01-polar-01.webp",
+			"width": 1200
+		},
+		"04-polar-park/02-polar-02.jpg": {
+			"height": 1200,
+			"webRel": "04-polar-park/02-polar-02.webp",
+			"width": 1600
+		},
+		"04-polar-park/03-polar-03.jpg": {
+			"height": 1200,
+			"webRel": "04-polar-park/03-polar-03.webp",
+			"width": 1600
+		},
+		"04-polar-park/04-polar-04.jpg": {
+			"height": 1200,
+			"webRel": "04-polar-park/04-polar-04.webp",
+			"width": 1600
+		},
+		"05-luxedao-blue-jacket/01-luxedao-01.jpg": {
+			"height": 1200,
+			"webRel": "05-luxedao-blue-jacket/01-luxedao-01.webp",
+			"width": 1600
+		},
+		"05-luxedao-blue-jacket/02-luxedao-02.jpg": {
+			"height": 1600,
+			"webRel": "05-luxedao-blue-jacket/02-luxedao-02.webp",
+			"width": 1200
+		},
+		"05-luxedao-blue-jacket/03-luxedao-03.jpg": {
+			"height": 1200,
+			"webRel": "05-luxedao-blue-jacket/03-luxedao-03.webp",
+			"width": 1600
+		},
+		"05-luxedao-blue-jacket/04-luxedao-04.jpg": {
+			"height": 1600,
+			"webRel": "05-luxedao-blue-jacket/04-luxedao-04.webp",
+			"width": 1200
+		},
+		"05-luxedao-blue-jacket/05-luxedao-05.jpg": {
+			"height": 1600,
+			"webRel": "05-luxedao-blue-jacket/05-luxedao-05.webp",
+			"width": 1200
+		},
+		"05-luxedao-blue-jacket/06-luxedao-06.jpg": {
+			"height": 1200,
+			"webRel": "05-luxedao-blue-jacket/06-luxedao-06.webp",
+			"width": 1600
+		},
+		"06-chilichill-wuhan/02-chilichill-02.jpg": {
+			"height": 1600,
+			"webRel": "06-chilichill-wuhan/02-chilichill-02.webp",
+			"width": 1200
+		},
+		"06-chilichill-wuhan/03-chilichill-03.jpg": {
+			"height": 1200,
+			"webRel": "06-chilichill-wuhan/03-chilichill-03.webp",
+			"width": 1600
+		},
+		"06-chilichill-wuhan/04-chilichill-04.jpg": {
+			"height": 1200,
+			"webRel": "06-chilichill-wuhan/04-chilichill-04.webp",
+			"width": 1600
+		},
+		"06-chilichill-wuhan/06-chilichill-06.jpg": {
+			"height": 1200,
+			"webRel": "06-chilichill-wuhan/06-chilichill-06.webp",
+			"width": 1600
+		},
+		"06-chilichill-wuhan/07-chilichill-07.jpg": {
+			"height": 900,
+			"webRel": "06-chilichill-wuhan/07-chilichill-07.webp",
+			"width": 1600
+		},
+		"06-chilichill-wuhan/08-chilichill-08.jpg": {
+			"height": 1200,
+			"webRel": "06-chilichill-wuhan/08-chilichill-08.webp",
+			"width": 1600
+		},
+		"07-may-day/01-mayday-01.jpg": {
+			"height": 1200,
+			"webRel": "07-may-day/01-mayday-01.webp",
+			"width": 1600
+		},
+		"07-may-day/02-mayday-02-crop.jpg": {
+			"height": 1600,
+			"webRel": "07-may-day/02-mayday-02-crop.webp",
+			"width": 922
+		},
+		"07-may-day/03-mayday-03.jpg": {
+			"height": 1600,
+			"webRel": "07-may-day/03-mayday-03.webp",
+			"width": 1200
+		},
+		"07-may-day/04-mayday-04.jpg": {
+			"height": 1200,
+			"webRel": "07-may-day/04-mayday-04.webp",
+			"width": 1600
+		},
+		"08-flashback-may-day/02-flashback-may-02.jpg": {
+			"height": 1192,
+			"webRel": "08-flashback-may-day/02-flashback-may-02.webp",
+			"width": 1600
+		},
+		"08-flashback-may-day/03-flashback-may-03.jpg": {
+			"height": 1200,
+			"webRel": "08-flashback-may-day/03-flashback-may-03.webp",
+			"width": 1600
+		},
+		"08-flashback-may-day/04-flashback-may-04.jpg": {
+			"height": 1192,
+			"webRel": "08-flashback-may-day/04-flashback-may-04.webp",
+			"width": 1600
+		},
+		"08-flashback-may-day/05-flashback-may-05.jpg": {
+			"height": 1192,
+			"webRel": "08-flashback-may-day/05-flashback-may-05.webp",
+			"width": 1600
+		},
+		"08-flashback-may-day/06-flashback-may-06.jpg": {
+			"height": 1192,
+			"webRel": "08-flashback-may-day/06-flashback-may-06.webp",
+			"width": 1600
+		},
+		"08-flashback-may-day/08-flashback-may-08.jpg": {
+			"height": 1192,
+			"webRel": "08-flashback-may-day/08-flashback-may-08.webp",
+			"width": 1600
+		},
+		"08-flashback-may-day/09-flashback-may-09.jpg": {
+			"height": 1192,
+			"webRel": "08-flashback-may-day/09-flashback-may-09.webp",
+			"width": 1600
+		},
+		"08-flashback-may-day/10-flashback-may-10.jpg": {
+			"height": 1192,
+			"webRel": "08-flashback-may-day/10-flashback-may-10.webp",
+			"width": 1600
+		},
+		"09-summer-cup/01-cup-beta.jpg": {
+			"height": 1200,
+			"webRel": "09-summer-cup/01-cup-beta.webp",
+			"width": 1600
+		},
+		"09-summer-cup/02-cup-final-01.jpg": {
+			"height": 1200,
+			"webRel": "09-summer-cup/02-cup-final-01.webp",
+			"width": 1600
+		},
+		"09-summer-cup/03-cup-final-02.jpg": {
+			"height": 1200,
+			"webRel": "09-summer-cup/03-cup-final-02.webp",
+			"width": 1600
+		},
+		"09-summer-cup/04-cup-final-03.jpg": {
+			"height": 1200,
+			"webRel": "09-summer-cup/04-cup-final-03.webp",
+			"width": 1600
+		},
+		"10-coffee-gear/01-coffee-machine.jpg": {
+			"height": 1600,
+			"webRel": "10-coffee-gear/01-coffee-machine.webp",
+			"width": 1200
+		},
+		"10-coffee-gear/02-coffee-iced-tiger.heic": {
+			"height": 1600,
+			"webRel": "10-coffee-gear/02-coffee-iced-tiger.webp",
+			"width": 1200
+		},
+		"10-coffee-gear/03-coffee-cup.jpg": {
+			"height": 1600,
+			"webRel": "10-coffee-gear/03-coffee-cup.webp",
+			"width": 900
+		},
+		"10-coffee-gear/04-coffee-cold-brew.jpg": {
+			"height": 1600,
+			"webRel": "10-coffee-gear/04-coffee-cold-brew.webp",
+			"width": 1467
+		},
+		"10-coffee-gear/05-coffee-grinder.jpg": {
+			"height": 1600,
+			"webRel": "10-coffee-gear/05-coffee-grinder.webp",
+			"width": 877
+		},
+		"10-coffee-gear/06-coffee-gear-01.jpg": {
+			"height": 1600,
+			"webRel": "10-coffee-gear/06-coffee-gear-01.webp",
+			"width": 1139
+		},
+		"10-coffee-gear/07-coffee-gear-02.jpg": {
+			"height": 1327,
+			"webRel": "10-coffee-gear/07-coffee-gear-02.webp",
+			"width": 1600
+		},
+		"10-coffee-gear/08-coffee-gear-03.jpg": {
+			"height": 1600,
+			"webRel": "10-coffee-gear/08-coffee-gear-03.webp",
+			"width": 1139
+		},
+		"10-coffee-gear/09-coffee-ice-maker.jpg": {
+			"height": 1600,
+			"webRel": "10-coffee-gear/09-coffee-ice-maker.webp",
+			"width": 1139
+		},
+		"11-frank-kayu-summer/01-fk-summer-01-sketch.jpg": {
+			"height": 1226,
+			"webRel": "11-frank-kayu-summer/01-fk-summer-01-sketch.webp",
+			"width": 1018
+		},
+		"11-frank-kayu-summer/02-fk-summer-02.jpg": {
+			"height": 1192,
+			"webRel": "11-frank-kayu-summer/02-fk-summer-02.webp",
+			"width": 1600
+		},
+		"11-frank-kayu-summer/03-fk-summer-03.jpg": {
+			"height": 1067,
+			"webRel": "11-frank-kayu-summer/03-fk-summer-03.webp",
+			"width": 1600
+		},
+		"11-frank-kayu-summer/04-fk-summer-04.jpg": {
+			"height": 1600,
+			"webRel": "11-frank-kayu-summer/04-fk-summer-04.webp",
+			"width": 1139
+		},
+		"11-frank-kayu-summer/05-fk-summer-05.jpg": {
+			"height": 1327,
+			"webRel": "11-frank-kayu-summer/05-fk-summer-05.webp",
+			"width": 1600
+		},
+		"11-frank-kayu-summer/06-fk-summer-06.jpg": {
+			"height": 1327,
+			"webRel": "11-frank-kayu-summer/06-fk-summer-06.webp",
+			"width": 1600
+		},
+		"11-frank-kayu-summer/08-fk-keychain.jpg": {
+			"height": 1600,
+			"webRel": "11-frank-kayu-summer/08-fk-keychain.webp",
+			"width": 1067
+		},
+		"12-desk-pokemon/01-desk-pkmn-01.jpg": {
+			"height": 1327,
+			"webRel": "12-desk-pokemon/01-desk-pkmn-01.webp",
+			"width": 1600
+		},
+		"12-desk-pokemon/02-desk-pkmn-02.jpg": {
+			"height": 1327,
+			"webRel": "12-desk-pokemon/02-desk-pkmn-02.webp",
+			"width": 1600
+		},
+		"12-desk-pokemon/03-desk-pkmn-03.jpg": {
+			"height": 1600,
+			"webRel": "12-desk-pokemon/03-desk-pkmn-03.webp",
+			"width": 1139
+		},
+		"12-desk-pokemon/04-desk-pkmn-04.jpg": {
+			"height": 1600,
+			"webRel": "12-desk-pokemon/04-desk-pkmn-04.webp",
+			"width": 1139
+		},
+		"13-rocom-world/01-rocom-01.png": {
+			"height": 1000,
+			"webRel": "13-rocom-world/01-rocom-01.webp",
+			"width": 1600
+		},
+		"13-rocom-world/02-rocom-02.jpg": {
+			"height": 1327,
+			"webRel": "13-rocom-world/02-rocom-02.webp",
+			"width": 1600
+		},
+		"13-rocom-world/03-rocom-03.png": {
+			"height": 1000,
+			"webRel": "13-rocom-world/03-rocom-03.webp",
+			"width": 1600
+		},
+		"14-spots-midsummer/01-spots-01.jpg": {
+			"height": 1600,
+			"webRel": "14-spots-midsummer/01-spots-01.webp",
+			"width": 1139
+		},
+		"14-spots-midsummer/02-spots-02.jpg": {
+			"height": 1600,
+			"webRel": "14-spots-midsummer/02-spots-02.webp",
+			"width": 1139
+		},
+		"14-spots-midsummer/03-spots-03.jpg": {
+			"height": 1600,
+			"webRel": "14-spots-midsummer/03-spots-03.webp",
+			"width": 1139
+		},
+		"14-spots-midsummer/04-spots-04.jpg": {
+			"height": 1600,
+			"webRel": "14-spots-midsummer/04-spots-04.webp",
+			"width": 1139
+		},
+		"15-pokemon-summer/01-xiaobao-sum-01.jpg": {
+			"height": 1600,
+			"webRel": "15-pokemon-summer/01-xiaobao-sum-01.webp",
+			"width": 735
+		},
+		"15-pokemon-summer/02-xiaobao-sum-02.jpg": {
+			"height": 1600,
+			"webRel": "15-pokemon-summer/02-xiaobao-sum-02.webp",
+			"width": 738
+		},
+		"15-pokemon-summer/03-xiaobao-sum-03.jpg": {
+			"height": 1600,
+			"webRel": "15-pokemon-summer/03-xiaobao-sum-03.webp",
+			"width": 1139
+		},
+		"15-pokemon-summer/04-xiaobao-sum-04-crop.jpg": {
+			"height": 719,
+			"webRel": "15-pokemon-summer/04-xiaobao-sum-04-crop.webp",
+			"width": 1600
+		},
+		"15-pokemon-summer/05-xiaobao-sum-05.jpg": {
+			"height": 1600,
+			"webRel": "15-pokemon-summer/05-xiaobao-sum-05.webp",
+			"width": 1139
+		},
+		"15-pokemon-summer/06-xiaobao-sum-06.jpg": {
+			"height": 1600,
+			"webRel": "15-pokemon-summer/06-xiaobao-sum-06.webp",
+			"width": 1139
+		},
+		"15-pokemon-summer/07-garmin-sleep-01.jpg": {
+			"height": 1600,
+			"webRel": "15-pokemon-summer/07-garmin-sleep-01.webp",
+			"width": 1139
+		},
+		"15-pokemon-summer/08-garmin-sleep-02.heic": {
+			"height": 1600,
+			"webRel": "15-pokemon-summer/08-garmin-sleep-02.webp",
+			"width": 1200
+		},
+		"16-fursuit-shoot/01-fursuit-01.jpg": {
+			"height": 960,
+			"webRel": "16-fursuit-shoot/01-fursuit-01.webp",
+			"width": 1440
+		},
+		"16-fursuit-shoot/02-fursuit-02.jpg": {
+			"height": 1600,
+			"webRel": "16-fursuit-shoot/02-fursuit-02.webp",
+			"width": 1200
+		},
+		"16-fursuit-shoot/03-fursuit-03.jpg": {
+			"height": 1600,
+			"webRel": "16-fursuit-shoot/03-fursuit-03.webp",
+			"width": 1200
+		},
+		"16-fursuit-shoot/05-fursuit-05.jpg": {
+			"height": 1201,
+			"webRel": "16-fursuit-shoot/05-fursuit-05.webp",
+			"width": 1600
+		},
+		"16-fursuit-shoot/06-fursuit-06.jpg": {
+			"height": 1600,
+			"webRel": "16-fursuit-shoot/06-fursuit-06.webp",
+			"width": 1200
+		},
+		"18-huangshi-trip/01-huangshi-01.jpg": {
+			"height": 592,
+			"webRel": "18-huangshi-trip/01-huangshi-01.webp",
+			"width": 1600
+		},
+		"18-huangshi-trip/02-huangshi-02.jpg": {
+			"height": 592,
+			"webRel": "18-huangshi-trip/02-huangshi-02.webp",
+			"width": 1600
+		},
+		"18-huangshi-trip/03-huangshi-03.jpg": {
+			"height": 1600,
+			"webRel": "18-huangshi-trip/03-huangshi-03.webp",
+			"width": 1200
+		},
+		"18-huangshi-trip/04-huangshi-04.jpg": {
+			"height": 1600,
+			"webRel": "18-huangshi-trip/04-huangshi-04.webp",
+			"width": 592
+		},
+		"18-huangshi-trip/05-huangshi-05.jpg": {
+			"height": 1600,
+			"webRel": "18-huangshi-trip/05-huangshi-05.webp",
+			"width": 526
+		},
+		"18-huangshi-trip/06-huangshi-06.jpg": {
+			"height": 1600,
+			"webRel": "18-huangshi-trip/06-huangshi-06.webp",
+			"width": 889
+		},
+		"18-huangshi-trip/07-huangshi-07.jpg": {
+			"height": 1600,
+			"webRel": "18-huangshi-trip/07-huangshi-07.webp",
+			"width": 889
+		},
+		"18-huangshi-trip/08-huangshi-08.jpg": {
+			"height": 1600,
+			"webRel": "18-huangshi-trip/08-huangshi-08.webp",
+			"width": 889
+		},
+		"18-huangshi-trip/09-huangshi-09.jpg": {
+			"height": 1600,
+			"webRel": "18-huangshi-trip/09-huangshi-09.webp",
+			"width": 889
+		},
+		"18-huangshi-trip/10-huangshi-10.jpg": {
+			"height": 1600,
+			"webRel": "18-huangshi-trip/10-huangshi-10.webp",
+			"width": 1391
+		},
+		"18-huangshi-trip/11-huangshi-11.jpg": {
+			"height": 942,
+			"webRel": "18-huangshi-trip/11-huangshi-11.webp",
+			"width": 1600
+		},
+		"18-huangshi-trip/12-huangshi-12.jpg": {
+			"height": 942,
+			"webRel": "18-huangshi-trip/12-huangshi-12.webp",
+			"width": 1600
+		},
+		"18-huangshi-trip/14-huangshi-14.jpg": {
+			"height": 1600,
+			"webRel": "18-huangshi-trip/14-huangshi-14.webp",
+			"width": 526
+		},
+		"18-huangshi-trip/15-huangshi-15.jpg": {
+			"height": 1600,
+			"webRel": "18-huangshi-trip/15-huangshi-15.webp",
+			"width": 526
+		},
+		"18-huangshi-trip/16-huangshi-16.jpg": {
+			"height": 1600,
+			"webRel": "18-huangshi-trip/16-huangshi-16.webp",
+			"width": 889
+		},
+		"18-huangshi-trip/17-huangshi-17.jpg": {
+			"height": 1600,
+			"webRel": "18-huangshi-trip/17-huangshi-17.webp",
+			"width": 889
+		},
+		"18-huangshi-trip/18-huangshi-flashback-food.jpg": {
+			"height": 1192,
+			"webRel": "18-huangshi-trip/18-huangshi-flashback-food.webp",
+			"width": 1600
+		},
+		"19-desk-keyboard/01-keyboard-01.jpg": {
+			"height": 900,
+			"webRel": "19-desk-keyboard/01-keyboard-01.webp",
+			"width": 1600
+		},
+		"19-desk-keyboard/02-keyboard-02.jpg": {
+			"height": 900,
+			"webRel": "19-desk-keyboard/02-keyboard-02.webp",
+			"width": 1600
+		},
+		"19-desk-keyboard/03-keyboard-03.jpg": {
+			"height": 900,
+			"webRel": "19-desk-keyboard/03-keyboard-03.webp",
+			"width": 1600
+		},
+		"20-atheon-hyena/02-atheon-02.png": {
+			"height": 1600,
+			"webRel": "20-atheon-hyena/02-atheon-02.webp",
+			"width": 1600
+		},
+		"20-atheon-hyena/03-atheon-03.jpg": {
+			"height": 1600,
+			"webRel": "20-atheon-hyena/03-atheon-03.webp",
+			"width": 1600
+		},
+		"20-atheon-hyena/05-hyena-extra-01.png": {
+			"height": 1000,
+			"webRel": "20-atheon-hyena/05-hyena-extra-01.webp",
+			"width": 1600
+		},
+		"20-atheon-hyena/06-hyena-extra-02.png": {
+			"height": 1600,
+			"webRel": "20-atheon-hyena/06-hyena-extra-02.webp",
+			"width": 1311
+		},
+		"21-halloween-gym/01-pkmn-window.heic": {
+			"height": 1200,
+			"webRel": "21-halloween-gym/01-pkmn-window.webp",
+			"width": 1600
+		},
+		"21-halloween-gym/02-halloween-01.jpg": {
+			"height": 900,
+			"webRel": "21-halloween-gym/02-halloween-01.webp",
+			"width": 1600
+		},
+		"21-halloween-gym/03-halloween-02.jpg": {
+			"height": 1600,
+			"webRel": "21-halloween-gym/03-halloween-02.webp",
+			"width": 1200
+		},
+		"21-halloween-gym/04-gym-merch.jpg": {
+			"height": 1200,
+			"webRel": "21-halloween-gym/04-gym-merch.webp",
+			"width": 1600
+		},
+		"22-glance-mini-screen/01-glance-01.jpg": {
+			"height": 1600,
+			"webRel": "22-glance-mini-screen/01-glance-01.webp",
+			"width": 1200
+		},
+		"22-glance-mini-screen/02-glance-02.jpg": {
+			"height": 1600,
+			"webRel": "22-glance-mini-screen/02-glance-02.webp",
+			"width": 1200
+		},
+		"23-rachel-offer-bbq/01-rachel-bbq-01.jpg": {
+			"height": 1200,
+			"webRel": "23-rachel-offer-bbq/01-rachel-bbq-01.webp",
+			"width": 1600
+		},
+		"23-rachel-offer-bbq/02-rachel-bbq-02.jpg": {
+			"height": 1200,
+			"webRel": "23-rachel-offer-bbq/02-rachel-bbq-02.webp",
+			"width": 1600
+		},
+		"23-rachel-offer-bbq/03-rachel-bbq-03.jpg": {
+			"height": 1200,
+			"webRel": "23-rachel-offer-bbq/03-rachel-bbq-03.webp",
+			"width": 1600
+		},
+		"23-rachel-offer-bbq/04-rachel-bbq-04.jpg": {
+			"height": 1200,
+			"webRel": "23-rachel-offer-bbq/04-rachel-bbq-04.webp",
+			"width": 1600
+		},
+		"23-rachel-offer-bbq/05-rachel-bbq-05.jpg": {
+			"height": 1600,
+			"webRel": "23-rachel-offer-bbq/05-rachel-bbq-05.webp",
+			"width": 1200
+		},
+		"23-rachel-offer-bbq/06-rachel-bbq-06.jpg": {
+			"height": 1200,
+			"webRel": "23-rachel-offer-bbq/06-rachel-bbq-06.webp",
+			"width": 1600
+		},
+		"24-halu-bbq/01-bbq-voucher.png": {
+			"height": 1600,
+			"webRel": "24-halu-bbq/01-bbq-voucher.webp",
+			"width": 738
+		},
+		"24-halu-bbq/02-halu-bbq.jpg": {
+			"height": 1199,
+			"webRel": "24-halu-bbq/02-halu-bbq.webp",
+			"width": 1600
+		},
+		"25-autumn-maple/01-maple-01.jpg": {
+			"height": 1600,
+			"webRel": "25-autumn-maple/01-maple-01.webp",
+			"width": 1200
+		},
+		"25-autumn-maple/02-maple-02.jpg": {
+			"height": 1200,
+			"webRel": "25-autumn-maple/02-maple-02.webp",
+			"width": 1600
+		},
+		"25-autumn-maple/03-maple-03.jpg": {
+			"height": 1600,
+			"webRel": "25-autumn-maple/03-maple-03.webp",
+			"width": 1200
+		},
+		"25-autumn-maple/04-maple-04.jpg": {
+			"height": 1600,
+			"webRel": "25-autumn-maple/04-maple-04.webp",
+			"width": 1200
+		},
+		"26-lucario-winter/02-riolu-pull.jpg": {
+			"height": 1200,
+			"webRel": "26-lucario-winter/02-riolu-pull.webp",
+			"width": 1600
+		},
+		"26-lucario-winter/04-lucario-jacket-02.jpg": {
+			"height": 900,
+			"webRel": "26-lucario-winter/04-lucario-jacket-02.webp",
+			"width": 1600
+		},
+		"26-lucario-winter/05-riolu-01.jpg": {
+			"height": 1600,
+			"webRel": "26-lucario-winter/05-riolu-01.webp",
+			"width": 1200
+		},
+		"26-lucario-winter/06-riolu-02.jpg": {
+			"height": 1600,
+			"webRel": "26-lucario-winter/06-riolu-02.webp",
+			"width": 1200
+		},
+		"26-lucario-winter/07-riolu-03.jpg": {
+			"height": 1600,
+			"webRel": "26-lucario-winter/07-riolu-03.webp",
+			"width": 1200
+		},
+		"26-lucario-winter/08-riolu-04.jpg": {
+			"height": 1600,
+			"webRel": "26-lucario-winter/08-riolu-04.webp",
+			"width": 1200
+		},
+		"26-lucario-winter/09-riolu-05.jpg": {
+			"height": 1600,
+			"webRel": "26-lucario-winter/09-riolu-05.webp",
+			"width": 1200
+		},
+		"26-lucario-winter/10-dog-home-01.jpg": {
+			"height": 1600,
+			"webRel": "26-lucario-winter/10-dog-home-01.webp",
+			"width": 1200
+		},
+		"26-lucario-winter/11-dog-home-02.jpg": {
+			"height": 1600,
+			"webRel": "26-lucario-winter/11-dog-home-02.webp",
+			"width": 1600
+		},
+		"27-office-move/01-office-move-before.jpg": {
+			"height": 900,
+			"webRel": "27-office-move/01-office-move-before.webp",
+			"width": 1600
+		},
+		"27-office-move/02-office-move.jpg": {
+			"height": 1200,
+			"webRel": "27-office-move/02-office-move.webp",
+			"width": 1600
+		},
+		"28-endfield-cafe/01-endfield-cafe-01.jpg": {
+			"height": 900,
+			"webRel": "28-endfield-cafe/01-endfield-cafe-01.webp",
+			"width": 1600
+		},
+		"28-endfield-cafe/02-endfield-cafe-02.jpg": {
+			"height": 900,
+			"webRel": "28-endfield-cafe/02-endfield-cafe-02.webp",
+			"width": 1600
+		},
+		"29-friend-shop/01-friend-shop-01.jpg": {
+			"height": 1200,
+			"webRel": "29-friend-shop/01-friend-shop-01.webp",
+			"width": 1600
+		},
+		"29-friend-shop/02-friend-shop-02.jpg": {
+			"height": 1600,
+			"webRel": "29-friend-shop/02-friend-shop-02.webp",
+			"width": 1200
+		},
+		"30-fh6/01-fh6-tv.jpg": {
+			"height": 1200,
+			"webRel": "30-fh6/01-fh6-tv.webp",
+			"width": 1600
+		},
+		"30-fh6/02-fh6-01.png": {
+			"height": 900,
+			"webRel": "30-fh6/02-fh6-01.webp",
+			"width": 1600
+		},
+		"30-fh6/03-fh6-02.png": {
+			"height": 900,
+			"webRel": "30-fh6/03-fh6-02.webp",
+			"width": 1600
+		},
+		"31-liaotang-sign/01-liaotang-sign-01.jpg": {
+			"height": 1600,
+			"webRel": "31-liaotang-sign/01-liaotang-sign-01.webp",
+			"width": 1200
+		},
+		"31-liaotang-sign/02-liaotang-sign-02.jpg": {
+			"height": 1600,
+			"webRel": "31-liaotang-sign/02-liaotang-sign-02.webp",
+			"width": 1600
+		},
+		"32-tiger-bday/01-tiger-bday-01.jpg": {
+			"height": 1600,
+			"webRel": "32-tiger-bday/01-tiger-bday-01.webp",
+			"width": 1200
+		},
+		"32-tiger-bday/02-tiger-bday-02.png": {
+			"height": 1600,
+			"webRel": "32-tiger-bday/02-tiger-bday-02.webp",
+			"width": 1301
+		},
+		"34-maximize-self/02-maximize-self-02.png": {
+			"height": 900,
+			"webRel": "34-maximize-self/02-maximize-self-02.webp",
+			"width": 1600
+		},
+		"35-candy-apple/01-candy-apple-01.jpg": {
+			"height": 1600,
+			"webRel": "35-candy-apple/01-candy-apple-01.webp",
+			"width": 1200
+		},
+		"35-candy-apple/02-candy-apple-02.jpg": {
+			"height": 1200,
+			"webRel": "35-candy-apple/02-candy-apple-02.webp",
+			"width": 1600
+		},
+		"37-first-snow/01-snow-01.jpg": {
+			"height": 1187,
+			"webRel": "37-first-snow/01-snow-01.webp",
+			"width": 1600
+		},
+		"37-first-snow/02-snow-02.jpg": {
+			"height": 1165,
+			"webRel": "37-first-snow/02-snow-02.webp",
+			"width": 1600
+		},
+		"38-m4-mba/01-m4-mba.jpg": {
+			"height": 1327,
+			"webRel": "38-m4-mba/01-m4-mba.webp",
+			"width": 1600
+		},
+		"39-coffee-too-fine/01-coffee-too-fine.jpg": {
+			"height": 1600,
+			"webRel": "39-coffee-too-fine/01-coffee-too-fine.webp",
+			"width": 1200
+		},
+		"41-13-mini-return/01-13-mini-return.jpg": {
+			"height": 1327,
+			"webRel": "41-13-mini-return/01-13-mini-return.webp",
+			"width": 1600
+		},
+		"43-qixi-art/01-qixi-art.png": {
+			"height": 645,
+			"webRel": "43-qixi-art/01-qixi-art.webp",
+			"width": 1600
+		},
+		"44-kindle-eink/01-kindle-eink.jpg": {
+			"height": 1600,
+			"webRel": "44-kindle-eink/01-kindle-eink.webp",
+			"width": 1139
+		},
+		"45-barista-last-comm/01-barista-last-comm.png": {
+			"height": 1600,
+			"webRel": "45-barista-last-comm/01-barista-last-comm.webp",
+			"width": 1185
+		},
+		"48-mint-choc-tea/01-mint-choc-tea.jpg": {
+			"height": 1600,
+			"webRel": "48-mint-choc-tea/01-mint-choc-tea.webp",
+			"width": 1200
+		},
+		"49-yearly-playlist/01-yearly-playlist.jpg": {
+			"height": 1600,
+			"webRel": "49-yearly-playlist/01-yearly-playlist.webp",
+			"width": 798
+		},
+		"51-annual-comm-home/01-annual-comm-home.png": {
+			"height": 1597,
+			"webRel": "51-annual-comm-home/01-annual-comm-home.webp",
+			"width": 1600
+		},
+		"52-glass-pine/01-glass-pine.jpg": {
+			"height": 1600,
+			"webRel": "52-glass-pine/01-glass-pine.webp",
+			"width": 900
+		},
+		"06-chilichill-wuhan/09-chilichill-comm-color.jpg": {
+			"webRel": "06-chilichill-wuhan/09-chilichill-comm-color.webp",
+			"width": 1280,
+			"height": 889
+		},
+		"06-chilichill-wuhan/10-chilichill-comm-sketch.jpg": {
+			"webRel": "06-chilichill-wuhan/10-chilichill-comm-sketch.webp",
+			"width": 1280,
+			"height": 590
+		}
+	},
+	"posters": {
+		"06-chilichill-wuhan/05-chilichill-05.mp4": "06-chilichill-wuhan/05-chilichill-05.poster.webp",
+		"18-huangshi-trip/13-huangshi-13.mp4": "18-huangshi-trip/13-huangshi-13.poster.webp",
+		"19-desk-keyboard/04-keyboard-04.mp4": "19-desk-keyboard/04-keyboard-04.poster.webp",
+		"19-desk-keyboard/05-keyboard-05.mp4": "19-desk-keyboard/05-keyboard-05.poster.webp",
+		"20-atheon-hyena/01-atheon-01.mp4": "20-atheon-hyena/01-atheon-01.poster.webp",
+		"22-glance-mini-screen/03-glance-03.mp4": "22-glance-mini-screen/03-glance-03.poster.webp",
+		"26-lucario-winter/01-lucario-gloves.mp4": "26-lucario-winter/01-lucario-gloves.poster.webp"
+	},
+	"videos": {
+		"03-march-sakura/03-sakura-03.mp4": {
+			"duration": "0:03",
+			"durationSec": 3.072778,
+			"height": 1080,
+			"webRel": "03-march-sakura/03-sakura-03.mp4",
+			"width": 608
+		},
+		"03-march-sakura/04-sakura-04.mp4": {
+			"duration": "0:02",
+			"durationSec": 1.555737,
+			"height": 810,
+			"webRel": "03-march-sakura/04-sakura-04.mp4",
+			"width": 1080
+		},
+		"03-march-sakura/05-sakura-05.mp4": {
+			"duration": "0:02",
+			"durationSec": 2.368435,
+			"height": 1080,
+			"webRel": "03-march-sakura/05-sakura-05.mp4",
+			"width": 810
+		},
+		"04-polar-park/01-polar-01.mp4": {
+			"duration": "0:02",
+			"durationSec": 1.794667,
+			"height": 1080,
+			"webRel": "04-polar-park/01-polar-01.mp4",
+			"width": 810
+		},
+		"04-polar-park/02-polar-02.mp4": {
+			"duration": "0:03",
+			"durationSec": 3.064511,
+			"height": 810,
+			"webRel": "04-polar-park/02-polar-02.mp4",
+			"width": 1080
+		},
+		"04-polar-park/03-polar-03.mp4": {
+			"duration": "0:03",
+			"durationSec": 3.033267,
+			"height": 810,
+			"webRel": "04-polar-park/03-polar-03.mp4",
+			"width": 1080
+		},
+		"04-polar-park/04-polar-04.mp4": {
+			"duration": "0:03",
+			"durationSec": 3.044278,
+			"height": 810,
+			"webRel": "04-polar-park/04-polar-04.mp4",
+			"width": 1080
+		},
+		"05-luxedao-blue-jacket/01-luxedao-01.mp4": {
+			"duration": "0:03",
+			"durationSec": 3.045278,
+			"height": 810,
+			"webRel": "05-luxedao-blue-jacket/01-luxedao-01.mp4",
+			"width": 1080
+		},
+		"05-luxedao-blue-jacket/02-luxedao-02.mp4": {
+			"duration": "0:02",
+			"durationSec": 1.729789,
+			"height": 1080,
+			"webRel": "05-luxedao-blue-jacket/02-luxedao-02.mp4",
+			"width": 810
+		},
+		"05-luxedao-blue-jacket/03-luxedao-03.mp4": {
+			"duration": "0:03",
+			"durationSec": 2.820278,
+			"height": 810,
+			"webRel": "05-luxedao-blue-jacket/03-luxedao-03.mp4",
+			"width": 1080
+		},
+		"05-luxedao-blue-jacket/04-luxedao-04.mp4": {
+			"duration": "0:02",
+			"durationSec": 2.136236,
+			"height": 1080,
+			"webRel": "05-luxedao-blue-jacket/04-luxedao-04.mp4",
+			"width": 810
+		},
+		"05-luxedao-blue-jacket/05-luxedao-05.mp4": {
+			"duration": "0:02",
+			"durationSec": 1.816356,
+			"height": 1080,
+			"webRel": "05-luxedao-blue-jacket/05-luxedao-05.mp4",
+			"width": 810
+		},
+		"05-luxedao-blue-jacket/06-luxedao-06.mp4": {
+			"duration": "0:02",
+			"durationSec": 1.835889,
+			"height": 810,
+			"webRel": "05-luxedao-blue-jacket/06-luxedao-06.mp4",
+			"width": 1080
+		},
+		"06-chilichill-wuhan/02-chilichill-02.mp4": {
+			"duration": "0:02",
+			"durationSec": 1.891911,
+			"height": 1080,
+			"webRel": "06-chilichill-wuhan/02-chilichill-02.mp4",
+			"width": 810
+		},
+		"06-chilichill-wuhan/03-chilichill-03.mp4": {
+			"duration": "0:03",
+			"durationSec": 3.059711,
+			"height": 810,
+			"webRel": "06-chilichill-wuhan/03-chilichill-03.mp4",
+			"width": 1080
+		},
+		"06-chilichill-wuhan/04-chilichill-04.mp4": {
+			"duration": "0:03",
+			"durationSec": 3.061211,
+			"height": 810,
+			"webRel": "06-chilichill-wuhan/04-chilichill-04.mp4",
+			"width": 1080
+		},
+		"06-chilichill-wuhan/05-chilichill-05.mp4": {
+			"duration": "1:14",
+			"durationSec": 74.272708,
+			"height": 720,
+			"posterRel": "06-chilichill-wuhan/05-chilichill-05.poster.webp",
+			"webRel": "06-chilichill-wuhan/05-chilichill-05.mp4",
+			"width": 1280
+		},
+		"06-chilichill-wuhan/06-chilichill-06.mp4": {
+			"duration": "0:02",
+			"durationSec": 1.763111,
+			"height": 810,
+			"webRel": "06-chilichill-wuhan/06-chilichill-06.mp4",
+			"width": 1080
+		},
+		"06-chilichill-wuhan/07-chilichill-07.mp4": {
+			"duration": "0:02",
+			"durationSec": 2.183333,
+			"height": 608,
+			"webRel": "06-chilichill-wuhan/07-chilichill-07.mp4",
+			"width": 1080
+		},
+		"07-may-day/01-mayday-01.mp4": {
+			"duration": "0:02",
+			"durationSec": 2.013367,
+			"height": 810,
+			"webRel": "07-may-day/01-mayday-01.mp4",
+			"width": 1080
+		},
+		"07-may-day/02-mayday-02-crop.mp4": {
+			"duration": "0:02",
+			"durationSec": 2.4542,
+			"height": 1080,
+			"webRel": "07-may-day/02-mayday-02-crop.mp4",
+			"width": 622
+		},
+		"07-may-day/03-mayday-03.mp4": {
+			"duration": "0:02",
+			"durationSec": 1.637978,
+			"height": 1080,
+			"webRel": "07-may-day/03-mayday-03.mp4",
+			"width": 810
+		},
+		"07-may-day/04-mayday-04.mp4": {
+			"duration": "0:02",
+			"durationSec": 1.692011,
+			"height": 810,
+			"webRel": "07-may-day/04-mayday-04.mp4",
+			"width": 1080
+		},
+		"08-flashback-may-day/03-flashback-may-03.mp4": {
+			"duration": "0:02",
+			"durationSec": 2.259978,
+			"height": 810,
+			"webRel": "08-flashback-may-day/03-flashback-may-03.mp4",
+			"width": 1080
+		},
+		"10-coffee-gear/01-coffee-machine.mp4": {
+			"duration": "0:02",
+			"durationSec": 2.1779,
+			"height": 1080,
+			"webRel": "10-coffee-gear/01-coffee-machine.mp4",
+			"width": 810
+		},
+		"10-coffee-gear/04-coffee-cold-brew.mp4": {
+			"duration": "0:02",
+			"durationSec": 1.704467,
+			"height": 1080,
+			"webRel": "10-coffee-gear/04-coffee-cold-brew.mp4",
+			"width": 990
+		},
+		"10-coffee-gear/05-coffee-grinder.mp4": {
+			"duration": "0:03",
+			"durationSec": 3.027633,
+			"height": 1080,
+			"webRel": "10-coffee-gear/05-coffee-grinder.mp4",
+			"width": 592
+		},
+		"10-coffee-gear/06-coffee-gear-01.mp4": {
+			"duration": "0:03",
+			"durationSec": 3.057578,
+			"height": 1080,
+			"webRel": "10-coffee-gear/06-coffee-gear-01.mp4",
+			"width": 768
+		},
+		"10-coffee-gear/07-coffee-gear-02.mp4": {
+			"duration": "0:03",
+			"durationSec": 2.791711,
+			"height": 896,
+			"webRel": "10-coffee-gear/07-coffee-gear-02.mp4",
+			"width": 1080
+		},
+		"10-coffee-gear/08-coffee-gear-03.mp4": {
+			"duration": "0:03",
+			"durationSec": 2.658856,
+			"height": 1080,
+			"webRel": "10-coffee-gear/08-coffee-gear-03.mp4",
+			"width": 768
+		},
+		"10-coffee-gear/09-coffee-ice-maker.mp4": {
+			"duration": "0:03",
+			"durationSec": 2.908544,
+			"height": 1080,
+			"webRel": "10-coffee-gear/09-coffee-ice-maker.mp4",
+			"width": 768
+		},
+		"11-frank-kayu-summer/04-fk-summer-04.mp4": {
+			"duration": "0:03",
+			"durationSec": 2.968078,
+			"height": 1080,
+			"webRel": "11-frank-kayu-summer/04-fk-summer-04.mp4",
+			"width": 768
+		},
+		"11-frank-kayu-summer/05-fk-summer-05.mp4": {
+			"duration": "0:03",
+			"durationSec": 2.991178,
+			"height": 896,
+			"webRel": "11-frank-kayu-summer/05-fk-summer-05.mp4",
+			"width": 1080
+		},
+		"11-frank-kayu-summer/06-fk-summer-06.mp4": {
+			"duration": "0:03",
+			"durationSec": 2.889178,
+			"height": 896,
+			"webRel": "11-frank-kayu-summer/06-fk-summer-06.mp4",
+			"width": 1080
+		},
+		"12-desk-pokemon/01-desk-pkmn-01.mp4": {
+			"duration": "0:02",
+			"durationSec": 2.369178,
+			"height": 896,
+			"webRel": "12-desk-pokemon/01-desk-pkmn-01.mp4",
+			"width": 1080
+		},
+		"12-desk-pokemon/02-desk-pkmn-02.mp4": {
+			"duration": "0:03",
+			"durationSec": 2.853311,
+			"height": 896,
+			"webRel": "12-desk-pokemon/02-desk-pkmn-02.mp4",
+			"width": 1080
+		},
+		"12-desk-pokemon/03-desk-pkmn-03.mp4": {
+			"duration": "0:03",
+			"durationSec": 2.885256,
+			"height": 1080,
+			"webRel": "12-desk-pokemon/03-desk-pkmn-03.mp4",
+			"width": 768
+		},
+		"12-desk-pokemon/04-desk-pkmn-04.mp4": {
+			"duration": "0:02",
+			"durationSec": 1.532517,
+			"height": 1080,
+			"webRel": "12-desk-pokemon/04-desk-pkmn-04.mp4",
+			"width": 768
+		},
+		"13-rocom-world/02-rocom-02.mp4": {
+			"duration": "0:02",
+			"durationSec": 1.713011,
+			"height": 896,
+			"webRel": "13-rocom-world/02-rocom-02.mp4",
+			"width": 1080
+		},
+		"14-spots-midsummer/01-spots-01.mp4": {
+			"duration": "0:03",
+			"durationSec": 3.000878,
+			"height": 1080,
+			"webRel": "14-spots-midsummer/01-spots-01.mp4",
+			"width": 768
+		},
+		"14-spots-midsummer/02-spots-02.mp4": {
+			"duration": "0:03",
+			"durationSec": 2.881233,
+			"height": 1080,
+			"webRel": "14-spots-midsummer/02-spots-02.mp4",
+			"width": 768
+		},
+		"14-spots-midsummer/03-spots-03.mp4": {
+			"duration": "0:03",
+			"durationSec": 3.067922,
+			"height": 1080,
+			"webRel": "14-spots-midsummer/03-spots-03.mp4",
+			"width": 768
+		},
+		"14-spots-midsummer/04-spots-04.mp4": {
+			"duration": "0:03",
+			"durationSec": 3.035567,
+			"height": 1080,
+			"webRel": "14-spots-midsummer/04-spots-04.mp4",
+			"width": 768
+		},
+		"15-pokemon-summer/03-xiaobao-sum-03.mp4": {
+			"duration": "0:03",
+			"durationSec": 2.799989,
+			"height": 1080,
+			"webRel": "15-pokemon-summer/03-xiaobao-sum-03.mp4",
+			"width": 768
+		},
+		"15-pokemon-summer/04-xiaobao-sum-04-crop.mp4": {
+			"duration": "0:02",
+			"durationSec": 1.653022,
+			"height": 486,
+			"webRel": "15-pokemon-summer/04-xiaobao-sum-04-crop.mp4",
+			"width": 1080
+		},
+		"15-pokemon-summer/05-xiaobao-sum-05.mp4": {
+			"duration": "0:03",
+			"durationSec": 2.9265,
+			"height": 1080,
+			"webRel": "15-pokemon-summer/05-xiaobao-sum-05.mp4",
+			"width": 768
+		},
+		"15-pokemon-summer/06-xiaobao-sum-06.mp4": {
+			"duration": "0:03",
+			"durationSec": 2.848733,
+			"height": 1080,
+			"webRel": "15-pokemon-summer/06-xiaobao-sum-06.mp4",
+			"width": 768
+		},
+		"15-pokemon-summer/07-garmin-sleep-01.mp4": {
+			"duration": "0:03",
+			"durationSec": 3.052878,
+			"height": 1080,
+			"webRel": "15-pokemon-summer/07-garmin-sleep-01.mp4",
+			"width": 768
+		},
+		"18-huangshi-trip/13-huangshi-13.mp4": {
+			"duration": "0:09",
+			"durationSec": 8.664,
+			"height": 720,
+			"posterRel": "18-huangshi-trip/13-huangshi-13.poster.webp",
+			"webRel": "18-huangshi-trip/13-huangshi-13.mp4",
+			"width": 1280
+		},
+		"19-desk-keyboard/04-keyboard-04.mp4": {
+			"duration": "0:08",
+			"durationSec": 8.064,
+			"height": 1280,
+			"posterRel": "19-desk-keyboard/04-keyboard-04.poster.webp",
+			"webRel": "19-desk-keyboard/04-keyboard-04.mp4",
+			"width": 720
+		},
+		"19-desk-keyboard/05-keyboard-05.mp4": {
+			"duration": "0:12",
+			"durationSec": 11.862604,
+			"height": 1280,
+			"posterRel": "19-desk-keyboard/05-keyboard-05.poster.webp",
+			"webRel": "19-desk-keyboard/05-keyboard-05.mp4",
+			"width": 720
+		},
+		"20-atheon-hyena/01-atheon-01.mp4": {
+			"duration": "0:24",
+			"durationSec": 23.5,
+			"height": 720,
+			"posterRel": "20-atheon-hyena/01-atheon-01.poster.webp",
+			"webRel": "20-atheon-hyena/01-atheon-01.mp4",
+			"width": 1280
+		},
+		"21-halloween-gym/02-halloween-01.mp4": {
+			"duration": "0:02",
+			"durationSec": 2.295822,
+			"height": 608,
+			"webRel": "21-halloween-gym/02-halloween-01.mp4",
+			"width": 1080
+		},
+		"21-halloween-gym/03-halloween-02.mp4": {
+			"duration": "0:02",
+			"durationSec": 2.260044,
+			"height": 1080,
+			"webRel": "21-halloween-gym/03-halloween-02.mp4",
+			"width": 810
+		},
+		"22-glance-mini-screen/01-glance-01.mp4": {
+			"duration": "0:03",
+			"durationSec": 3.052833,
+			"height": 1080,
+			"webRel": "22-glance-mini-screen/01-glance-01.mp4",
+			"width": 810
+		},
+		"22-glance-mini-screen/03-glance-03.mp4": {
+			"duration": "0:53",
+			"durationSec": 53.243356,
+			"height": 1280,
+			"posterRel": "22-glance-mini-screen/03-glance-03.poster.webp",
+			"webRel": "22-glance-mini-screen/03-glance-03.mp4",
+			"width": 960
+		},
+		"25-autumn-maple/03-maple-03.mp4": {
+			"duration": "0:03",
+			"durationSec": 3.051489,
+			"height": 1080,
+			"webRel": "25-autumn-maple/03-maple-03.mp4",
+			"width": 810
+		},
+		"26-lucario-winter/01-lucario-gloves.mp4": {
+			"duration": "0:16",
+			"durationSec": 16.2005,
+			"height": 1280,
+			"posterRel": "26-lucario-winter/01-lucario-gloves.poster.webp",
+			"webRel": "26-lucario-winter/01-lucario-gloves.mp4",
+			"width": 720
+		},
+		"26-lucario-winter/11-dog-home-02.mp4": {
+			"duration": "0:03",
+			"durationSec": 3.088254,
+			"height": 1068,
+			"webRel": "26-lucario-winter/11-dog-home-02.mp4",
+			"width": 1068
+		},
+		"28-endfield-cafe/01-endfield-cafe-01.mp4": {
+			"duration": "0:03",
+			"durationSec": 3.059922,
+			"height": 608,
+			"webRel": "28-endfield-cafe/01-endfield-cafe-01.mp4",
+			"width": 1080
+		},
+		"28-endfield-cafe/02-endfield-cafe-02.mp4": {
+			"duration": "0:02",
+			"durationSec": 1.696978,
+			"height": 608,
+			"webRel": "28-endfield-cafe/02-endfield-cafe-02.mp4",
+			"width": 1080
+		},
+		"29-friend-shop/01-friend-shop-01.mp4": {
+			"duration": "0:03",
+			"durationSec": 3.053456,
+			"height": 810,
+			"webRel": "29-friend-shop/01-friend-shop-01.mp4",
+			"width": 1080
+		},
+		"29-friend-shop/02-friend-shop-02.mp4": {
+			"duration": "0:02",
+			"durationSec": 2.165789,
+			"height": 1080,
+			"webRel": "29-friend-shop/02-friend-shop-02.mp4",
+			"width": 810
+		},
+		"41-13-mini-return/01-13-mini-return.mp4": {
+			"duration": "0:03",
+			"durationSec": 2.858178,
+			"height": 896,
+			"webRel": "41-13-mini-return/01-13-mini-return.mp4",
+			"width": 1080
+		},
+		"44-kindle-eink/01-kindle-eink.mp4": {
+			"duration": "0:02",
+			"durationSec": 1.917167,
+			"height": 1080,
+			"webRel": "44-kindle-eink/01-kindle-eink.mp4",
+			"width": 768
+		}
+	}
+}

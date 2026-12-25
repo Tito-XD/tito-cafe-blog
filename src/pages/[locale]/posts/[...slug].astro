@@ -20,8 +20,11 @@ import {
 export async function getStaticPaths() {
 	const allPosts = await getPosts();
 	const nonDefaultSet = new Set<string>(NON_DEFAULT_LOCALES);
-	const translatedPosts = allPosts.filter((post) =>
-		nonDefaultSet.has(getPostLocale(post)),
+	// REWIND 2026 has a dedicated page, but still belongs in the article lists.
+	const translatedPosts = allPosts.filter(
+		(post) =>
+			nonDefaultSet.has(getPostLocale(post)) &&
+			getPostRouteSlug(post) !== 'REWIND-2026',
 	);
 
 	return Promise.all(

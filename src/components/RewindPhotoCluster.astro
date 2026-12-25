@@ -1,0 +1,1536 @@
+---
+import type {
+	ClusterLayoutMode,
+	ClusterMediaItem,
+	RewindLocale,
+} from '~/utils/rewind26PreviewData';
+
+interface Props {
+	id?: string;
+	anchorId?: string;
+	eyebrow?: string;
+	chapterHint?: string;
+	title?: string;
+	storyHtml?: string;
+	aspectRatio?: string;
+	layoutMode?: ClusterLayoutMode;
+	locale?: RewindLocale;
+	eager?: boolean;
+	items: ClusterMediaItem[];
+}
+
+const {
+	id = 'cluster',
+	anchorId,
+	eyebrow,
+	chapterHint,
+	title,
+	storyHtml,
+	aspectRatio = '4 / 3',
+	layoutMode,
+	locale = 'zh-cn',
+	eager = false,
+	items,
+} = Astro.props;
+
+const isSingle = items.length === 1;
+const resolvedMode: ClusterLayoutMode =
+	layoutMode ?? (isSingle ? 'single-landscape' : 'standard');
+const first = items[0];
+
+const COPY: Record<
+	RewindLocale,
+	{
+		carouselLabel: string;
+		liveAria: string;
+		videoAria: string;
+		muteAria: string;
+		prevAria: string;
+		nextAria: string;
+		dotsAria: string;
+		dotItem: (n: number, alt: string) => string;
+		hintLive: string;
+		hintVideo: string;
+		hintPhotoMulti: string;
+		hintPhotoSingle: string;
+	}
+> = {
+	'zh-cn': {
+		carouselLabel: '主题照片簇',
+		liveAria: '播放实况照片',
+		videoAria: '播放视频',
+		muteAria: '切换静音',
+		prevAria: '上一张',
+		nextAria: '下一张',
+		dotsAria: '选择照片',
+		dotItem: (n, alt) => `第 ${n} 张：${alt}`,
+		hintLive: '点按 LIVE 或长按播放实况',
+		hintVideo: '点击画面播放 · 滑走自动暂停',
+		hintPhotoMulti: '左右轻滑或点右侧露边翻看',
+		hintPhotoSingle: '',
+	},
+	'zh-tw': {
+		carouselLabel: '主題照片簇',
+		liveAria: '播放原況照片',
+		videoAria: '播放影片',
+		muteAria: '切換靜音',
+		prevAria: '上一張',
+		nextAria: '下一張',
+		dotsAria: '選擇照片',
+		dotItem: (n, alt) => `第 ${n} 張：${alt}`,
+		hintLive: '點按 LIVE 或長按播放原況',
+		hintVideo: '點擊畫面播放 · 滑走自動暫停',
+		hintPhotoMulti: '左右輕滑或點右側露邊翻看',
+		hintPhotoSingle: '',
+	},
+	en: {
+		carouselLabel: 'Photo cluster',
+		liveAria: 'Play Live Photo',
+		videoAria: 'Play video',
+		muteAria: 'Toggle mute',
+		prevAria: 'Previous photo',
+		nextAria: 'Next photo',
+		dotsAria: 'Choose photo',
+		dotItem: (n, alt) => `Slide ${n}: ${alt}`,
+		hintLive: 'Tap LIVE or press & hold to play',
+		hintVideo: 'Click to play · pauses when swiped away',
+		hintPhotoMulti: 'Swipe or click the peek edge to browse',
+		hintPhotoSingle: '',
+	},
+	ja: {
+		carouselLabel: '写真クラスター',
+		liveAria: 'Live Photoを再生',
+		videoAria: '動画を再生',
+		muteAria: 'ミュート切替',
+		prevAria: '前の写真',
+		nextAria: '次の写真',
+		dotsAria: '写真を選択',
+		dotItem: (n, alt) => `${n}枚目：${alt}`,
+		hintLive: 'LIVEをタップまたは長押しで再生',
+		hintVideo: 'タップして再生・スワイプで自動一時停止',
+		hintPhotoMulti: '左右にスワイプまたは右端をタップ',
+		hintPhotoSingle: '',
+	},
+};
+
+const t = COPY[locale];
+
+const kindLabel = (kind: ClusterMediaItem['kind']) => {
+	if (kind === 'live') return 'LIVE';
+	if (kind === 'video') return 'VIDEO';
+	return 'PHOTO';
+};
+
+const kindHint = (kind: ClusterMediaItem['kind']) => {
+	if (kind === 'live') return t.hintLive;
+	if (kind === 'video') return t.hintVideo;
+	return isSingle ? t.hintPhotoSingle : t.hintPhotoMulti;
+};
+
+const hasAnyItemCaption = items.some((it) => it.caption.trim().length > 0);
+const showMetaBar =
+	!isSingle ||
+	first?.kind === 'live' ||
+	first?.kind === 'video' ||
+	hasAnyItemCaption;
+const firstHasMeta =
+	first?.kind === 'live' ||
+	first?.kind === 'video' ||
+	Boolean(first?.caption?.trim());
+---
+
+<figure
+	class="rpc"
+	id={anchorId}
+	data-rpc
+	data-rpc-id={id}
+	data-layout={resolvedMode}
+	data-single={isSingle ? 'true' : 'false'}
+	style={`--rpc-aspect: ${aspectRatio};`}
+>
+	{
+		(eyebrow || chapterHint || title) && (
+			<div class="rpc-head">
+				<div class="rpc-head__titles">
+					{(eyebrow || chapterHint) && (
+						<span class="rpc-head__meta">
+							{eyebrow && <span class="rpc-eyebrow">{eyebrow}</span>}
+							{chapterHint && <span class="rpc-chapter">{chapterHint}</span>}
+						</span>
+					)}
+					{title && <h3 class="rpc-title">{title}</h3>}
+				</div>
+				{!isSingle && (
+					<span class="rpc-count" data-rpc-count aria-live="polite">
+						1 / {items.length}
+					</span>
+				)}
+			</div>
+		)
+	}
+
+	<div class="rpc-viewport">
+		<div
+			class="rpc-track"
+			data-rpc-track
+			role="region"
+			aria-roledescription={isSingle ? undefined : 'carousel'}
+			aria-label={title ?? t.carouselLabel}
+			tabindex={isSingle ? undefined : 0}
+		>
+			{
+				items.map((item, index) => (
+					<div
+						class="rpc-slide"
+						data-rpc-slide
+						data-index={index}
+						data-kind={item.kind}
+						data-caption={item.caption}
+						data-label={kindLabel(item.kind)}
+						data-hint={kindHint(item.kind)}
+						data-active={index === 0 ? 'true' : 'false'}
+						data-playing="false"
+						style={
+							!isSingle && item.ratio && item.aspectRatio
+								? `--slide-ratio: ${item.ratio}; --slide-ar: ${item.aspectRatio};`
+								: undefined
+						}
+					>
+						<div class="rpc-frame">
+							<img
+								class="rpc-still"
+								src={item.src}
+								alt={item.alt}
+								loading={eager && index <= 1 ? 'eager' : 'lazy'}
+								decoding="async"
+								draggable="false"
+								style={
+									item.objectPosition
+										? `object-position: ${item.objectPosition};`
+										: undefined
+								}
+							/>
+
+							{item.kind === 'live' && item.videoSrc && (
+								<>
+									<video
+										class="rpc-media rpc-media--live"
+										data-rpc-video
+										data-src={item.videoSrc}
+										muted
+										playsinline
+										preload="none"
+										aria-hidden="true"
+									/>
+									<button
+										type="button"
+										class="rpc-live-pill"
+										data-rpc-live-btn
+										aria-label={t.liveAria}
+									>
+										<svg
+											class="rpc-live-icon"
+											viewBox="0 0 20 20"
+											width="14"
+											height="14"
+											fill="none"
+											aria-hidden="true"
+										>
+											<circle
+												class="rpc-live-ring"
+												cx="10"
+												cy="10"
+												r="8"
+												stroke="currentColor"
+												stroke-width="1.4"
+												stroke-dasharray="2.1 2.1"
+											/>
+											<circle
+												cx="10"
+												cy="10"
+												r="4.7"
+												stroke="currentColor"
+												stroke-width="1.35"
+											/>
+											<circle cx="10" cy="10" r="1.9" fill="currentColor" />
+										</svg>
+										<span>LIVE</span>
+									</button>
+								</>
+							)}
+
+							{item.kind === 'video' && item.videoSrc && (
+								<>
+									<video
+										class="rpc-media rpc-media--video"
+										data-rpc-video
+										data-src={item.videoSrc}
+										playsinline
+										preload="none"
+									/>
+									<button
+										type="button"
+										class="rpc-video-play"
+										data-rpc-video-toggle
+										aria-label={t.videoAria}
+									>
+										<svg
+											class="rpc-play-glyph"
+											viewBox="0 0 20 20"
+											width="14"
+											height="14"
+											fill="currentColor"
+											aria-hidden="true"
+										>
+											<path d="M6.2 4.4a.8.8 0 0 1 1.22-.68l8.6 5.6a.8.8 0 0 1 0 1.36l-8.6 5.6A.8.8 0 0 1 6.2 15.6V4.4Z" />
+										</svg>
+										<svg
+											class="rpc-pause-glyph"
+											viewBox="0 0 20 20"
+											width="14"
+											height="14"
+											fill="currentColor"
+											aria-hidden="true"
+										>
+											<rect x="5" y="4" width="3.5" height="12" rx="1" />
+											<rect x="11.5" y="4" width="3.5" height="12" rx="1" />
+										</svg>
+										<span class="rpc-video-time" data-rpc-video-time>
+											{item.duration ?? 'VIDEO'}
+										</span>
+									</button>
+									<button
+										type="button"
+										class="rpc-mute-btn"
+										data-rpc-mute
+										data-muted="false"
+										aria-label={t.muteAria}
+										title={t.muteAria}
+									>
+										<svg
+											class="rpc-vol-on"
+											viewBox="0 0 20 20"
+											width="14"
+											height="14"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="1.6"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											aria-hidden="true"
+										>
+											<path d="M3.5 7.8h3l4-3.3v11l-4-3.3h-3a.8.8 0 0 1-.8-.8V8.6a.8.8 0 0 1 .8-.8Z" />
+											<path d="M13.6 7.4a3.6 3.6 0 0 1 0 5.2" />
+											<path d="M15.8 5.4a6.4 6.4 0 0 1 0 9.2" />
+										</svg>
+										<svg
+											class="rpc-vol-off"
+											viewBox="0 0 20 20"
+											width="14"
+											height="14"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="1.6"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											aria-hidden="true"
+										>
+											<path d="M3.5 7.8h3l4-3.3v11l-4-3.3h-3a.8.8 0 0 1-.8-.8V8.6a.8.8 0 0 1 .8-.8Z" />
+											<path d="m13.5 8 4 4m0-4-4 4" />
+										</svg>
+									</button>
+									<div class="rpc-progress" aria-hidden="true">
+										<div class="rpc-progress__bar" data-rpc-progress />
+									</div>
+								</>
+							)}
+
+							{!isSingle && (
+								<span class="rpc-frame-index" aria-hidden="true">
+									{String(index + 1).padStart(2, '0')}
+								</span>
+							)}
+						</div>
+					</div>
+				))
+			}
+		</div>
+
+		{
+			!isSingle && (
+				<>
+					<button
+						type="button"
+						class="rpc-arrow rpc-arrow--prev"
+						data-rpc-prev
+						aria-label={t.prevAria}
+						disabled
+					>
+						‹
+					</button>
+					<button
+						type="button"
+						class="rpc-arrow rpc-arrow--next"
+						data-rpc-next
+						aria-label={t.nextAria}
+					>
+						›
+					</button>
+				</>
+			)
+		}
+	</div>
+
+	{
+		(showMetaBar || storyHtml) && (
+			<figcaption class="rpc-caption-block">
+				{showMetaBar && (
+					<div
+						class="rpc-foot"
+						data-rpc-foot
+						data-has-meta={firstHasMeta ? 'true' : 'false'}
+					>
+						<div class="rpc-caption-wrap" data-rpc-meta>
+							<div class="rpc-caption-line">
+								<span
+									class="rpc-kind-tag"
+									data-rpc-kind-tag
+									data-kind={first?.kind}
+								>
+									{first ? kindLabel(first.kind) : 'PHOTO'}
+								</span>
+								{hasAnyItemCaption && (
+									<span class="rpc-caption" data-rpc-caption>
+										{first?.caption ?? ''}
+									</span>
+								)}
+								{!hasAnyItemCaption && (
+									<span class="rpc-hint" data-rpc-hint>
+										{first ? kindHint(first.kind) : ''}
+									</span>
+								)}
+							</div>
+							{hasAnyItemCaption && (
+								<span class="rpc-hint" data-rpc-hint>
+									{first ? kindHint(first.kind) : ''}
+								</span>
+							)}
+						</div>
+
+						{!isSingle && (
+							<div class="rpc-dots" role="tablist" aria-label={t.dotsAria}>
+								{items.map((item, index) => (
+									<button
+										type="button"
+										class="rpc-dot"
+										data-rpc-dot={index}
+										role="tab"
+										aria-selected={index === 0 ? 'true' : 'false'}
+										aria-label={t.dotItem(index + 1, item.alt)}
+									/>
+								))}
+							</div>
+						)}
+					</div>
+				)}
+
+				{storyHtml && <div class="rpc-story" set:html={storyHtml} />}
+			</figcaption>
+		)
+	}
+</figure>
+
+<script>
+	function setupRewindPhotoClusters() {
+		const win = window as Window & { __rewindClustersCleanup?: () => void };
+		win.__rewindClustersCleanup?.();
+
+		const clusters = Array.from(
+			document.querySelectorAll<HTMLElement>('[data-rpc]'),
+		);
+		if (clusters.length === 0) return;
+
+		const controller = new AbortController();
+		const { signal } = controller;
+		const prefersReduced = window.matchMedia(
+			'(prefers-reduced-motion: reduce)',
+		).matches;
+
+		const visMap = new WeakMap<
+			HTMLElement,
+			{
+				onEnter: () => void;
+				onLeave: () => void;
+				cleanup: () => void;
+			}
+		>();
+		const cleanupFns: Array<() => void> = [];
+		const io =
+			'IntersectionObserver' in window
+				? new IntersectionObserver(
+						(entries) => {
+							for (const entry of entries) {
+								const hooks = visMap.get(entry.target as HTMLElement);
+								if (!hooks) continue;
+								if (entry.isIntersecting && entry.intersectionRatio >= 0.45) {
+									hooks.onEnter();
+								} else if (!entry.isIntersecting) {
+									hooks.onLeave();
+								}
+							}
+						},
+						{ threshold: [0, 0.45] },
+					)
+				: null;
+
+		for (const root of clusters) {
+			const track = root.querySelector<HTMLElement>('[data-rpc-track]');
+			const slides = Array.from(
+				root.querySelectorAll<HTMLElement>('[data-rpc-slide]'),
+			);
+			const dots = Array.from(
+				root.querySelectorAll<HTMLButtonElement>('[data-rpc-dot]'),
+			);
+			const prevBtn = root.querySelector<HTMLButtonElement>('[data-rpc-prev]');
+			const nextBtn = root.querySelector<HTMLButtonElement>('[data-rpc-next]');
+			const countEl = root.querySelector<HTMLElement>('[data-rpc-count]');
+			const footEl = root.querySelector<HTMLElement>('[data-rpc-foot]');
+			const captionEl = root.querySelector<HTMLElement>('[data-rpc-caption]');
+			const kindTagEl = root.querySelector<HTMLElement>('[data-rpc-kind-tag]');
+			const hintEl = root.querySelector<HTMLElement>('[data-rpc-hint]');
+
+			if (!track || slides.length === 0) continue;
+
+			let activeIndex = 0;
+			let isVisible = false;
+			let lastAutoPlayedIdx = -1;
+			let autoPlayTimer = 0;
+
+			const cancelAutoPlay = () => {
+				if (autoPlayTimer) {
+					window.clearTimeout(autoPlayTimer);
+					autoPlayTimer = 0;
+				}
+			};
+
+			const ensureVideoLoaded = (video: HTMLVideoElement) => {
+				if (!video.src && video.dataset.src) {
+					video.src = video.dataset.src;
+					video.load();
+				}
+			};
+
+			const stopSlideMedia = (slide: HTMLElement) => {
+				const video = slide.querySelector<HTMLVideoElement>('[data-rpc-video]');
+				if (!video) return;
+				video.pause();
+				if (slide.dataset.kind === 'live') {
+					video.currentTime = 0;
+				}
+				slide.dataset.playing = 'false';
+			};
+
+			const playLiveSlide = (slide: HTMLElement) => {
+				const video = slide.querySelector<HTMLVideoElement>('[data-rpc-video]');
+				if (!video) return;
+				ensureVideoLoaded(video);
+				video.currentTime = 0;
+				slide.dataset.playing = 'true';
+				video.play().catch(() => {
+					slide.dataset.playing = 'false';
+				});
+			};
+
+			const scheduleActiveLivePlay = (delayMs = 180) => {
+				cancelAutoPlay();
+				if (prefersReduced || !isVisible) return;
+				const current = slides[activeIndex];
+				if (!current || current.dataset.kind !== 'live') return;
+				if (lastAutoPlayedIdx === activeIndex) return;
+				const targetIdx = activeIndex;
+				autoPlayTimer = window.setTimeout(() => {
+					autoPlayTimer = 0;
+					if (!isVisible || activeIndex !== targetIdx) return;
+					const slide = slides[targetIdx];
+					if (
+						slide &&
+						slide.dataset.kind === 'live' &&
+						slide.dataset.playing !== 'true'
+					) {
+						lastAutoPlayedIdx = targetIdx;
+						playLiveSlide(slide);
+					}
+				}, delayMs);
+			};
+
+			const hooks = {
+				onEnter: () => {
+					if (isVisible) return;
+					isVisible = true;
+					scheduleActiveLivePlay(160);
+				},
+				onLeave: () => {
+					isVisible = false;
+					lastAutoPlayedIdx = -1;
+					cancelAutoPlay();
+					for (const s of slides) {
+						if (s.dataset.playing === 'true') stopSlideMedia(s);
+					}
+				},
+				cleanup: () => {
+					cancelAutoPlay();
+				},
+			};
+			visMap.set(root, hooks);
+			cleanupFns.push(hooks.cleanup);
+			io?.observe(root);
+
+			const toggleVideoSlide = (slide: HTMLElement) => {
+				const video = slide.querySelector<HTMLVideoElement>('[data-rpc-video]');
+				if (!video) return;
+				ensureVideoLoaded(video);
+				if (video.paused || video.ended) {
+					if (video.ended) video.currentTime = 0;
+					slide.dataset.playing = 'true';
+					video.play().catch(() => {
+						slide.dataset.playing = 'false';
+					});
+				} else {
+					video.pause();
+					slide.dataset.playing = 'false';
+				}
+			};
+
+			const setActive = (nextIdx: number) => {
+				const clamped = Math.max(0, Math.min(slides.length - 1, nextIdx));
+				const changed = clamped !== activeIndex;
+				if (changed) {
+					cancelAutoPlay();
+					const prevSlide = slides[activeIndex];
+					if (prevSlide) stopSlideMedia(prevSlide);
+					lastAutoPlayedIdx = -1;
+				}
+				activeIndex = clamped;
+
+				slides.forEach((slide, i) => {
+					slide.dataset.active = i === activeIndex ? 'true' : 'false';
+				});
+				dots.forEach((dot, i) => {
+					dot.setAttribute('aria-selected', String(i === activeIndex));
+				});
+
+				if (prevBtn) prevBtn.disabled = activeIndex <= 0;
+				if (nextBtn) nextBtn.disabled = activeIndex >= slides.length - 1;
+				if (countEl) {
+					countEl.textContent = `${activeIndex + 1} / ${slides.length}`;
+				}
+
+				const current = slides[activeIndex];
+				if (current) {
+					const activeKind = current.dataset.kind ?? 'photo';
+					const activeCaption = (current.dataset.caption ?? '').trim();
+					if (footEl) {
+						footEl.dataset.hasMeta =
+							activeKind === 'live' ||
+							activeKind === 'video' ||
+							activeCaption.length > 0
+								? 'true'
+								: 'false';
+					}
+					if (captionEl) captionEl.textContent = activeCaption;
+					if (kindTagEl) {
+						kindTagEl.textContent = current.dataset.label ?? 'PHOTO';
+						kindTagEl.dataset.kind = activeKind;
+					}
+					if (hintEl) hintEl.textContent = current.dataset.hint ?? '';
+
+					if (changed && activeKind === 'live') {
+						scheduleActiveLivePlay(180);
+					}
+				}
+			};
+
+			const scrollToSlide = (targetIdx: number) => {
+				const clamped = Math.max(0, Math.min(slides.length - 1, targetIdx));
+				const target = slides[clamped];
+				if (!target) return;
+				const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+				const desiredLeft =
+					clamped === slides.length - 1 ? maxScroll : target.offsetLeft;
+				track.scrollTo({ left: desiredLeft, behavior: 'smooth' });
+			};
+
+			if (slides.length > 1) {
+				let scrollRaf = 0;
+				const syncFromScroll = () => {
+					scrollRaf = 0;
+					const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+					const left = track.scrollLeft;
+
+					if (maxScroll > 0 && maxScroll - left <= 18) {
+						setActive(slides.length - 1);
+						return;
+					}
+
+					let bestIdx = 0;
+					let bestDist = Number.POSITIVE_INFINITY;
+					for (let i = 0; i < slides.length; i++) {
+						const slide = slides[i];
+						if (!slide) continue;
+						const dist = Math.abs(slide.offsetLeft - left);
+						if (dist < bestDist) {
+							bestDist = dist;
+							bestIdx = i;
+						}
+					}
+					setActive(bestIdx);
+				};
+
+				track.addEventListener(
+					'scroll',
+					() => {
+						if (!scrollRaf) {
+							scrollRaf = window.requestAnimationFrame(syncFromScroll);
+						}
+					},
+					{ passive: true, signal },
+				);
+
+				prevBtn?.addEventListener(
+					'click',
+					() => scrollToSlide(activeIndex - 1),
+					{ signal },
+				);
+				nextBtn?.addEventListener(
+					'click',
+					() => scrollToSlide(activeIndex + 1),
+					{ signal },
+				);
+
+				dots.forEach((dot, i) => {
+					dot.addEventListener('click', () => scrollToSlide(i), { signal });
+				});
+
+				track.addEventListener(
+					'keydown',
+					(event) => {
+						if (event.key === 'ArrowRight') {
+							event.preventDefault();
+							scrollToSlide(activeIndex + 1);
+						} else if (event.key === 'ArrowLeft') {
+							event.preventDefault();
+							scrollToSlide(activeIndex - 1);
+						}
+					},
+					{ signal },
+				);
+			}
+
+			slides.forEach((slide, index) => {
+				const kind = slide.dataset.kind;
+				const video = slide.querySelector<HTMLVideoElement>('[data-rpc-video]');
+				const liveBtn = slide.querySelector<HTMLButtonElement>(
+					'[data-rpc-live-btn]',
+				);
+				const videoToggle = slide.querySelector<HTMLButtonElement>(
+					'[data-rpc-video-toggle]',
+				);
+				const muteBtn =
+					slide.querySelector<HTMLButtonElement>('[data-rpc-mute]');
+				const progressBar =
+					slide.querySelector<HTMLElement>('[data-rpc-progress]');
+
+				if (kind === 'live' && video) {
+					video.addEventListener(
+						'ended',
+						() => {
+							slide.dataset.playing = 'false';
+							video.currentTime = 0;
+						},
+						{ signal },
+					);
+
+					liveBtn?.addEventListener(
+						'click',
+						(event) => {
+							event.stopPropagation();
+							if (index !== activeIndex) {
+								scrollToSlide(index);
+								return;
+							}
+							if (slide.dataset.playing === 'true') {
+								stopSlideMedia(slide);
+							} else {
+								playLiveSlide(slide);
+							}
+						},
+						{ signal },
+					);
+
+					let holdTimer = 0;
+					let heldPlay = false;
+					let downX = 0;
+					let downY = 0;
+
+					const cancelHold = () => {
+						if (holdTimer) {
+							window.clearTimeout(holdTimer);
+							holdTimer = 0;
+						}
+						if (heldPlay) {
+							heldPlay = false;
+							stopSlideMedia(slide);
+						}
+					};
+
+					slide.addEventListener(
+						'pointerdown',
+						(event) => {
+							if (
+								event.pointerType === 'mouse' ||
+								index !== activeIndex ||
+								(event.target instanceof Element &&
+									event.target.closest('[data-rpc-live-btn]'))
+							) {
+								return;
+							}
+							downX = event.clientX;
+							downY = event.clientY;
+							holdTimer = window.setTimeout(() => {
+								holdTimer = 0;
+								heldPlay = true;
+								playLiveSlide(slide);
+							}, 180);
+						},
+						{ signal },
+					);
+
+					slide.addEventListener(
+						'pointermove',
+						(event) => {
+							if (!holdTimer) return;
+							if (
+								Math.abs(event.clientX - downX) > 10 ||
+								Math.abs(event.clientY - downY) > 10
+							) {
+								window.clearTimeout(holdTimer);
+								holdTimer = 0;
+							}
+						},
+						{ signal },
+					);
+
+					slide.addEventListener('pointerup', cancelHold, { signal });
+					slide.addEventListener('pointercancel', cancelHold, { signal });
+
+					slide.addEventListener(
+						'click',
+						(event) => {
+							if (
+								event.target instanceof Element &&
+								event.target.closest('[data-rpc-live-btn]')
+							) {
+								return;
+							}
+							if (index !== activeIndex) {
+								scrollToSlide(index);
+								return;
+							}
+							if (window.matchMedia('(hover: hover)').matches) {
+								if (slide.dataset.playing === 'true') {
+									stopSlideMedia(slide);
+								} else {
+									playLiveSlide(slide);
+								}
+							}
+						},
+						{ signal },
+					);
+				} else if (kind === 'video' && video) {
+					video.addEventListener(
+						'timeupdate',
+						() => {
+							if (!progressBar || !video.duration) return;
+							const pct = Math.min(
+								100,
+								(video.currentTime / video.duration) * 100,
+							);
+							progressBar.style.width = `${pct.toFixed(1)}%`;
+						},
+						{ signal },
+					);
+					video.addEventListener(
+						'ended',
+						() => {
+							slide.dataset.playing = 'false';
+							if (progressBar) progressBar.style.width = '0%';
+						},
+						{ signal },
+					);
+
+					videoToggle?.addEventListener(
+						'click',
+						(event) => {
+							event.stopPropagation();
+							if (index !== activeIndex) {
+								scrollToSlide(index);
+								return;
+							}
+							toggleVideoSlide(slide);
+						},
+						{ signal },
+					);
+
+					muteBtn?.addEventListener(
+						'click',
+						(event) => {
+							event.stopPropagation();
+							video.muted = !video.muted;
+							muteBtn.dataset.muted = String(video.muted);
+						},
+						{ signal },
+					);
+
+					slide.addEventListener(
+						'click',
+						(event) => {
+							if (
+								event.target instanceof Element &&
+								(event.target.closest('[data-rpc-video-toggle]') ||
+									event.target.closest('[data-rpc-mute]'))
+							) {
+								return;
+							}
+							if (index !== activeIndex) {
+								scrollToSlide(index);
+								return;
+							}
+							toggleVideoSlide(slide);
+						},
+						{ signal },
+					);
+				} else if (slides.length > 1) {
+					slide.addEventListener(
+						'click',
+						() => {
+							if (index !== activeIndex) {
+								scrollToSlide(index);
+							}
+						},
+						{ signal },
+					);
+				}
+			});
+
+			setActive(0);
+		}
+
+		win.__rewindClustersCleanup = () => {
+			io?.disconnect();
+			for (const fn of cleanupFns) fn();
+			controller.abort();
+		};
+	}
+
+	document.addEventListener('astro:page-load', setupRewindPhotoClusters);
+	document.addEventListener('astro:before-swap', () => {
+		(
+			window as Window & { __rewindClustersCleanup?: () => void }
+		).__rewindClustersCleanup?.();
+	});
+	setupRewindPhotoClusters();
+</script>
+
+<style>
+	.rpc {
+		margin: var(--gap-section) 0;
+		padding: 0;
+		scroll-margin-top: 5.25rem;
+		content-visibility: auto;
+		contain-intrinsic-size: auto 560px;
+	}
+
+	.rpc-head {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: var(--gap-component);
+		margin-bottom: var(--gap-component);
+	}
+
+	.rpc-head__titles {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-1);
+		min-width: 0;
+	}
+
+	.rpc-head__meta {
+		display: inline-flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--gap-atom) var(--gap-inline);
+	}
+
+	.rpc-eyebrow {
+		font-family: var(--font-ui);
+		font-size: 0.72rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-leather-ink);
+	}
+
+	.rpc-chapter {
+		font-family: var(--font-ui);
+		font-size: 0.72rem;
+		letter-spacing: 0.04em;
+		color: var(--color-muted);
+	}
+
+	.rpc-chapter::before {
+		content: '·';
+		margin-right: var(--gap-inline);
+		opacity: 0.6;
+	}
+
+	.rpc-title {
+		margin: 0;
+		font-size: 1.08rem;
+		font-weight: 540;
+		line-height: 1.35;
+		color: var(--color-text);
+	}
+
+	.rpc-count {
+		flex-shrink: 0;
+		font-family: var(--font-ui);
+		font-size: 0.78rem;
+		font-variant-numeric: tabular-nums;
+		color: var(--color-muted);
+	}
+
+	.rpc-viewport {
+		position: relative;
+	}
+
+	/* Snap-stop track: fixed row height where each slide hugs its natural aspect ratio (zero letterbox bars!) */
+	.rpc-track {
+		--rpc-row-h: clamp(16.5rem, 68vw, 22rem);
+		position: relative;
+		display: flex;
+		align-items: center;
+		gap: var(--gap-component);
+		overflow-x: auto;
+		overflow-y: hidden;
+		scroll-snap-type: x mandatory;
+		overscroll-behavior-x: contain;
+		scroll-behavior: smooth;
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: none;
+		border-radius: var(--radius-media);
+	}
+
+	.rpc[data-single='true'] .rpc-track {
+		overflow: visible;
+		scroll-snap-type: none;
+	}
+
+	.rpc-track::-webkit-scrollbar {
+		display: none;
+	}
+
+	.rpc-track:focus-visible {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 4px;
+	}
+
+	.rpc-slide {
+		position: relative;
+		flex: 0 0 auto;
+		width: min(86%, calc(var(--rpc-row-h) * var(--slide-ratio, 1.3333)));
+		scroll-snap-align: start;
+		scroll-snap-stop: always;
+		user-select: none;
+		-webkit-user-select: none;
+		-webkit-touch-callout: none;
+	}
+
+	.rpc[data-single='true'] .rpc-slide {
+		flex: 0 0 100%;
+		width: 100%;
+		max-width: 100%;
+	}
+
+	.rpc[data-layout='single-portrait'] .rpc-slide {
+		max-width: 26rem;
+	}
+
+	.rpc[data-layout='single-tall'] .rpc-slide {
+		max-width: 20rem;
+	}
+
+	.rpc[data-layout='single-square'] .rpc-slide {
+		max-width: 30rem;
+	}
+
+	.rpc-slide:last-child {
+		scroll-snap-align: end;
+	}
+
+	@media (min-width: 44rem) {
+		.rpc-track {
+			--rpc-row-h: clamp(21rem, 36vw, 26.5rem);
+		}
+
+		.rpc-slide {
+			width: min(84%, calc(var(--rpc-row-h) * var(--slide-ratio, 1.3333)));
+		}
+
+		.rpc[data-single='true'] .rpc-slide {
+			flex: 0 0 100%;
+			width: 100%;
+		}
+	}
+
+	.rpc-frame {
+		position: relative;
+		width: 100%;
+		aspect-ratio: var(--slide-ar, var(--rpc-aspect, 4 / 3));
+		overflow: hidden;
+		border-radius: var(--radius-media);
+		border: 1px solid var(--color-border);
+		background: var(--color-surface-2);
+		cursor: pointer;
+		transition:
+			opacity 240ms ease,
+			filter 240ms ease,
+			border-color var(--motion-gentle);
+	}
+
+	.rpc[data-single='true'] .rpc-slide[data-kind='photo'] .rpc-frame {
+		cursor: default;
+	}
+
+	.rpc-slide[data-active='false'] .rpc-frame {
+		opacity: 0.84;
+		filter: saturate(0.9);
+	}
+
+	.rpc-slide[data-active='true'] .rpc-frame {
+		opacity: 1;
+		filter: saturate(1);
+	}
+
+	.rpc-still,
+	.rpc-media {
+		position: absolute;
+		inset: 0;
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		margin: 0 !important;
+	}
+
+	.rpc-still {
+		transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.rpc-media {
+		opacity: 0;
+		pointer-events: none;
+		transition:
+			opacity 240ms ease,
+			transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.rpc-slide[data-kind='live'] .rpc-media {
+		transform: scale(1.01);
+	}
+
+	.rpc-slide[data-kind='live'][data-playing='true'] .rpc-still {
+		transform: scale(1.028);
+	}
+
+	.rpc-slide[data-kind='live'][data-playing='true'] .rpc-media {
+		opacity: 1;
+		transform: scale(1.028);
+	}
+
+	.rpc-slide[data-kind='video'][data-playing='true'] .rpc-media {
+		opacity: 1;
+	}
+
+	/* Live Photo pill */
+	.rpc-live-pill {
+		position: absolute;
+		top: var(--space-3);
+		left: var(--space-3);
+		z-index: 3;
+		display: inline-flex;
+		align-items: center;
+		gap: var(--gap-atom);
+		padding: var(--space-1) var(--space-2);
+		border: 1px solid rgb(255 255 255 / 0.28);
+		border-radius: var(--radius-chip);
+		background: rgb(24 22 19 / 0.56);
+		color: #faf7f0;
+		font-family: var(--font-ui);
+		font-size: 0.72rem;
+		font-weight: 550;
+		letter-spacing: 0.06em;
+		line-height: 1;
+		backdrop-filter: blur(8px);
+		-webkit-backdrop-filter: blur(8px);
+		cursor: pointer;
+		transition:
+			background-color var(--motion-gentle),
+			border-color var(--motion-gentle),
+			transform 160ms ease;
+	}
+
+	.rpc-live-pill:active {
+		transform: scale(0.96);
+	}
+
+	.rpc-slide[data-playing='true'] .rpc-live-pill {
+		background: color-mix(in srgb, var(--color-leather) 86%, #181613);
+		border-color: rgb(255 255 255 / 0.45);
+	}
+
+	.rpc-slide[data-playing='true'] .rpc-live-ring {
+		transform-origin: center;
+		animation: rpc-live-spin 2.4s linear infinite;
+	}
+
+	@keyframes rpc-live-spin {
+		to {
+			transform: rotate(360deg);
+		}
+	}
+
+	/* Video controls */
+	.rpc-video-play {
+		position: absolute;
+		bottom: var(--space-3);
+		left: var(--space-3);
+		z-index: 3;
+		display: inline-flex;
+		align-items: center;
+		gap: var(--gap-atom);
+		padding: var(--space-1) var(--space-3);
+		border: 1px solid rgb(255 255 255 / 0.28);
+		border-radius: var(--radius-chip);
+		background: rgb(24 22 19 / 0.62);
+		color: #faf7f0;
+		font-family: var(--font-ui);
+		font-size: 0.75rem;
+		font-variant-numeric: tabular-nums;
+		line-height: 1.2;
+		backdrop-filter: blur(8px);
+		-webkit-backdrop-filter: blur(8px);
+		cursor: pointer;
+		transition:
+			background-color var(--motion-gentle),
+			transform 160ms ease;
+	}
+
+	.rpc-video-play:active {
+		transform: scale(0.96);
+	}
+
+	.rpc-pause-glyph {
+		display: none;
+	}
+
+	.rpc-slide[data-playing='true'] .rpc-play-glyph {
+		display: none;
+	}
+
+	.rpc-slide[data-playing='true'] .rpc-pause-glyph {
+		display: block;
+	}
+
+	.rpc-mute-btn {
+		position: absolute;
+		bottom: var(--space-3);
+		right: var(--space-3);
+		z-index: 3;
+		display: grid;
+		place-items: center;
+		width: var(--space-8);
+		height: var(--space-8);
+		padding: 0;
+		border: 1px solid rgb(255 255 255 / 0.28);
+		border-radius: 999px;
+		background: rgb(24 22 19 / 0.62);
+		color: #faf7f0;
+		backdrop-filter: blur(8px);
+		-webkit-backdrop-filter: blur(8px);
+		cursor: pointer;
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity var(--motion-gentle);
+	}
+
+	.rpc-slide[data-playing='true'] .rpc-mute-btn {
+		opacity: 1;
+		pointer-events: auto;
+	}
+
+	.rpc-vol-off {
+		display: none;
+	}
+
+	.rpc-mute-btn[data-muted='true'] .rpc-vol-on {
+		display: none;
+	}
+
+	.rpc-mute-btn[data-muted='true'] .rpc-vol-off {
+		display: block;
+	}
+
+	.rpc-progress {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 3;
+		height: 3px;
+		background: rgb(255 255 255 / 0.18);
+		opacity: 0;
+		transition: opacity var(--motion-gentle);
+	}
+
+	.rpc-slide[data-playing='true'] .rpc-progress {
+		opacity: 1;
+	}
+
+	.rpc-progress__bar {
+		width: 0%;
+		height: 100%;
+		background: var(--color-leather);
+		transition: width 120ms linear;
+	}
+
+	.rpc-frame-index {
+		position: absolute;
+		top: var(--space-3);
+		right: var(--space-3);
+		z-index: 2;
+		padding: 2px var(--space-2);
+		border-radius: var(--radius-chip);
+		background: rgb(24 22 19 / 0.46);
+		color: rgb(250 247 240 / 0.9);
+		font-family: var(--font-ui);
+		font-size: 0.7rem;
+		font-variant-numeric: tabular-nums;
+		line-height: 1.3;
+		backdrop-filter: blur(6px);
+		-webkit-backdrop-filter: blur(6px);
+		pointer-events: none;
+	}
+
+	/* Desktop floating prev/next arrows */
+	.rpc-arrow {
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		z-index: 4;
+		display: none;
+		place-items: center;
+		width: var(--space-8);
+		height: var(--space-8);
+		padding: 0;
+		border: 1px solid var(--color-border);
+		border-radius: 999px;
+		background: color-mix(in srgb, var(--color-surface) 90%, transparent);
+		color: var(--color-text);
+		font-family: var(--font-ui);
+		font-size: 1.2rem;
+		line-height: 1;
+		box-shadow: 0 4px 14px -4px rgba(var(--color-shadow-rgb), 0.22);
+		backdrop-filter: blur(6px);
+		-webkit-backdrop-filter: blur(6px);
+		cursor: pointer;
+		transition:
+			opacity var(--motion-gentle),
+			border-color var(--motion-gentle),
+			transform 160ms ease;
+	}
+
+	.rpc-arrow--prev {
+		left: var(--space-3);
+	}
+
+	.rpc-arrow--next {
+		right: var(--space-3);
+	}
+
+	.rpc-arrow:disabled {
+		opacity: 0 !important;
+		pointer-events: none;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.rpc-arrow {
+			display: grid;
+			opacity: 0;
+		}
+
+		.rpc-viewport:hover .rpc-arrow:not(:disabled),
+		.rpc-viewport:focus-within .rpc-arrow:not(:disabled) {
+			opacity: 0.94;
+		}
+
+		.rpc-arrow:hover:not(:disabled) {
+			border-color: var(--color-leather);
+			transform: translateY(-50%) scale(1.06);
+		}
+	}
+
+	/* Caption wrapper + footer status + cluster narrative */
+	.rpc-caption-block {
+		display: flex;
+		flex-direction: column;
+		gap: var(--gap-component);
+		margin-top: var(--gap-component);
+	}
+
+	.rpc-foot {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: center;
+		gap: var(--gap-inline) var(--gap-group);
+		min-height: 1.35rem;
+	}
+
+	.rpc-foot[data-has-meta='false'] .rpc-caption-wrap {
+		visibility: hidden;
+		height: 0;
+		overflow: hidden;
+	}
+
+	.rpc-foot[data-has-meta='false'] {
+		min-height: 0;
+	}
+
+	.rpc-caption-wrap {
+		display: flex;
+		flex-direction: column;
+		gap: var(--gap-atom);
+		min-width: 0;
+	}
+
+	.rpc-caption-line {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: var(--gap-atom) var(--gap-inline);
+	}
+
+	.rpc-kind-tag {
+		flex-shrink: 0;
+		padding: 1px var(--space-2);
+		border: 1px solid var(--color-border);
+		border-radius: 3px;
+		font-family: var(--font-ui);
+		font-size: 0.68rem;
+		font-weight: 550;
+		letter-spacing: 0.06em;
+		line-height: 1.45;
+		color: var(--color-muted);
+	}
+
+	.rpc-kind-tag[data-kind='live'] {
+		border-color: var(--color-leather);
+		color: var(--color-leather-ink);
+	}
+
+	.rpc-kind-tag[data-kind='video'] {
+		border-color: var(--color-accent);
+		color: var(--color-accent);
+	}
+
+	.rpc-caption {
+		font-size: 0.88rem;
+		line-height: 1.5;
+		color: var(--color-text);
+	}
+
+	.rpc-hint {
+		font-family: var(--font-ui);
+		font-size: 0.74rem;
+		line-height: 1.4;
+		color: var(--color-muted);
+	}
+
+	.rpc-dots {
+		display: inline-flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		align-items: center;
+		gap: var(--space-1);
+		max-width: 11rem;
+		padding-top: var(--space-1);
+	}
+
+	.rpc-dot {
+		width: 6px;
+		height: 6px;
+		padding: 0;
+		border: 0;
+		border-radius: 999px;
+		background: var(--color-border);
+		cursor: pointer;
+		transition:
+			width 220ms cubic-bezier(0.22, 1, 0.36, 1),
+			background-color var(--motion-gentle);
+	}
+
+	.rpc-dot[aria-selected='true'] {
+		width: 16px;
+		background: var(--color-leather);
+	}
+
+	.rpc-story {
+		padding-left: var(--space-3);
+		border-left: 2px solid color-mix(in srgb, var(--color-border) 88%, var(--color-leather) 12%);
+		font-size: 0.96rem;
+		line-height: 1.84;
+		color: color-mix(in srgb, var(--color-text) 90%, var(--color-muted) 10%);
+	}
+
+	.rpc-story :global(p) {
+		margin: 0;
+	}
+
+	.rpc-story :global(p + p) {
+		margin-top: var(--gap-component);
+	}
+
+	.rpc-story :global(a) {
+		color: var(--color-accent);
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.2em;
+	}
+
+	.rpc-story :global(a:hover) {
+		color: var(--color-leather-ink);
+	}
+
+	.rpc-story :global(del) {
+		opacity: 0.65;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.rpc-track {
+			scroll-behavior: auto;
+		}
+
+		.rpc-slide[data-playing='true'] .rpc-live-ring {
+			animation: none;
+		}
+	}
+</style>

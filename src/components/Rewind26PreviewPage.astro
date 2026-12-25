@@ -1,0 +1,595 @@
+---
+import Comments from '~/components/Comments.astro';
+import RewindChapterDivider from '~/components/RewindChapterDivider.astro';
+import RewindFilmstrip, {
+	type FilmFrame,
+} from '~/components/RewindFilmstrip.astro';
+import RewindPhotoCluster from '~/components/RewindPhotoCluster.astro';
+import { getMessages } from '~/i18n/messages';
+import ScaffoldLayout from '~/layouts/ScaffoldLayout.astro';
+import {
+	type RewindLocale,
+	loadRewind26Preview,
+} from '~/utils/rewind26PreviewData';
+import { articlePath, filmPath, variants } from '~/utils/rewind26Routes';
+
+interface Props {
+	preview?: boolean;
+	locale?: RewindLocale;
+}
+
+const { locale = 'zh-cn', preview = true } = Astro.props;
+const bundle = loadRewind26Preview(locale, preview);
+const t = getMessages(locale);
+
+const demoFrames: [FilmFrame, FilmFrame, FilmFrame] = [
+	{
+		frameNo: '1',
+		code: '13',
+		src: '/rewind-demo/frame-01-desk.webp',
+		alt:
+			locale === 'en'
+				? '01 · Desk & Munchlax'
+				: locale === 'ja'
+					? '01・デスクとゴンベ'
+					: '01 · 工位与小卡比兽',
+		focusX: 0.5,
+		focusY: 0.44,
+		framedX: 0.12,
+		framedY: 0.0,
+		framedOriginX: 0.5,
+		framedOriginY: 0.08,
+		framedZoom: 1.36,
+		weight: 2,
+	},
+	{
+		frameNo: '2',
+		code: '13',
+		src: '/rewind-demo/frame-02-duo.webp',
+		alt:
+			locale === 'en'
+				? '02 · Duo Selfie & Riolu'
+				: locale === 'ja'
+					? '02・ツーショットとリオル'
+					: '02 · 双人自拍与利欧路',
+		focusX: 0.5,
+		focusY: 0.34,
+		framedX: 0.5,
+		framedY: 0.2,
+		framedOriginX: 0.5,
+		framedOriginY: 0.25,
+		framedZoom: 1,
+		weight: 3,
+	},
+	{
+		frameNo: '3',
+		code: '13',
+		src: '/rewind-demo/frame-03-snow.webp',
+		alt:
+			locale === 'en'
+				? '03 · First Winter Snow (by あておん)'
+				: locale === 'ja'
+					? '03・初冬の雪（by あておん）'
+					: '03 · 入冬的雪地（by あておん）',
+		focusX: 0.5,
+		focusY: 0.22,
+		framedX: 0.5,
+		framedY: 0.0,
+		framedOriginX: 0.5,
+		framedOriginY: 0.06,
+		framedZoom: 1.32,
+		weight: 2,
+	},
+];
+
+const UI_COPY: Record<
+	RewindLocale,
+	{
+		dateLabel: string;
+		replayLabel: string;
+		skipLabel: string;
+		epilogueSignoff: string;
+		todoTitle: string;
+		missingText: string;
+	}
+> = {
+	'zh-cn': {
+		dateLabel: '2026.12',
+		replayLabel: '重播',
+		skipLabel: '跳过开场',
+		epilogueSignoff: '—— 以上，我的 2026。',
+		todoTitle: '发布前待办清单（来自 manifest · 仅本地预览可见）',
+		missingText: '未检测到本地 REWIND 2026 素材目录。',
+	},
+	'zh-tw': {
+		dateLabel: '2026.12',
+		replayLabel: '重播',
+		skipLabel: '跳過開場',
+		epilogueSignoff: '—— 以上，我的 2026。',
+		todoTitle: '發布前待辦清單（來自 manifest · 僅本地預覽可見）',
+		missingText: '未偵測到 REWIND 2026 素材資料。',
+	},
+	en: {
+		dateLabel: '2026.12',
+		replayLabel: 'Replay',
+		skipLabel: 'Skip intro',
+		epilogueSignoff: '— And that was my 2026.',
+		todoTitle: 'Pre-publish checklist (from manifest · local preview only)',
+		missingText: 'Local REWIND 2026 media folder not found.',
+	},
+	ja: {
+		dateLabel: '2026.12',
+		replayLabel: '再生',
+		skipLabel: 'スキップ',
+		epilogueSignoff: '—— 以上、僕の 2026 年でした。',
+		todoTitle: '公開前チェックリスト（manifest より・ローカル限定表示）',
+		missingText: 'ローカルの REWIND 2026 素材フォルダが見つかりません。',
+	},
+};
+
+const copy = UI_COPY[locale];
+const alternatePaths = preview
+	? {
+			'zh-cn': '/rewind-demo',
+			'zh-tw': '/zh-tw/rewind-demo',
+			en: '/en/rewind-demo',
+			ja: '/ja/rewind-demo',
+		}
+	: variants(articlePath);
+const ogImage = '/rewind-demo/og-rewind-2026.png';
+---
+
+<ScaffoldLayout
+	title={preview ? bundle.pageTitle : bundle.windowTitle}
+	description={bundle.windowTitle}
+	socialImage={ogImage}
+	locale={locale}
+	canonicalPath={preview ? undefined : articlePath(locale)}
+	alternatePaths={alternatePaths}
+	noindex={preview}
+>
+	<RewindFilmstrip
+		windowTitle={bundle.windowTitle}
+		replayLabel={copy.replayLabel}
+		skipLabel={copy.skipLabel}
+		showCaption={false}
+		frames={demoFrames}
+	>
+		<article class="rw-article">
+			<header class="rw-header">
+				<h1 class="rw-title">{bundle.heroHeading}</h1>
+				<p class="rw-meta">
+					<time datetime="2026-12">{copy.dateLabel}</time> ·{' '}
+					<span>{t.post.minutes(bundle.readingMinutes)}</span>
+				</p>
+			</header>
+
+			{
+				!bundle.available ? (
+					<p class="rw-missing">{copy.missingText}</p>
+				) : (
+					<div class="rw-body">
+						<div class="rw-prose">
+							{bundle.beforeMountSections.map((sec, idx) => (
+								<section class="rw-section" id={sec.id}>
+									{sec.heading && <h2>{sec.heading}</h2>}
+									<div class="rw-section-body" set:html={sec.html} />
+
+									{idx === 1 && (
+										<RewindChapterDivider
+											src={demoFrames[0].src}
+											alt={demoFrames[0].alt}
+										/>
+									)}
+									{idx === 3 && (
+										<RewindChapterDivider
+											src={demoFrames[1].src}
+											alt={demoFrames[1].alt}
+										/>
+									)}
+								</section>
+							))}
+						</div>
+
+						<RewindChapterDivider
+							src={demoFrames[2].src}
+							alt={demoFrames[2].alt}
+						/>
+
+						<section class="rw-clusters-wrap" id="photo-rewind">
+							<div class="rw-clusters-list">
+								{bundle.clusters.map((cluster, idx) => (
+									<div class="rw-cluster-item">
+										<RewindPhotoCluster
+											id={cluster.id}
+											anchorId={cluster.anchorId}
+											eyebrow={cluster.eyebrow}
+											chapterHint={cluster.chapterHint}
+											title={cluster.title}
+											storyHtml={cluster.storyHtml}
+											aspectRatio={cluster.aspectRatio}
+											layoutMode={cluster.layoutMode}
+											locale={locale}
+											eager={idx === 0}
+											items={cluster.items}
+										/>
+									</div>
+								))}
+							</div>
+						</section>
+
+						{bundle.afterMountSections.length > 0 && (
+							<div class="rw-prose rw-epilogue">
+								{bundle.afterMountSections.map((sec) => (
+									<section class="rw-section" id={sec.id}>
+										{sec.heading && <h2>{sec.heading}</h2>}
+										<div class="rw-section-body" set:html={sec.html} />
+									</section>
+								))}
+							</div>
+						)}
+
+						{bundle.roleQuestion && (
+							<a
+								id="role"
+								class="rw-role"
+								href={filmPath(locale)}
+								data-astro-reload
+							>
+								<svg viewBox="0 0 20 22" fill="currentColor" aria-hidden="true">
+									<path d="M2 1 19 11 2 21 5 11Z" />
+									<path d="M2 1 19 11H5Z" fill="#bad7fc" />
+								</svg>
+								<span>{bundle.roleQuestion}</span>
+							</a>
+						)}
+
+						<p class="rw-end">{copy.epilogueSignoff}</p>
+
+						<div class="post-comments" id="comments" tabindex="-1">
+							<Comments locale={locale} />
+						</div>
+
+						{preview && import.meta.env.DEV && bundle.publishingTodos.length > 0 && (
+							<details class="rw-todos">
+								<summary>{copy.todoTitle}</summary>
+								<ul>
+									{bundle.publishingTodos.map((todo) => (
+										<li>
+											<code>{todo.clusterId}</code> — {todo.task}
+										</li>
+									))}
+								</ul>
+							</details>
+						)}
+					</div>
+				)
+			}
+		</article>
+	</RewindFilmstrip>
+</ScaffoldLayout>
+
+<script>
+	const CF_PLAYLIST_API = 'https://rewind26-counter.tito-xd.workers.dev/playlist';
+	const CF_STORAGE_KEY = 'rewind26_playlist_voted';
+
+	function formatCounterCopy(
+		locale: string,
+		count: number,
+		voted: boolean,
+	): string {
+		if (locale === 'en') {
+			return voted
+				? ` (Counted! ${count} waiting for Dec 26~)`
+				: ` (${count} waiting)`;
+		}
+		if (locale === 'ja') {
+			return voted
+				? `（カウント済み！${count} 人が 12/26 を待機中〜）`
+				: `（現在 ${count} 人が待機中）`;
+		}
+		if (locale === 'zh-tw') {
+			return voted
+				? `（已記下！已有 ${count} 人想看網易雲年終，12/26 見～）`
+				: `（已有 ${count} 人想看）`;
+		}
+		return voted
+			? `（已记下！已有 ${count} 人想看网易云年终，12/26 见～）`
+			: `（已有 ${count} 人想看）`;
+	}
+
+	function setupPlaylistCounter() {
+		const btn = document.querySelector<HTMLButtonElement>(
+			'[data-cf-playlist-btn]',
+		);
+		const status = document.querySelector<HTMLElement>(
+			'[data-cf-playlist-status]',
+		);
+		if (!btn || !status || btn.dataset.bound === 'true') return;
+		btn.dataset.bound = 'true';
+
+		const locale = btn.dataset.locale ?? 'zh-cn';
+		let voted = false;
+		try {
+			voted = window.localStorage.getItem(CF_STORAGE_KEY) === '1';
+		} catch {}
+		if (voted) btn.dataset.voted = 'true';
+
+		fetch(CF_PLAYLIST_API, { method: 'GET' })
+			.then((r) => (r.ok ? r.json() : null))
+			.then((data: { count?: number } | null) => {
+				const count = Number(data?.count ?? 0);
+				if (count > 0) {
+					status.textContent = formatCounterCopy(locale, count, voted);
+				}
+			})
+			.catch(() => {});
+
+		btn.addEventListener('click', async () => {
+			if (btn.disabled) return;
+			btn.disabled = true;
+			try {
+				const method = voted ? 'GET' : 'POST';
+				const res = await fetch(CF_PLAYLIST_API, { method });
+				if (res.ok) {
+					const data = (await res.json()) as { count?: number };
+					const count = Number(data.count ?? 1);
+					voted = true;
+					btn.dataset.voted = 'true';
+					try {
+						window.localStorage.setItem(CF_STORAGE_KEY, '1');
+					} catch {}
+					status.textContent = formatCounterCopy(locale, count, true);
+				}
+			} catch {
+				// Ignore transient network errors
+			} finally {
+				btn.disabled = false;
+			}
+		});
+	}
+
+	document.addEventListener('astro:page-load', setupPlaylistCounter);
+	setupPlaylistCounter();
+</script>
+
+
+<style>
+	.rw-header {
+		padding-bottom: var(--gap-component);
+		border-bottom: 2px solid var(--color-text);
+	}
+
+	.rw-title {
+		margin: 0;
+		font-size: clamp(2rem, 5.4vw, 2.75rem);
+		line-height: 1.24;
+		font-weight: 520;
+	}
+
+	.rw-meta {
+		margin: var(--space-2) 0 0;
+		font-family: var(--font-ui);
+		font-size: 0.85rem;
+		color: var(--color-muted);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.rw-missing {
+		margin: var(--gap-section) 0;
+		color: var(--color-muted);
+	}
+
+	.rw-prose {
+		margin-top: var(--gap-block);
+		font-size: 1.06rem;
+		line-height: 1.92;
+	}
+
+	.rw-section + .rw-section {
+		margin-top: var(--gap-section);
+	}
+
+	.rw-prose h2 {
+		margin: 0 0 var(--gap-component);
+		font-size: 1.38rem;
+		font-weight: 520;
+		line-height: 1.35;
+	}
+
+	.rw-section-body :global(p) {
+		margin: var(--gap-component) 0;
+	}
+
+	.rw-section-body :global(blockquote) {
+		margin: var(--gap-group) 0;
+		padding: var(--space-2) var(--space-4);
+		border-left: 2px solid var(--color-leather);
+		background: color-mix(in srgb, var(--color-surface-2) 72%, transparent);
+		border-radius: 0 var(--radius-card) var(--radius-card) 0;
+		font-size: 0.96rem;
+		color: var(--color-muted);
+	}
+
+	.rw-section-body :global(blockquote p) {
+		margin: 0;
+	}
+
+	.rw-section-body :global(a) {
+		color: var(--color-accent);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	.rw-section-body :global(del) {
+		opacity: 0.65;
+	}
+
+	.rw-section-body :global(.rw-comments-cta) {
+		font-family: var(--font-ui);
+		font-size: 0.9em;
+		color: var(--color-accent);
+		text-decoration: underline;
+		text-decoration-style: dashed;
+		text-underline-offset: 0.22em;
+	}
+
+	.rw-clusters-wrap {
+		margin-top: var(--gap-section);
+	}
+
+	.rw-cluster-item + .rw-cluster-item {
+		padding-top: var(--gap-component);
+		border-top: 1px dashed
+			color-mix(in srgb, var(--color-border) 75%, transparent);
+	}
+
+	.rw-epilogue {
+		margin-top: var(--gap-section);
+		padding-top: var(--gap-block);
+		border-top: 2px solid var(--color-text);
+	}
+
+	.rw-role {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: var(--gap-component);
+		width: fit-content;
+		max-width: 100%;
+		min-height: 3.5rem;
+		margin: var(--gap-section) auto var(--gap-block);
+		padding: 0.9rem clamp(1.1rem, 5vw, 2rem);
+		overflow: hidden;
+		border-radius: var(--radius-button);
+		background-color: #244f88;
+		background-image: var(--paper-grain),
+			linear-gradient(160deg, #3164a6, #1c406f);
+		box-shadow: inset 0 1px 0 #ffffff40, 0 5px 14px -6px #17385f66;
+		color: #fffdf8;
+		font: 520 clamp(1rem, 2.8vw, 1.15rem) / 1.45 var(--font-ui);
+		text-align: center;
+		text-wrap: balance;
+		text-decoration: none;
+		scroll-margin-top: 32svh;
+	}
+
+	.rw-role svg {
+		width: 1em;
+		flex: none;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.rw-role {
+			transition: transform var(--motion-lift);
+		}
+
+		.rw-role:is(:hover, :focus-visible) {
+			transform: translateY(-2px);
+		}
+
+		.rw-role:active {
+			transform: scale(0.98);
+		}
+
+		.rw-role::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			pointer-events: none;
+			background: linear-gradient(
+				112deg,
+				transparent 28%,
+				#deedff21 42%,
+				#fffdf85c 50%,
+				#e0efff12 55%,
+				transparent 70%
+			);
+			animation: rw-glint 5.4s ease-in-out infinite;
+		}
+	}
+
+	@keyframes rw-glint {
+		0% { transform: translateX(-80%); }
+		24%, 100% { transform: translateX(80%); }
+	}
+
+	.rw-end {
+		margin: var(--gap-group) 0 var(--gap-group);
+		text-align: center;
+		color: var(--color-muted);
+	}
+
+	.post-comments {
+		margin-top: var(--gap-section);
+		padding-top: var(--gap-block);
+		border-top: 1px solid var(--color-border);
+		scroll-margin-top: 5rem;
+	}
+
+	.rw-todos {
+		margin-top: var(--gap-section);
+		padding: var(--space-3) var(--space-4);
+		border: 1px dashed var(--color-border);
+		border-radius: var(--radius-card);
+		background: color-mix(in srgb, var(--color-surface-2) 60%, transparent);
+		font-family: var(--font-ui);
+		font-size: 0.82rem;
+		line-height: 1.65;
+		color: var(--color-muted);
+	}
+
+	.rw-todos summary {
+		cursor: pointer;
+		color: var(--color-text);
+		font-weight: 520;
+	}
+
+	.rw-todos ul {
+		margin: var(--space-2) 0 0;
+		padding-left: 1.2rem;
+	}
+
+	.rw-todos li + li {
+		margin-top: var(--space-1);
+	}
+
+	.rw-todos code {
+		padding: 1px var(--space-1);
+		border-radius: 3px;
+		background: var(--color-surface);
+		color: var(--color-leather-ink);
+		font-size: 0.78rem;
+	}
+
+	:global(.rw-cf-counter-link) {
+		display: inline;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		font: inherit;
+		color: var(--color-accent);
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.2em;
+		cursor: pointer;
+		transition: color var(--motion-gentle);
+	}
+
+	:global(.rw-cf-counter-link:hover) {
+		color: var(--color-leather-ink);
+	}
+
+	:global(.rw-cf-counter-link[data-voted='true']) {
+		color: var(--color-leather-ink);
+		text-decoration-style: dotted;
+	}
+
+	:global(.rw-cf-counter-status) {
+		font-family: var(--font-ui);
+		font-size: 0.82rem;
+		color: var(--color-muted);
+		font-variant-numeric: tabular-nums;
+	}
+</style>

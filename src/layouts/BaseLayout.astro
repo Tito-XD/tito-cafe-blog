@@ -36,6 +36,7 @@ export interface Props {
 	title?: string;
 	description?: string;
 	socialImage?: string;
+	canonicalPath?: string;
 	noindex?: boolean;
 	locale?: Locale;
 	alternatePaths?: Partial<Record<Locale, string>>;
@@ -62,6 +63,9 @@ const {
 	bodyClass,
 } = Astro.props;
 const locale = Astro.props.locale ?? getLocaleFromPath(Astro.url.pathname);
+const canonicalURL = Astro.props.canonicalPath
+	? new URL(Astro.props.canonicalPath, Astro.site ?? Astro.url).href
+	: Astro.url.href;
 const localeMeta = LOCALE_META[locale];
 const t = getMessages(locale);
 const defaultOgPath =
@@ -166,7 +170,7 @@ const fontFaceStyles = `
 <html lang={localeMeta.htmlLang} data-locale={locale} class:list={rootClass}>
 	<head>
 		<meta charset="utf-8" />
-		<link rel="canonical" href={Astro.url.href} />
+		<link rel="canonical" href={canonicalURL} />
 		<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 		<meta http-equiv="x-ua-compatible" content="ie=edge" />
 		<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ebe5d8" />
@@ -237,7 +241,7 @@ const fontFaceStyles = `
 				<link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
 			))
 		}
-		<meta property="og:url" content={Astro.url.href} />
+		<meta property="og:url" content={canonicalURL} />
 		<meta property="og:title" content={title} />
 		<meta property="og:type" content="website" />
 		<meta property="og:locale" content={localeMeta.ogLocale} />
@@ -258,7 +262,7 @@ const fontFaceStyles = `
 		}
 		<meta property="og:site_name" content={t.site.title} />
 		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:url" content={Astro.url.href} />
+		<meta name="twitter:url" content={canonicalURL} />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={socialImg} />

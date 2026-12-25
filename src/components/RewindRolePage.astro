@@ -1,0 +1,735 @@
+---
+import { Icon } from 'astro-icon/components';
+import HeaderBrand from '~/components/HeaderBrand.astro';
+import type { Locale } from '~/i18n/config';
+import { filmText } from '~/i18n/rewindFilm';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { REWIND26_R2_BASE } from '~/utils/rewind26PreviewData';
+import { articlePath, filmPath, variants } from '~/utils/rewind26Routes';
+
+interface Props {
+	locale: Locale;
+}
+const { locale } = Astro.props;
+const t = filmText[locale];
+const back = articlePath(locale);
+const track = `${REWIND26_R2_BASE}/film/role-v21-9475c8c8.mp3`;
+---
+
+<BaseLayout
+	title={`REWIND 2026 · ${t.title}`}
+	description={t.question}
+	locale={locale}
+	canonicalPath={filmPath(locale)}
+	alternatePaths={variants(filmPath)}
+	socialImage="/rewind-demo/og-rewind-2026.png"
+	bodyClass="role-page"
+>
+	<main data-rewind-film data-locale={locale} data-pagefind-ignore="all">
+		<section id="stage" class="cover" aria-label={t.title}>
+			<svg id="memory-under" aria-hidden="true" style="display:none"></svg>
+			<canvas id="flight-layer" aria-hidden="true" hidden></canvas>
+			<svg id="film" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-label={t.title} role="img" preserveAspectRatio="xMidYMid meet"></svg>
+			<header>
+				<HeaderBrand locale={locale} />
+				<a class="back" href={back+'#role'} data-astro-reload>
+					<Icon name="ri:arrow-left-line" aria-hidden="true" />{t.back}
+				</a>
+			</header>
+			<button id="start" type="button" aria-label={t.play} disabled>
+				<svg viewBox="0 0 96 104" aria-hidden="true">
+					<path d="M10 3 94 52 10 101 14 52Z" fill="#224d84"/>
+					<path d="M10 3 94 52 14 52Z" fill="#507fbb"/>
+					<path d="M14 52 94 52 37 68 10 101Z" fill="#3268a7"/>
+					<path d="M10 3 47 46 94 52Z" fill="#80a8d7"/>
+					<path d="M10 3 14 52 47 46Z" fill="#3e6eaa"/>
+					<path d="M14 52 47 46 94 52Z" fill="#acc8e4"/>
+					<path d="M14 52 94 52 17 54Z" fill="#1a3d72"/>
+				</svg>
+			</button>
+			<audio id="music" preload="metadata" src={track}></audio>
+			<div id="captions" hidden><div id="caption-pair"><div id="caption-zh"></div><div id="caption-translation"></div></div></div>
+			<div id="bar" role="group" aria-label={t.progress}>
+				<button type="button" id="toggle" aria-label={t.play}>
+					<Icon name="ri:play-fill" class="play" aria-hidden="true" />
+					<Icon name="ri:pause-fill" class="pause" aria-hidden="true" />
+				</button>
+				<span id="clock"><span id="now">00:00</span><span id="total"> / 03:21</span></span>
+				<input type="range" id="seek" min="0" max="200.75" value="0" step="0.01" aria-label={t.progress}/>
+				<button id="sound" type="button" aria-label={t.mute}>
+					<Icon name="ri:volume-up-line" class="audible" aria-hidden="true" />
+					<Icon name="ri:volume-mute-line" class="silent" aria-hidden="true" />
+				</button>
+				<button id="expand" type="button" aria-label={t.full}>
+					<Icon name="ri:fullscreen-line" class="enter" aria-hidden="true" />
+					<Icon name="ri:fullscreen-exit-line" class="exit" aria-hidden="true" />
+				</button>
+			</div>
+			<button type="button" id="play-error" hidden>{t.failed}</button>
+			<button type="button" id="again"><Icon name="ri:restart-line" aria-hidden="true" />{t.replay}</button>
+		</section>
+		<section id="after" hidden aria-label={t.comment}>
+			<div class="after-inner">
+				<a href={back+'#comments'} data-astro-reload title={t.comment} aria-label={t.question + ' ' + t.comment}>
+					<Icon name="ri:chat-3-line" aria-hidden="true"/>
+					<span>{t.question}</span>
+					<Icon name="ri:arrow-right-up-line" aria-hidden="true"/>
+				</a>
+				<div class="heart-home"></div>
+			</div>
+		</section>
+		<div class="heart-group">
+			<button type="button" id="heart" aria-label={t.heart} aria-pressed="false" aria-haspopup="dialog" aria-describedby="heart-count">
+				<svg viewBox="0 0 32 30" aria-hidden="true">
+					<path d="m16 27-13-13-1-6 4-5 6-1 4 4 4-4 6 1 4 5-1 6Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="1.4"/>
+					<path d="M2 8 6 3 12 2 16 6 16 14Z" fill="#85b2e3"/>
+					<path d="M16 6 20 2 26 3 30 8 16 14Z" fill="#4d81c1"/>
+					<path d="M2 8 16 14 16 27 3 14Z" fill="#4276b5"/>
+					<path d="M16 27 16 14 30 8Z" fill="#163965" opacity=".38"/>
+				</svg>
+				<span id="heart-count" aria-live="polite"></span>
+			</button>
+			<span id="heart-status" role="status"></span>
+		</div>
+		<dialog aria-labelledby="sign-title" aria-describedby="private">
+			<form>
+				<button type="button" class="close" aria-label={t.close} autofocus><Icon name="ri:close-line" aria-hidden="true"/></button>
+				<h2 id="sign-title">{t.sign}</h2>
+				<p id="private">{t.private}</p>
+				<div class="sign-line">
+					<input type="text" name="visitor" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder={t.label} aria-label={t.label} maxlength="64" />
+					<button class="sign" type="submit">{t.submit}</button>
+				</div>
+				<p role="alert"></p>
+			</form>
+		</dialog>
+	</main>
+</BaseLayout>
+
+<script>
+	import { mountRewind } from '~/scripts/rewind26/player';
+
+	let dispose: (() => void) | undefined;
+	function setup() {
+		const page = document.querySelector<HTMLElement>('[data-rewind-film]');
+		if (!page || dispose) return;
+		dispose = mountRewind(page);
+	}
+	document.addEventListener('astro:page-load', setup);
+	document.addEventListener('astro:before-swap', () => {
+		dispose?.();
+		dispose = undefined;
+	});
+	setup();
+</script>
+
+<style>
+	:global(.role-page)::before {
+		display: none;
+	}
+	:global(html:has(.role-page)) {
+		scroll-behavior: auto;
+	}
+	main {
+		position: relative;
+		--film-blue: #295b9e;
+		--film-paper: #ebe5d8;
+		--ink: #24211d;
+		--edge: clamp(1.3rem, 4.5vw, 4.5rem);
+		--bar-inset: max(1rem, env(safe-area-inset-bottom));
+		--return-bg: #faf7f0;
+		color: var(--ink);
+		background: var(--film-paper);
+		font: 400 1rem/1.55 var(--font-ui);
+		color-scheme: light;
+		isolation: isolate;
+	}
+	main [hidden] {
+		display: none !important;
+	}
+	#stage {
+		width: 100%;
+		height: 100vh;
+		height: 100dvh;
+		position: relative;
+		isolation: isolate;
+		overflow: hidden;
+		background: var(--film-paper);
+	}
+	#stage::after {
+		content: '';
+		pointer-events: none;
+		position: absolute;
+		inset: 0;
+		background: var(--paper-grain);
+		opacity: 0.72;
+	}
+	#stage.cover {
+		background-color: var(--return-bg);
+	}
+	header {
+		position: absolute;
+		z-index: 3;
+		top: max(env(safe-area-inset-top), clamp(1.4rem, 4vh, 3.25rem));
+		left: max(var(--edge), env(safe-area-inset-left));
+		right: max(var(--edge), env(safe-area-inset-right));
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		pointer-events: none;
+		--color-text: var(--ink);
+		--color-accent: var(--film-blue);
+	}
+	header :global(a) {
+		pointer-events: auto;
+	}
+	.back,
+	#again {
+		display: inline-flex;
+		gap: 0.5em;
+		align-items: center;
+		justify-content: center;
+		font-size: 0.96rem;
+		min-height: 44px;
+		text-decoration: none;
+		color: var(--film-blue);
+	}
+	.back:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.3em;
+	}
+	.back :global(svg),
+	#again :global(svg),
+	#after :global(svg) {
+		width: 1.18em;
+		height: 1.18em;
+	}
+	#stage:not(.cover) header {
+		transition: opacity 0.24s;
+	}
+	#stage:not(.cover, .light-frame) header :global(a) {
+		color: #fff;
+		filter: drop-shadow(0 1px 3px #102d5370);
+	}
+	#stage:not(.cover, .light-frame) header::before {
+		position: absolute;
+		content: '';
+		z-index: -1;
+		left: calc(-1 * max(var(--edge), env(safe-area-inset-left)));
+		width: 100vw;
+		top: -5rem;
+		bottom: -2.4rem;
+		background: linear-gradient(to bottom, #142a43aa 50%, transparent);
+	}
+	#stage.sleep header,
+	#stage.sleep #bar {
+		opacity: 0;
+		pointer-events: none;
+	}
+	#stage.sleep header :global(a) {
+		pointer-events: none;
+	}
+	#stage.sleep #film {
+		cursor: none;
+	}
+	main.ended #stage header::before {
+		display: none;
+	}
+	main.ended #stage header :global(a) {
+		color: var(--ink);
+		filter: none;
+	}
+	main.ended #stage header .back {
+		color: var(--film-blue);
+	}
+	main button {
+		cursor: pointer;
+		font: inherit;
+		border: 0;
+		padding: 0;
+		background: none;
+		touch-action: manipulation;
+	}
+	main :is(a, button, input):focus-visible {
+		outline: 2px solid #3876c8;
+		outline-offset: 4px;
+	}
+	#start {
+		--size: clamp(8rem, 20vmin, 12.5rem);
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		width: var(--size);
+		height: var(--size);
+		transform: translate(-50%, -50%);
+		border-radius: 50%;
+		color: var(--film-blue);
+		background: linear-gradient(144deg, #fffef9, #f5f0e6);
+		border: 1px solid #fffdf9;
+		box-shadow:
+			inset 0 1px 1px white,
+			0 2px 1px #baa78855,
+			0 12px 28px -8px #806d4b40,
+			0 26px 52px -20px #88775530;
+		display: grid;
+		place-items: center;
+		transition:
+			box-shadow 0.36s,
+			transform 0.36s;
+	}
+	#start svg {
+		width: 48%;
+		height: 52%;
+		margin-left: 6%;
+		filter: drop-shadow(0 4px 2px #142f551f);
+		transition: transform 0.38s cubic-bezier(0.23, 0.8, 0.25, 1.2);
+	}
+	#start::after {
+		content: '';
+		position: absolute;
+		border: 1px solid #a795731f;
+		inset: 0.38rem;
+		border-radius: inherit;
+	}
+	#start:disabled {
+		cursor: wait;
+	}
+	@media (hover: hover) {
+		#start:hover {
+			transform: translate(-50%, calc(-50% - 3px));
+			box-shadow:
+				inset 0 1px 1px white,
+				0 2px 1px #baa78855,
+				0 15px 34px -8px #806d4b47,
+				0 32px 60px -20px #88775535;
+		}
+		#start:hover svg {
+			transform: translateX(4%) scale(1.08) rotate(-3deg);
+		}
+	}
+	#start:active {
+		transform: translate(-50%, -50%) scale(0.95);
+	}
+	#stage:not(.cover) #start,
+	#stage.cover #bar,
+	main.ended #bar,
+	main:not(.ended) #again,
+	main.started:not(.ended) .heart-group {
+		display: none;
+	}
+	#film,
+	#memory-under,
+	#flight-layer {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		pointer-events: none;
+		user-select: none;
+	}
+	#stage:not(.cover) #film {
+		pointer-events: auto;
+		cursor: pointer;
+		touch-action: manipulation;
+	}
+	#stage.cover #film {
+		visibility: hidden;
+	}
+	main.ended #stage #film {
+		/* Keep the top of the credits window clear as the comments link enters. */
+		transform: translateY(2.5%);
+		cursor: default;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		main.ended #stage #film {
+			transition: transform 0.34s ease-out;
+		}
+	}
+	#bar {
+		position: absolute;
+		z-index: 1;
+		left: 50%;
+		transform: translateX(-50%);
+		bottom: var(--bar-inset);
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.1rem 0.68rem;
+		width: min(680px, calc(100% - 2rem));
+		border-radius: 2rem;
+		color: #fffdf6;
+		background: #192432ee;
+		box-shadow: 0 3px 18px #15223820;
+		transition: opacity 0.24s;
+	}
+	#bar button {
+		flex: none;
+		width: 2.65rem;
+		height: 2.75rem;
+		display: grid;
+		place-items: center;
+		color: inherit;
+		border-radius: 50%;
+	}
+	#bar button:hover {
+		color: #add9f8;
+	}
+	#bar :global(svg) {
+		height: 1.3rem;
+		width: 1.3rem;
+	}
+	#stage.playing :global(.play),
+	#stage:not(.playing) :global(.pause),
+	#stage.muted :global(.audible),
+	#stage:not(.muted) :global(.silent),
+	#stage.full :global(.enter),
+	#stage:not(.full) :global(.exit) {
+		display: none;
+	}
+	#clock {
+		font:
+			12px ui-monospace,
+			monospace;
+		white-space: nowrap;
+	}
+	#seek {
+		flex: 1;
+		min-width: 0;
+		height: 42px;
+		margin: 0 0.5rem;
+		cursor: pointer;
+		appearance: none;
+		-webkit-appearance: none;
+		background: linear-gradient(to right, #f4f6f9 var(--position, 0%), #ffffff40 0)
+			no-repeat 50% 50%/100% 3px;
+	}
+	#seek::-webkit-slider-thumb {
+		appearance: none;
+		-webkit-appearance: none;
+		height: 12px;
+		width: 12px;
+		border-radius: 50%;
+		background: white;
+	}
+	#seek::-moz-range-thumb {
+		height: 12px;
+		width: 12px;
+		border: 0;
+		border-radius: 50%;
+		background: white;
+	}
+	#play-error,
+	#again {
+		position: absolute;
+		left: 50%;
+		bottom: var(--bar-inset);
+		transform: translateX(-50%);
+		white-space: nowrap;
+		z-index: 2;
+	}
+	#play-error {
+		bottom: 40%;
+		color: white;
+		background: #1c3655;
+		padding: 0.7rem 1rem;
+		border-radius: 0.55rem;
+	}
+	#stage #again {
+		font-size: 0.94rem;
+	}
+	#after {
+		position: relative;
+		background: var(--return-bg) var(--paper-grain);
+		border-top: 1px solid #d9ceba;
+	}
+	.after-inner {
+		width: min(40rem, 100%);
+		margin-inline: auto;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.2rem;
+		min-height: clamp(106px, 15dvh, 156px);
+		padding: 1rem 1.4rem max(1rem, env(safe-area-inset-bottom));
+	}
+	#after a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.44em;
+		min-height: 44px;
+		color: var(--film-blue);
+		text-decoration: none;
+		text-wrap: balance;
+		font: 500 clamp(1rem, 2.35vw, 1.3rem)/1.58 var(--font-menu);
+	}
+	#after a span {
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.26em;
+		text-decoration-color: #295b9e88;
+	}
+	#after a :global(svg) {
+		flex: none;
+	}
+	#after a :global(svg:last-child) {
+		margin-left: -0.32em;
+	}
+	#after a:hover span {
+		text-decoration-color: currentColor;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		#after a :global(svg:last-child) {
+			transition: transform 0.24s ease-out;
+		}
+		#after a:hover :global(svg:last-child) {
+			transform: translate(2px, -2px);
+		}
+	}
+	@media (max-width: 365px) {
+		.after-inner {
+			gap: 0.65rem;
+			padding-inline: 1rem;
+		}
+		#after a :global(svg:first-child) {
+			display: none;
+		}
+	}
+	.heart-group {
+		display: flex;
+		align-items: center;
+		position: relative;
+		flex: none;
+	}
+	main > .heart-group {
+		position: absolute;
+		bottom: max(1.25rem, env(safe-area-inset-bottom));
+		right: max(var(--edge), env(safe-area-inset-right));
+	}
+	#heart {
+		display: flex;
+		align-items: center;
+		gap: 0.46rem;
+		justify-content: center;
+		min-height: 48px;
+		min-width: 54px;
+		color: var(--film-blue);
+		font: 500 1.08rem/1 var(--font-ui);
+	}
+	#heart svg {
+		width: 1.6rem;
+		transition: transform 0.24s;
+	}
+	#heart:hover svg {
+		transform: scale(1.1);
+	}
+	#heart[aria-pressed='true'] svg {
+		animation: thump 0.5s ease-out;
+		filter: drop-shadow(0 3px 4px #295b9e50);
+	}
+	@keyframes thump {
+		0% {
+			transform: scale(0.82);
+		}
+		44% {
+			transform: scale(1.27);
+		}
+		76% {
+			transform: scale(0.95);
+		}
+	}
+	#heart-status:not(:empty) {
+		position: absolute;
+		bottom: calc(100% + 0.2rem);
+		right: 0;
+		border-radius: 0.56rem;
+		background: #183861;
+		color: white;
+		font-size: 0.83rem;
+		padding: 0.5rem 0.8rem;
+		white-space: nowrap;
+	}
+	dialog {
+		position: fixed;
+		inset: 0;
+		margin: auto;
+		max-width: min(calc(100% - 2.5rem), 24rem);
+		width: 100%;
+		border: 1px solid #fffdf5;
+		border-radius: 1rem;
+		padding: 0;
+		background: var(--return-bg) var(--paper-grain);
+		color: var(--ink);
+		box-shadow: 0 20px 80px #0a213544;
+	}
+	dialog::backdrop {
+		background: rgba(28, 33, 47, 0.38);
+	}
+	form {
+		padding: 2rem 1.5rem 1.6rem;
+	}
+	form h2 {
+		font: 520 1.45rem/1.3 var(--font-menu);
+		margin: 0 2rem 0.5rem 0;
+	}
+	form p {
+		font-size: 0.92rem;
+		color: #605749;
+		margin: 0;
+	}
+	form [role='alert']:not(:empty) {
+		margin-top: 0.64rem;
+		color: #9b3021;
+	}
+	.sign-line {
+		display: flex;
+		gap: 0.6rem;
+		margin-top: 1.3rem;
+	}
+	.sign-line input {
+		padding: 0.65rem 0.72rem;
+		width: 0;
+		flex: 1;
+		min-width: 0;
+		border-radius: 0.6rem;
+		border: 1px solid #c8bdab;
+		color: var(--ink);
+		background: #fffcf6;
+		font-size: 1rem;
+	}
+	.sign-line .sign {
+		color: white;
+		background: var(--film-blue);
+		border-radius: 0.6rem;
+		padding: 0.62rem 1rem;
+		min-height: 46px;
+	}
+	.sign-line .sign:disabled {
+		opacity: 0.55;
+	}
+	.close {
+		position: absolute;
+		top: 0.6rem;
+		right: 0.6rem;
+		width: 44px;
+		height: 44px;
+		display: grid;
+		place-items: center;
+	}
+	.close :global(svg) {
+		width: 1.4rem;
+		height: 1.4rem;
+	}
+	@media (max-width: 540px) {
+		#total {
+			display: none;
+		}
+		#bar {
+			gap: 0;
+			width: calc(100% - 1.1rem);
+			padding: 0 0.3rem;
+		}
+		#bar button {
+			width: 2.45rem;
+		}
+		.back {
+			font-size: 0.88rem;
+		}
+	}
+	@media (max-height: 500px) {
+		main {
+			--bar-inset: max(0.42rem, env(safe-area-inset-bottom));
+		}
+		header {
+			top: 1rem;
+		}
+		#start {
+			--size: clamp(5.3rem, 28vmin, 8rem);
+		}
+		#stage #again {
+			bottom: 0;
+			min-height: 36px;
+		}
+		.after-inner {
+			min-height: 0;
+			padding: 0.25rem max(1.25rem, env(safe-area-inset-right))
+				max(0.25rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
+		}
+		#after #heart {
+			min-height: 44px;
+		}
+		#after a {
+			font-size: 1rem;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		main *,
+		#start,
+		#start svg,
+		#heart[aria-pressed='true'] svg {
+			animation: none;
+			transition: none;
+		}
+	}
+	#captions {
+		position: absolute;
+		inset: auto 0 0;
+		pointer-events: none;
+		user-select: none;
+		text-align: center;
+		text-wrap: balance;
+		color: #fffdf6;
+		padding: clamp(40px, 8vh, 92px)
+			max(4vw, env(safe-area-inset-left), env(safe-area-inset-right))
+			max(calc(var(--bar-inset) + 58px), 6vh);
+		background: linear-gradient(
+			transparent,
+			rgba(15, 24, 37, 0.54) 61%,
+			rgba(15, 24, 37, 0.65)
+		);
+		text-shadow:
+			0 1px 3px #0a172dde,
+			0 0 8px #12213870;
+		transition: padding-bottom 0.22s ease;
+	}
+	#stage.sleep #captions {
+		padding-bottom: max(var(--bar-inset), 5.6vh);
+	}
+	#caption-pair {
+		transform-origin: center;
+		overflow-wrap: anywhere;
+	}
+	#caption-zh:empty::before,
+	#caption-translation:empty::before {
+		content: '\00a0';
+	}
+	@media (prefers-reduced-motion: reduce) {
+		#captions {
+			transition: none;
+		}
+	}
+	#caption-zh {
+		font-size: clamp(15px, min(4.65vw, 3.2vh), 38px);
+		letter-spacing: 0.045em;
+		line-height: 1.42;
+	}
+	#caption-translation {
+		font-size: clamp(13px, min(3.66vw, 2.37vh), 28px);
+		margin-top: 0.16em;
+		line-height: 1.32;
+		color: #fff9e9;
+	}
+	#caption-translation:lang(ja) {
+		font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK JP', serif;
+		line-break: strict;
+	}
+	@media (max-height: 460px) {
+		#captions {
+			padding-bottom: calc(var(--bar-inset) + 51px);
+			padding-top: 22px;
+		}
+		#stage.sleep #captions {
+			padding-bottom: max(var(--bar-inset), 3.5vh);
+		}
+	}
+</style>

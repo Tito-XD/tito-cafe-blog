@@ -1,0 +1,2746 @@
+{
+	"clusters": [
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "稍微一狠心把旧的 M1 款 MBA 以旧换新+国补换了 M4 的起配 MBA，对笔记本的要求只是有个笔记本用就好，现在想想当时还真是太正确了，拖到现在要想换不知道要翻几倍。\n\n中途经历过小主机 SER7 主板出问题，寄修的时间全靠 MBA 顶着，结果现在包括这篇文章也全都是在这上面写的，反而是今年用的最多的电脑吗。。。\n\n今年涨价涨好多啊，什么都换不起了要",
+			"chapterHint": "2026 · 02",
+			"eyebrow": "CLUSTER · 01",
+			"i18n": {
+				"en": {
+					"caption": "Bit the bullet and traded in my old M1 MacBook Air with the national subsidy for a base M4 MacBook Air. All I ever need is a reliable laptop, and looking back, that timing was spot-on—if I'd waited until now, upgrading would cost way more.\n\nMidway through the year my SER7 mini PC had a motherboard issue, so the Air carried me through the entire repair turnaround. Even this post was written entirely on it—turns out it became my most-used computer of the year.\n\nPrices shot up like crazy this year; feels like I can't afford to upgrade anything anymore.",
+					"title": "Upgrading to the M4 MacBook Air"
+				},
+				"ja": {
+					"caption": "思い切って古いM1のMacBook Airを下取り＋補助金でM4の最小構成に買い替えました。「ノートPCが1台あればいい」くらいの感覚だったけれど、今思えばあのタイミングで大正解。今まで先延ばしにしていたらいくらになっていたことか。\n\n途中でミニPCのSER7のマザーボードが故障して修理に出した間も全部このMBAで乗り切って、結局この記事もまるごとこれで書いています。今年いちばん使ったPCになったかも……。\n\n今年は本当に値上がりばかりで、もう何も買い替えられなくなりそうです。",
+					"title": "M4 MacBook Airに買い替え"
+				},
+				"zh-cn": {
+					"caption": "稍微一狠心把旧的 M1 款 MBA 以旧换新+国补换了 M4 的起配 MBA，对笔记本的要求只是有个笔记本用就好，现在想想当时还真是太正确了，拖到现在要想换不知道要翻几倍。\n\n中途经历过小主机 SER7 主板出问题，寄修的时间全靠 MBA 顶着，结果现在包括这篇文章也全都是在这上面写的，反而是今年用的最多的电脑吗。。。\n\n今年涨价涨好多啊，什么都换不起了要",
+					"title": "换新 M4 MacBook Air"
+				},
+				"zh-tw": {
+					"caption": "稍微一狠心把舊的 M1 款 MBA 以舊換新+國補換了 M4 的起配 MBA，對筆記本的要求只是有個筆記本用就好，現在想想當時還真是太正確了，拖到現在要想換不知道要翻幾倍。\n\n中途經歷過小主機 SER7 主板出問題，寄修的時間全靠 MBA 頂著，結果現在包括這篇文章也全都是在這上面寫的，反而是今年用的最多的電腦嗎。。。\n\n今年漲價漲好多啊，什麼都換不起了要",
+					"title": "換新 M4 MacBook Air"
+				}
+			},
+			"id": "38-m4-mba",
+			"items": [
+				{
+					"alt": "稍微一狠心把旧的 M1 款 MBA 以旧换新+国补换了 M4 的起配 MBA，对笔记本的要求只是有个笔记本用就好，现在想想当时还真是太正确了，拖到现在要想换不知道要翻几倍",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 1,
+					"orientation": "landscape",
+					"stillFile": "38-m4-mba/01-m4-mba.jpg"
+				}
+			],
+			"publishOrder": 1,
+			"title": "换新 M4 MacBook Air"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "一切罪恶源头的开始，就是公司搬这个 B 办公地点造成我这一年过得稀烂的哎我真服了。+1 没搞清楚搬运货车的尺寸货拉拉叫了个半挂，结果就是本来只打算搬自己和相邻部门的结果太大了硬是把整层隔断的部门东西都差不多拉走了（其实我们也坐上去估计都够了）。\n\n最后搬得当天深圳那边的同事还特意点了奶茶，说我以后就喝不上了。",
+			"chapterHint": "2026 · 02",
+			"eyebrow": "CLUSTER · 02",
+			"i18n": {
+				"en": {
+					"caption": "Where all the trouble started—this awful new office location pretty much ruined my whole year, honestly. My manager misjudged the truck size and accidentally booked a full semi-trailer on Huolala. We were only supposed to move our team and the neighboring department, but the truck was so massive it ended up hauling almost the entire floor's stuff (honestly, all of us could've ridden in the back too).\n\nOn moving day, a colleague over in Shenzhen even ordered milk tea for me, joking that I wouldn't be able to get any out there.",
+					"title": "The Office Move (and the Semi-Truck)"
+				},
+				"ja": {
+					"caption": "すべての元凶の始まり。会社がこの辺鄙なオフィスに引っ越したせいで、今年一年がボロボロになったと言っても過言じゃないです。上司がトラックのサイズを勘違いして配車アプリで大型トレーラーを呼んでしまい、本当は自分たちと隣の部署だけ運ぶはずが、広すぎてフロア丸ごとの荷物をほぼ全部積んでいく羽目に（なんなら社員も乗れそうでした）。\n\n引っ越し当日、深圳の同僚がわざわざミルクティーを差し入れてくれて、「これからもう飲めなくなるからね」と言われました。",
+					"title": "会社の引っ越し（まさかの大型トレーラー）"
+				},
+				"zh-cn": {
+					"caption": "一切罪恶源头的开始，就是公司搬这个 B 办公地点造成我这一年过得稀烂的哎我真服了。+1 没搞清楚搬运货车的尺寸货拉拉叫了个半挂，结果就是本来只打算搬自己和相邻部门的结果太大了硬是把整层隔断的部门东西都差不多拉走了（其实我们也坐上去估计都够了）。\n\n最后搬得当天深圳那边的同事还特意点了奶茶，说我以后就喝不上了。",
+					"title": "公司搬家"
+				},
+				"zh-tw": {
+					"caption": "一切罪惡源頭的開始，就是公司搬這個 B 辦公地點造成我這一年過得稀爛的哎我真服了。+1 沒搞清楚搬運貨車的尺寸貨拉拉叫了個半掛，結果就是本來只打算搬自己和相鄰部門的結果太大了硬是把整層隔斷的部門東西都差不多拉走了（其實我們也坐上去估計都夠了）。\n\n最後搬得當天深圳那邊的同事還特意點了奶茶，說我以後就喝不上了。",
+					"title": "公司搬家"
+				}
+			},
+			"id": "27-office-move",
+			"items": [
+				{
+					"alt": "搬家前的工位与帆布包",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 1,
+					"orientation": "landscape",
+					"stillFile": "27-office-move/01-office-move-before.jpg"
+				},
+				{
+					"alt": "这一年噩梦的开始公司搬家了，+1 没搞清楚搬运货车的尺寸货拉拉叫了个半挂，结果就是本来只打算搬自己和相邻部门的结果太大了硬是把整层隔断的部门东西都差不多拉走了（其实我们也坐上去估计都够了）",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 2,
+					"orientation": "landscape",
+					"stillFile": "27-office-move/02-office-move.jpg"
+				}
+			],
+			"publishOrder": 2,
+			"title": "公司搬家"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "春节假结束凑了两天假跑去南京找朋友玩，吃了 TON 推荐的披萨还有雅克雅思的龙珠奶茶、去了红山动物园吃了绵绵冰，本来想着是今年多出门玩的结果就是这差不多是唯一一次出湖北省。好像总是一忙起来就什么都不想干啊。。。好崩溃",
+			"chapterHint": "2026 · 02",
+			"eyebrow": "CLUSTER · 03",
+			"i18n": {
+				"en": {
+					"caption": "Right after the Lunar New Year holiday, I strung two days off together and hopped over to Nanjing to hang out with friends. I had the pizza TON recommended, Dragon Ball milk tea from Yake Yasi, visited Hongshan Forest Zoo, and ate shaved ice. I told myself I'd travel more this year—turns out this was practically the only time I left Hubei province. Once work gets busy, I lose all energy to do anything... exhausting.",
+					"title": "A Quick Nanjing Getaway After Lunar New Year"
+				},
+				"ja": {
+					"caption": "春節休み明けに2日間休みをくっつけて、友達に会いに南京へ。TONおすすめのピザや雅克雅思の龍珠ミルクティーを食べて、紅山動物園にも行ってふわふわかき氷も堪能。今年はもっとあちこち出かけようと思っていたのに、結果的に湖北省を出たのはほぼこれ一度きりでした。忙しくなると途端に何もやる気が起きなくなるの、本当につらい……。",
+					"title": "春節明けの南京ショートトリップ"
+				},
+				"zh-cn": {
+					"caption": "春节假结束凑了两天假跑去南京找朋友玩，吃了 TON 推荐的披萨还有雅克雅思的龙珠奶茶、去了红山动物园吃了绵绵冰，本来想着是今年多出门玩的结果就是这差不多是唯一一次出湖北省。好像总是一忙起来就什么都不想干啊。。。好崩溃",
+					"title": "春节后的南京小游"
+				},
+				"zh-tw": {
+					"caption": "春節假結束湊了兩天假跑去南京找朋友玩，吃了 TON 推薦的披薩還有雅克雅思的龍珠奶茶、去了紅山動物園吃了綿綿冰，本來想著是今年多出門玩的結果就是這差不多是唯一一次出湖北省。好像總是一忙起來就什麼都不想乾啊。。。好崩潰",
+					"title": "春節後的南京小游"
+				}
+			},
+			"id": "01-nanjing-trip",
+			"items": [
+				{
+					"alt": "南京 Z6133 的三杯饮品",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 1,
+					"orientation": "landscape",
+					"stillFile": "01-nanjing-trip/06-nanjing-drinks.jpg"
+				},
+				{
+					"alt": "春节假期后的南京小游 吃了 TON 推荐的披萨还有雅克雅思的龙珠奶茶、去了红山动物园吃了绵绵冰，本来想着是今年多出门玩的结果就是这差不多是唯一一次出湖北省",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 2,
+					"orientation": "square",
+					"stillFile": "01-nanjing-trip/01-nanjing-01.jpg"
+				},
+				{
+					"alt": "IMG_20260222_185946.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 3,
+					"orientation": "square",
+					"stillFile": "01-nanjing-trip/02-nanjing-02.jpg"
+				},
+				{
+					"alt": "IMG_20260223_132306.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 4,
+					"orientation": "landscape",
+					"stillFile": "01-nanjing-trip/03-nanjing-03.jpg"
+				},
+				{
+					"alt": "IMG_20260223_133459.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 5,
+					"orientation": "portrait",
+					"stillFile": "01-nanjing-trip/04-nanjing-04.jpg"
+				},
+				{
+					"alt": "IMG_20260225_122358.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 6,
+					"orientation": "portrait",
+					"stillFile": "01-nanjing-trip/05-nanjing-05.jpg"
+				}
+			],
+			"publishOrder": 3,
+			"title": "春节后的南京小游"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "因为搬到了这个鸟不拉屎的偏远地方所以只能自己做咖啡，唯一记录的这一次好像是因为咖啡粉磨太细了根本压不出来，崩溃中",
+			"chapterHint": "2026 · 03",
+			"eyebrow": "CLUSTER · 04",
+			"i18n": {
+				"en": {
+					"caption": "Since we moved to this middle-of-nowhere office, I had no choice but to make my own coffee. The one time I bothered documenting it, I ground the beans way too fine and couldn't even press it through. Pure despair.",
+					"title": "Ground Too Fine at the New Office"
+				},
+				"ja": {
+					"caption": "何もない辺鄙な場所に引っ越したせいで自分でコーヒーを淹れるしかなくなったのですが、唯一記録に残したこの回は、豆を細かく挽きすぎてまったく押し出せませんでした。絶望中。",
+					"title": "辺鄙な職場でコーヒーが抽出できない"
+				},
+				"zh-cn": {
+					"caption": "因为搬到了这个鸟不拉屎的偏远地方所以只能自己做咖啡，唯一记录的这一次好像是因为咖啡粉磨太细了根本压不出来，崩溃中",
+					"title": "偏远工位做咖啡压不出来"
+				},
+				"zh-tw": {
+					"caption": "因為搬到了這個鳥不拉屎的偏遠地方所以只能自己做咖啡，唯一記錄的這一次好像是因為咖啡粉磨太細了根本壓不出來，崩潰中",
+					"title": "偏遠工位做咖啡壓不出來"
+				}
+			},
+			"id": "39-coffee-too-fine",
+			"items": [
+				{
+					"alt": "因为搬到了这个鸟不拉屎的偏远地方所以只能自己做咖啡，唯一记录的这一次好像是因为咖啡粉磨太细了根本压不出来，崩溃中",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 1,
+					"orientation": "portrait",
+					"stillFile": "39-coffee-too-fine/01-coffee-too-fine.jpg"
+				}
+			],
+			"publishOrder": 4,
+			"title": "偏远工位做咖啡压不出来"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "接着之前从南京回来的时候！一个 B 家一个 D 家葡萄酒畅饮+特调畅爽喝 high 了，回家给刚扩列的朋友发了十几条语音一直在唱歌，希望他没听好吗。\n\n很可惜！B 家的买一送一现在很难抽到了，D 家从两家店关到了只剩一家，拜托了我的回忆我的宝藏小店不要就这么容易溜走啊。。。",
+			"chapterHint": "2026 · 03",
+			"eyebrow": "CLUSTER · 05",
+			"i18n": {
+				"en": {
+					"caption": "Right after getting back from Nanjing! Between Place B and Place D—all-you-can-drink wine plus house cocktails—I got way too carried away. When I got home, I sent a dozen voice notes of myself singing to a brand-new friend I'd just added. Really hoping they never listened to those.\n\nSuch a shame though: Place B's buy-one-get-one coupon is nearly impossible to win now, and Place D went from two locations down to one. Please, my memories and my favorite little hideouts—don't slip away so easily...",
+					"title": "Early Spring Drinking Sessions"
+				},
+				"ja": {
+					"caption": "南京から帰ってきた直後の話！Bのお店とDのお店でワイン飲み放題＋オリジナルカクテルを満喫してテンションが上がりすぎ、帰ってから繋がったばかりの友達に歌っているボイスメッセージを十数件も送ってしまいました。頼むから聴いていませんように。\n\nそれにしても残念なことに、Bの1杯無料クーポンはもう全然当たらなくなり、Dも2店舗から1店舗に減ってしまいました。思い出の詰まったお気に入りのお店たち、どうかそのまま消えないで……。",
+					"title": "春先の飲みまくり会"
+				},
+				"zh-cn": {
+					"caption": "接着之前从南京回来的时候！一个 B 家一个 D 家葡萄酒畅饮+特调畅爽喝 high 了，回家给刚扩列的朋友发了十几条语音一直在唱歌，希望他没听好吗。\n\n很可惜！B 家的买一送一现在很难抽到了，D 家从两家店关到了只剩一家，拜托了我的回忆我的宝藏小店不要就这么容易溜走啊。。。",
+					"title": "猛猛喝酒局"
+				},
+				"zh-tw": {
+					"caption": "接著之前從南京回來的時候！一個 B 家一個 D 家葡萄酒暢飲+特調暢爽喝 high 了，回家給剛擴列的朋友發了十幾條語音一直在唱歌，希望他沒聽好嗎。\n\n很可惜！B 家的買一送一現在很難抽到了，D 家從兩家店關到了只剩一家，拜託了我的回憶我的寶藏小店不要就這麼容易溜走啊。。。",
+					"title": "猛猛喝酒局"
+				}
+			},
+			"id": "02-spring-drinks",
+			"items": [
+				{
+					"alt": "趁着天还没怎么热起来的猛猛喝酒局 喝酒真爽吧我说",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 1,
+					"orientation": "portrait",
+					"stillFile": "02-spring-drinks/01-drinks-01.jpg"
+				},
+				{
+					"alt": "IMG_20260306_195745.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 2,
+					"orientation": "portrait",
+					"stillFile": "02-spring-drinks/02-drinks-02.jpg"
+				},
+				{
+					"alt": "IMG_20260307_193643.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 3,
+					"orientation": "landscape",
+					"stillFile": "02-spring-drinks/03-drinks-03.jpg"
+				},
+				{
+					"alt": "IMG_20260307_204204.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 4,
+					"orientation": "landscape",
+					"stillFile": "02-spring-drinks/04-drinks-04.jpg"
+				}
+			],
+			"publishOrder": 5,
+			"title": "猛猛喝酒局"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "又一年的樱花开了，虽然说人挤人去东湖樱园真的非常折磨。可是看到整片的樱花开满还是感觉很舒畅啊，好像来到武汉之后会觉得，只有看到樱花开成这个样子，才是正儿八经到了春天里，等着风来叶绿，等着脱下厚重的衣服开始感受风的形状。等着迎接快要到来的盛夏。",
+			"chapterHint": "2026 · 03",
+			"eyebrow": "CLUSTER · 06",
+			"i18n": {
+				"en": {
+					"caption": "Cherry blossom season rolled around again. Squeezing through the crowds at East Lake Cherry Blossom Park is genuinely torture, yet seeing whole canopies of pink in full bloom still feels so refreshing. Ever since moving to Wuhan, it feels like spring doesn't officially begin until the sakura look like this—waiting for the breeze and new green leaves, shedding heavy coats to feel the shape of the wind, and welcoming the summer just around the corner.",
+					"title": "Cherry Blossoms in Full Bloom"
+				},
+				"ja": {
+					"caption": "今年もまた桜の季節。人混みだらけの東湖桜園に行くのは正直かなり過酷だけれど、一面満開の桜を目にするとやっぱり心がすっと軽くなります。武漢に来てから、桜がここまで咲いてようやく本当に春が来たんだなと感じるようになりました。風が吹いて葉が芽吹き、厚手の上着を脱いで風の輪郭を感じながら、もうすぐやって来る真夏を待つ季節です。",
+					"title": "桜が咲いた"
+				},
+				"zh-cn": {
+					"caption": "又一年的樱花开了，虽然说人挤人去东湖樱园真的非常折磨。可是看到整片的樱花开满还是感觉很舒畅啊，好像来到武汉之后会觉得，只有看到樱花开成这个样子，才是正儿八经到了春天里，等着风来叶绿，等着脱下厚重的衣服开始感受风的形状。等着迎接快要到来的盛夏。",
+					"title": "樱花开了"
+				},
+				"zh-tw": {
+					"caption": "又一年的櫻花開了，雖然說人擠人去東湖櫻園真的非常折磨。可是看到整片的櫻花開滿還是感覺很舒暢啊，好像來到武漢之後會覺得，只有看到櫻花開成這個樣子，才是正兒八經到了春天裡，等著風來葉綠，等著脫下厚重的衣服開始感受風的形狀。等著迎接快要到來的盛夏。",
+					"title": "櫻花開了"
+				}
+			},
+			"id": "03-march-sakura",
+			"items": [
+				{
+					"alt": "樱花开了不管是到处都是粉嫩的一片",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 1,
+					"orientation": "portrait",
+					"stillFile": "03-march-sakura/01-sakura-01.jpg"
+				},
+				{
+					"alt": "IMG_20260314_135241.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 2,
+					"orientation": "portrait",
+					"stillFile": "03-march-sakura/02-sakura-02.jpg"
+				},
+				{
+					"alt": "MVIMG_20260314_140035.jpg",
+					"kind": "live",
+					"objectPosition": "50% 40%",
+					"order": 3,
+					"orientation": "portrait",
+					"stillFile": "03-march-sakura/03-sakura-03.jpg",
+					"videoFile": "03-march-sakura/03-sakura-03.mp4"
+				},
+				{
+					"alt": "MVIMG_20260314_144820.jpg",
+					"kind": "live",
+					"objectPosition": "50% 50%",
+					"order": 4,
+					"orientation": "landscape",
+					"stillFile": "03-march-sakura/04-sakura-04.jpg",
+					"videoFile": "03-march-sakura/04-sakura-04.mp4"
+				},
+				{
+					"alt": "MVIMG_20260314_144856.jpg",
+					"kind": "live",
+					"objectPosition": "50% 40%",
+					"order": 5,
+					"orientation": "portrait",
+					"stillFile": "03-march-sakura/05-sakura-05.jpg",
+					"videoFile": "03-march-sakura/05-sakura-05.mp4"
+				},
+				{
+					"alt": "樱花大道与黑色路灯",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 6,
+					"orientation": "landscape",
+					"stillFile": "03-march-sakura/06-sakura-avenue.jpg"
+				}
+			],
+			"publishOrder": 6,
+			"title": "樱花开了"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "和 Frank 卡鱼一起的终末地联动餐厅，为啥一张吃的没放呢因为真的很难吃呀。。。我都回忆不起来吃了些什么了只记得很难吃",
+			"chapterHint": "2026 · 03",
+			"eyebrow": "CLUSTER · 07",
+			"i18n": {
+				"en": {
+					"caption": "Visited the Arknights: Endfield collab café with Frank and Kayu. Why aren't there any food photos here? Because the food was genuinely awful... I can't even remember what we ate, only how bad it tasted.",
+					"title": "Endfield Collab Café with Frank & Kayu"
+				},
+				"ja": {
+					"caption": "FrankとKayuと行った『アークナイツ：エンドフィールド』のコラボカフェ。料理の写真が一枚もないのは、本当においしくなかったからです……。何を食べたかすら思い出せないのに、まずかった記憶だけは鮮明に残っています。",
+					"title": "エンドフィールド コラボカフェ"
+				},
+				"zh-cn": {
+					"caption": "和 Frank 卡鱼一起的终末地联动餐厅，为啥一张吃的没放呢因为真的很难吃呀。。。我都回忆不起来吃了些什么了只记得很难吃",
+					"title": "终末地联动餐厅"
+				},
+				"zh-tw": {
+					"caption": "和 Frank 卡魚一起的終末地聯動餐廳，為啥一張吃的沒放呢因為真的很難吃呀。。。我都回憶不起來吃了些什麼了只記得很難吃",
+					"title": "終末地聯動餐廳"
+				}
+			},
+			"id": "28-endfield-cafe",
+			"items": [
+				{
+					"alt": "和 Frank 卡鱼一起的终末地联动餐厅，为啥一张吃的没放呢因为真的很难吃呀。。。我都回忆不起来吃了些什么了只记得很难吃",
+					"kind": "live",
+					"objectPosition": "50% 50%",
+					"order": 1,
+					"orientation": "landscape",
+					"stillFile": "28-endfield-cafe/01-endfield-cafe-01.jpg",
+					"videoFile": "28-endfield-cafe/01-endfield-cafe-01.mp4"
+				},
+				{
+					"alt": "MVIMG_20260315_160047.jpg",
+					"kind": "live",
+					"objectPosition": "50% 50%",
+					"order": 2,
+					"orientation": "landscape",
+					"stillFile": "28-endfield-cafe/02-endfield-cafe-02.jpg",
+					"videoFile": "28-endfield-cafe/02-endfield-cafe-02.mp4"
+				}
+			],
+			"publishOrder": 7,
+			"title": "终末地联动餐厅"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "刚好，从南京返程的票可以兑换极地公园的免费票。就和虎一起找了个周六火速核销掉了。好像这类公园内容都差不多吧，不过毕竟是免费的也没什么强求的啦，就是都快到机场那么远了实在是坐的有点屁股疼。\n\n这狼就和我每天上班的表情和反应一模一样，不想上班。",
+			"chapterHint": "2026 · 03",
+			"eyebrow": "CLUSTER · 08",
+			"i18n": {
+				"en": {
+					"caption": "My return ticket from Nanjing happened to include a free pass to Wuhan Polar Park, so Tiger and I picked a Saturday and cashed it in fast. These parks all feel pretty similar, though you can't complain when it's free—except it's practically out by the airport and the ride left my butt sore.\n\nThat wolf has the exact same expression and energy I have at work every single day. Don't wanna work.",
+					"title": "Wuhan Polar Park (and My Spirit Animal)"
+				},
+				"ja": {
+					"caption": "ちょうど南京からの帰りの切符で極地公園の無料チケットがもらえたので、虎と一緒に土曜日にさくっと消化してきました。こういう施設はどこも大体同じ感じだけど、無料なので文句はなし。ただ空港の手前くらいまで遠くて、移動でお尻が痛くなりました。\n\nこのオオカミ、毎日出勤しているときの自分の顔と反応にそっくり。仕事行きたくない。",
+					"title": "極地公園"
+				},
+				"zh-cn": {
+					"caption": "刚好，从南京返程的票可以兑换极地公园的免费票。就和虎一起找了个周六火速核销掉了。好像这类公园内容都差不多吧，不过毕竟是免费的也没什么强求的啦，就是都快到机场那么远了实在是坐的有点屁股疼。\n\n这狼就和我每天上班的表情和反应一模一样，不想上班。",
+					"title": "极地公园"
+				},
+				"zh-tw": {
+					"caption": "剛好，從南京返程的票可以兌換極地公園的免費票。就和虎一起找了個週六火速核銷掉了。好像這類公園內容都差不多吧，不過畢竟是免費的也沒什麼強求的啦，就是都快到機場那麼遠了實在是坐的有點屁股疼。\n\n這狼就和我每天上班的表情和反應一模一樣，不想上班。",
+					"title": "極地公園"
+				}
+			},
+			"id": "04-polar-park",
+			"items": [
+				{
+					"alt": "之前南京返程到武汉拿到了极地公园的免费票遂去 我每天上班就和这狼一样",
+					"kind": "live",
+					"objectPosition": "50% 40%",
+					"order": 1,
+					"orientation": "portrait",
+					"stillFile": "04-polar-park/01-polar-01.jpg",
+					"videoFile": "04-polar-park/01-polar-01.mp4"
+				},
+				{
+					"alt": "MVIMG_20260321_123753.jpg",
+					"kind": "live",
+					"objectPosition": "50% 50%",
+					"order": 2,
+					"orientation": "landscape",
+					"stillFile": "04-polar-park/02-polar-02.jpg",
+					"videoFile": "04-polar-park/02-polar-02.mp4"
+				},
+				{
+					"alt": "MVIMG_20260321_124734.jpg",
+					"kind": "live",
+					"objectPosition": "50% 50%",
+					"order": 3,
+					"orientation": "landscape",
+					"stillFile": "04-polar-park/03-polar-03.jpg",
+					"videoFile": "04-polar-park/03-polar-03.mp4"
+				},
+				{
+					"alt": "MVIMG_20260321_124900.jpg",
+					"kind": "live",
+					"objectPosition": "50% 50%",
+					"order": 4,
+					"orientation": "landscape",
+					"stillFile": "04-polar-park/04-polar-04.jpg",
+					"videoFile": "04-polar-park/04-polar-04.mp4"
+				}
+			],
+			"publishOrder": 8,
+			"title": "极地公园"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "误打误撞绕到了麓客岛，剩下的见[《蓝夹克》](https://tito.cafe/posts/blue-coach-jacket)。",
+			"chapterHint": "2026 · 04 · 【蓝夹克】",
+			"eyebrow": "CLUSTER · 09",
+			"i18n": {
+				"en": {
+					"caption": "Stumbled our way over to Luxe Island—for the rest of the story, see [Blue Coach Jacket](https://tito.cafe/posts/blue-coach-jacket).",
+					"title": "Qingming Break at Luxe Island"
+				},
+				"ja": {
+					"caption": "ひょんなことから麓客島へ寄り道。続きは[『青いコーチジャケット』](https://tito.cafe/posts/blue-coach-jacket)にて。",
+					"title": "清明節のちょっとしたお出かけ"
+				},
+				"zh-cn": {
+					"caption": "误打误撞绕到了麓客岛，剩下的见[《蓝夹克》](https://tito.cafe/posts/blue-coach-jacket)。",
+					"title": "清明小晃"
+				},
+				"zh-tw": {
+					"caption": "誤打誤撞繞到了麓客島，剩下的見[《藍夾克》](https://tito.cafe/zh-tw/posts/blue-coach-jacket)。",
+					"title": "清明小晃"
+				}
+			},
+			"id": "05-luxedao-blue-jacket",
+			"items": [
+				{
+					"alt": "清明小假在麓客岛，见文章 【蓝夹克】",
+					"kind": "live",
+					"objectPosition": "50% 50%",
+					"order": 1,
+					"orientation": "landscape",
+					"stillFile": "05-luxedao-blue-jacket/01-luxedao-01.jpg",
+					"videoFile": "05-luxedao-blue-jacket/01-luxedao-01.mp4"
+				},
+				{
+					"alt": "MVIMG_20260404_165000.jpg",
+					"kind": "live",
+					"objectPosition": "50% 40%",
+					"order": 2,
+					"orientation": "portrait",
+					"stillFile": "05-luxedao-blue-jacket/02-luxedao-02.jpg",
+					"videoFile": "05-luxedao-blue-jacket/02-luxedao-02.mp4"
+				},
+				{
+					"alt": "MVIMG_20260404_170635.jpg",
+					"kind": "live",
+					"objectPosition": "50% 50%",
+					"order": 3,
+					"orientation": "landscape",
+					"stillFile": "05-luxedao-blue-jacket/03-luxedao-03.jpg",
+					"videoFile": "05-luxedao-blue-jacket/03-luxedao-03.mp4"
+				},
+				{
+					"alt": "MVIMG_20260404_170927.jpg",
+					"kind": "live",
+					"objectPosition": "50% 40%",
+					"order": 4,
+					"orientation": "portrait",
+					"stillFile": "05-luxedao-blue-jacket/04-luxedao-04.jpg",
+					"videoFile": "05-luxedao-blue-jacket/04-luxedao-04.mp4"
+				},
+				{
+					"alt": "MVIMG_20260404_173352.jpg",
+					"kind": "live",
+					"objectPosition": "50% 40%",
+					"order": 5,
+					"orientation": "portrait",
+					"stillFile": "05-luxedao-blue-jacket/05-luxedao-05.jpg",
+					"videoFile": "05-luxedao-blue-jacket/05-luxedao-05.mp4"
+				},
+				{
+					"alt": "MVIMG_20260404_174410.jpg",
+					"kind": "live",
+					"objectPosition": "50% 50%",
+					"order": 6,
+					"orientation": "landscape",
+					"stillFile": "05-luxedao-blue-jacket/06-luxedao-06.jpg",
+					"videoFile": "05-luxedao-blue-jacket/06-luxedao-06.mp4"
+				}
+			],
+			"publishOrder": 9,
+			"title": "清明小晃"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "早在 1 月就定闹钟抢好了票，眼看着天气暖和起来又和大家相聚在一起！\n\n无比幸福的一个夜晚啊……开场曲是去年最爱的「混入人类计划」的改版，好像是从开始到结束哭着唱完的吧。我真的说不出来为什么但是我太喜欢这首歌了，用着最大的声音和力气喊出「谢谢你和我也爱你」。整个人都好像升天了一样的感觉到满足又喜极而泣，谢谢你 ChiliChill 谢谢你虎谢谢你朋友们谢谢大家能够在这样一个普通的周六相聚在一起。不问来自哪里不问去往何处，只是因为大家喜欢一样的音乐带着同样或不同的感情唱出这首歌，好像从来这般就是如此。\n\n回想起来唯一很遗憾的就是几个月后大家围在一起喝酒的精酿馆倒闭啦！可恶啊，虽然是很普通的事情，但是会觉得留着记忆的地方就这样消散了，还是有点不舍。\n\n不过下次回到这个地方还是会说，我们那个晚上就是在这里度过的，真好啊。",
+			"chapterHint": "2026 · 04",
+			"eyebrow": "CLUSTER · 10",
+			"i18n": {
+				"en": {
+					"caption": "I'd set an alarm back in January to snag tickets, and as the weather warmed up, we all got together again!\n\nWhat an unbelievably happy night... They opened with a rearranged version of my favorite track from last year, \"Plan to Blend In with Humans,\" and I'm pretty sure I sang through tears from start to finish. I can't quite explain why, I just love that song so much—shouting \"thank you\" and \"I love you too\" at the top of my lungs felt like ascending, completely fulfilled and crying happy tears. Thank you ChiliChill, thank you Tiger, thank you friends, and thank you everyone for gathering on an ordinary Saturday night. Not asking where anyone came from or where they're going—just sharing the same music and singing along with our own feelings. It always feels like this is how it's meant to be.\n\nLooking back, the only pity is that the craft beer bar where we all sat drinking afterward closed down a few months later! Damn—it's a normal enough thing to happen, yet watching a place that held a good memory vanish still stings a little.\n\nStill, next time I pass by that spot, I'll look at it and think: that's where we spent that night. How nice.",
+					"title": "ChiliChill Live in Wuhan"
+				},
+				"ja": {
+					"caption": "1月からアラームをかけてチケットを争奪し、暖かくなってきた頃にまたみんなで集まれました！\n\n本当に幸せすぎる夜でした……。オープニングは去年いちばん好きだった『混入人類計画』のアレンジ版で、最初から最後まで泣きながら歌っていた気がします。理由はうまく言葉にできないけれど、この曲が本当に大好きで、ありったけの声で「ありがとう」と「僕も好きだよ」と叫びました。天にも昇るような満たされた気持ちで嬉し泣き。ChiliChillも、虎も、友達も、ありふれた土曜日にこうして集まってくれたみんなにありがとう。どこから来てどこへ行くのかも問わず、ただ同じ音楽が好きで、それぞれ同じ気持ちや違う想いを抱えながら一緒に歌う——いつだってそれでいいんだと思えます。\n\n思い返して唯一残念なのは、ライブ後にみんなで囲んで飲んだクラフトビールのお店が数ヶ月後に閉店してしまったこと！よくあることとはいえ、思い出の残る場所が消えてしまうのはやっぱり少し寂しいですね。\n\nそれでも次にあの辺りを通りかかったら、きっと「あの夜ここで過ごしたんだよな、いい時間だったな」と思い出すはずです。",
+					"title": "ChiliChill 方街ツアー武漢公演"
+				},
+				"zh-cn": {
+					"caption": "早在 1 月就定闹钟抢好了票，眼看着天气暖和起来又和大家相聚在一起！\n\n无比幸福的一个夜晚啊……开场曲是去年最爱的「混入人类计划」的改版，好像是从开始到结束哭着唱完的吧。我真的说不出来为什么但是我太喜欢这首歌了，用着最大的声音和力气喊出「谢谢你和我也爱你」。整个人都好像升天了一样的感觉到满足又喜极而泣，谢谢你 ChiliChill 谢谢你虎谢谢你朋友们谢谢大家能够在这样一个普通的周六相聚在一起。不问来自哪里不问去往何处，只是因为大家喜欢一样的音乐带着同样或不同的感情唱出这首歌，好像从来这般就是如此。\n\n回想起来唯一很遗憾的就是几个月后大家围在一起喝酒的精酿馆倒闭啦！可恶啊，虽然是很普通的事情，但是会觉得留着记忆的地方就这样消散了，还是有点不舍。\n\n不过下次回到这个地方还是会说，我们那个晚上就是在这里度过的，真好啊。",
+					"title": "ChiliChill 方街武汉站"
+				},
+				"zh-tw": {
+					"caption": "早在 1 月就定鬧鐘搶好了票，眼看著天氣暖和起來又和大家相聚在一起！\n\n無比幸福的一個夜晚啊……開場曲是去年最愛的「混入人類計劃」的改版，好像是從開始到結束哭著唱完的吧。我真的說不出來為什麼但是我太喜歡這首歌了，用著最大的聲音和力氣喊出「謝謝你和我也愛你」。整個人都好像升天了一樣的感覺到滿足又喜極而泣，謝謝你 ChiliChill 謝謝你虎謝謝你朋友們謝謝大家能夠在這樣一個普通的週六相聚在一起。不問來自哪裡不問去往何處，只是因為大家喜歡一樣的音樂帶著同樣或不同的感情唱出這首歌，好像從來這般就是如此。\n\n回想起來唯一很遺憾的就是幾個月後大家圍在一起喝酒的精釀館倒閉啦！可惡啊，雖然是很普通的事情，但是會覺得留著記憶的地方就這樣消散了，還是有點不捨。\n\n不過下次回到這個地方還是會說，我們那個晚上就是在這裡度過的，真好啊。",
+					"title": "ChiliChill 方街武漢站"
+				}
+			},
+			"id": "06-chilichill-wuhan",
+			"items": [
+				{
+					"order": 1,
+					"kind": "photo",
+					"stillFile": "06-chilichill-wuhan/09-chilichill-comm-color.jpg",
+					"orientation": "landscape",
+					"objectPosition": "50% 50%",
+					"alt": "ChiliChill 方街武汉站 · 大家在精酿馆聚会群像委托"
+				},
+				{
+					"order": 2,
+					"kind": "photo",
+					"stillFile": "06-chilichill-wuhan/10-chilichill-comm-sketch.jpg",
+					"orientation": "landscape",
+					"objectPosition": "50% 50%",
+					"alt": "ChiliChill 方街武汉站 · 大家合影线稿委托"
+				},
+				{
+					"alt": "MVIMG_20260418_172611.jpg",
+					"kind": "live",
+					"objectPosition": "50% 40%",
+					"order": 3,
+					"orientation": "portrait",
+					"stillFile": "06-chilichill-wuhan/02-chilichill-02.jpg",
+					"videoFile": "06-chilichill-wuhan/02-chilichill-02.mp4"
+				},
+				{
+					"alt": "MVIMG_20260418_174230.jpg",
+					"kind": "live",
+					"objectPosition": "50% 50%",
+					"order": 4,
+					"orientation": "landscape",
+					"stillFile": "06-chilichill-wuhan/03-chilichill-03.jpg",
+					"videoFile": "06-chilichill-wuhan/03-chilichill-03.mp4"
+				},
+				{
+					"alt": "MVIMG_20260418_190046.jpg",
+					"kind": "live",
+					"objectPosition": "50% 50%",
+					"order": 5,
+					"orientation": "landscape",
+					"stillFile": "06-chilichill-wuhan/04-chilichill-04.jpg",
+					"videoFile": "06-chilichill-wuhan/04-chilichill-04.mp4"
+				},
+				{
+					"alt": "VID_20260418_190405.mp4",
+					"kind": "video",
+					"objectPosition": "50% 50%",
+					"order": 6,
+					"orientation": "landscape",
+					"videoFile": "06-chilichill-wuhan/05-chilichill-05.mp4"
+				},
+				{
+					"alt": "MVIMG_20260418_205755.jpg",
+					"kind": "live",
+					"objectPosition": "50% 50%",
+					"order": 7,
+					"orientation": "landscape",
+					"stillFile": "06-chilichill-wuhan/06-chilichill-06.jpg",
+					"videoFile": "06-chilichill-wuhan/06-chilichill-06.mp4"
+				},
+				{
+					"alt": "D1539C94-ED57-4C35-A905-55D9365E5950.jpg",
+					"kind": "live",
+					"objectPosition": "50% 50%",
+					"order": 8,
+					"orientation": "landscape",
+					"stillFile": "06-chilichill-wuhan/07-chilichill-07.jpg",
+					"videoFile": "06-chilichill-wuhan/07-chilichill-07.mp4"
+				},
+				{
+					"alt": "IMG_20260418_222253.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 9,
+					"orientation": "landscape",
+					"stillFile": "06-chilichill-wuhan/08-chilichill-08.jpg"
+				}
+			],
+			"publishOrder": 10,
+			"title": "ChiliChill 方街武汉站"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "五一没有到处出门但是刚好赶上了小魔在武汉的签售～ 简单参与了一下拿了个 To 签！李白也很帅很开心，紧接着就是孝宝的开始了",
+			"chapterHint": "2026 · 05",
+			"eyebrow": "CLUSTER · 11",
+			"i18n": {
+				"en": {
+					"caption": "Didn't travel anywhere over the May Day break, but I caught Xiaomo's signing event right here in Wuhan and grabbed a personalized autograph! Li Bai looked super cool too—and right after this, my Pokémon spending era officially kicked off.",
+					"title": "May Day Moments"
+				},
+				"ja": {
+					"caption": "労働節の連休は遠出せず、ちょうど武漢で開かれた小魔さんのサイン会へ。軽く参加して宛名入りサインをもらえました！李白もかっこよくて大満足。そしてこの直後から、僕のポケモンお布施ライフが始まります。",
+					"title": "メーデーのひとコマ"
+				},
+				"zh-cn": {
+					"caption": "五一没有到处出门但是刚好赶上了小魔在武汉的签售～ 简单参与了一下拿了个 To 签！李白也很帅很开心，紧接着就是孝宝的开始了",
+					"title": "五一"
+				},
+				"zh-tw": {
+					"caption": "五一沒有到處出門但是剛好趕上了小魔在武漢的簽售～ 簡單參與了一下拿了個 To 簽！李白也很帥很開心，緊接著就是孝寶的開始了",
+					"title": "五一"
+				}
+			},
+			"id": "07-may-day",
+			"items": [
+				{
+					"alt": "五一",
+					"kind": "live",
+					"objectPosition": "50% 50%",
+					"order": 1,
+					"orientation": "landscape",
+					"stillFile": "07-may-day/01-mayday-01.jpg",
+					"videoFile": "07-may-day/01-mayday-01.mp4"
+				},
+				{
+					"alt": "MVIMG_20260501_153350.jpg",
+					"kind": "live",
+					"objectPosition": "50% 42%",
+					"order": 2,
+					"orientation": "portrait",
+					"stillFile": "07-may-day/02-mayday-02-crop.jpg",
+					"videoFile": "07-may-day/02-mayday-02-crop.mp4"
+				},
+				{
+					"alt": "MVIMG_20260501_174701.jpg",
+					"kind": "live",
+					"objectPosition": "50% 40%",
+					"order": 3,
+					"orientation": "portrait",
+					"stillFile": "07-may-day/03-mayday-03.jpg",
+					"videoFile": "07-may-day/03-mayday-03.mp4"
+				},
+				{
+					"alt": "MVIMG_20260501_180117.jpg",
+					"kind": "live",
+					"objectPosition": "50% 50%",
+					"order": 4,
+					"orientation": "landscape",
+					"stillFile": "07-may-day/04-mayday-04.jpg",
+					"videoFile": "07-may-day/04-mayday-04.mp4"
+				}
+			],
+			"publishOrder": 11,
+			"title": "五一"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "紧接着就是和 Rachel 的朋友们一起拼单的 Flashback 相机，我总觉得我小的时候对一个产品的价值计算就是按照有屏幕的其他电子设备来对比的，所以这个东西放在我小的时候绝对是觉得非常不值得的一类。\n\n但是可能是老了吧（笑）会觉得就像这样纯粹简单的设备也有它的魅力，掌机也好这个傻瓜胶片滤镜数码相机也好，虽然画质堪忧、但是靠着胶片感滤镜硬是拉回了一点感觉，夏天的几次出门都有带着他，不敢说实打实留下了多少很难得的回忆，但至少也是在按下快门时脑中闪过光的时刻。",
+			"chapterHint": "2026 · 05",
+			"eyebrow": "CLUSTER · 12",
+			"i18n": {
+				"en": {
+					"caption": "Next up was the Flashback camera I split a group order on with Rachel's friends. Growing up, I always judged a gadget's worth against other electronics with screens, so younger me would've thought this thing was totally not worth it.\n\nMaybe I'm just getting older (lol), because now I see the charm in simple, single-purpose devices—whether it's a handheld console or a screenless film-filter digital camera like this. The image quality is rough, sure, yet the film emulation somehow pulls the vibe right back. I brought it along on a few summer outings; I wouldn't claim it captured priceless masterpieces, but each click still marks a tiny spark of a moment.",
+					"title": "May Day on Flashback"
+				},
+				"ja": {
+					"caption": "続いて、Rachelの友達たちと共同購入したFlashbackカメラ。子どもの頃の自分なら、ガジェットの価値を画面付きの電子機器と比べて判断していたので、こういうカメラは絶対に「割に合わない」と切り捨てていたと思います。\n\nでも歳を取ったのかな（笑）。携帯ゲーム機にしてもこのシンプルなフィルム風デジタルカメラにしても、余計な機能がないからこその魅力があるなと感じるようになりました。画質はお世辞にも良くないけれど、フィルム調のフィルターで不思議といい雰囲気にまとまります。夏の外出にも何度か連れて行って、大層な名作が撮れたとは言えなくても、シャッターを切った瞬間に頭をよぎった小さな閃きはちゃんと残せた気がします。",
+					"title": "Flashbackで撮ったメーデー"
+				},
+				"zh-cn": {
+					"caption": "紧接着就是和 Rachel 的朋友们一起拼单的 Flashback 相机，我总觉得我小的时候对一个产品的价值计算就是按照有屏幕的其他电子设备来对比的，所以这个东西放在我小的时候绝对是觉得非常不值得的一类。\n\n但是可能是老了吧（笑）会觉得就像这样纯粹简单的设备也有它的魅力，掌机也好这个傻瓜胶片滤镜数码相机也好，虽然画质堪忧、但是靠着胶片感滤镜硬是拉回了一点感觉，夏天的几次出门都有带着他，不敢说实打实留下了多少很难得的回忆，但至少也是在按下快门时脑中闪过光的时刻。",
+					"title": "Flashback 拍的五一"
+				},
+				"zh-tw": {
+					"caption": "緊接著就是和 Rachel 的朋友們一起拼單的 Flashback 相機，我總覺得我小的時候對一個產品的價值計算就是按照有屏幕的其他電子設備來對比的，所以這個東西放在我小的時候絕對是覺得非常不值得的一類。\n\n但是可能是老了吧（笑）會覺得就像這樣純粹簡單的設備也有它的魅力，掌機也好這個傻瓜膠片濾鏡數碼相機也好，雖然畫質堪憂、但是靠著膠片感濾鏡硬是拉回了一點感覺，夏天的幾次出門都有帶著他，不敢說實打實留下了多少很難得的回憶，但至少也是在按下快門時腦中閃過光的時刻。",
+					"title": "Flashback 拍的五一"
+				}
+			},
+			"id": "08-flashback-may-day",
+			"items": [
+				{
+					"alt": "2026-05-02-flashbackclassic-4.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 1,
+					"orientation": "landscape",
+					"stillFile": "08-flashback-may-day/02-flashback-may-02.jpg"
+				},
+				{
+					"alt": "MVIMG_20260502_184134.jpg",
+					"kind": "live",
+					"objectPosition": "50% 50%",
+					"order": 2,
+					"orientation": "landscape",
+					"stillFile": "08-flashback-may-day/03-flashback-may-03.jpg",
+					"videoFile": "08-flashback-may-day/03-flashback-may-03.mp4"
+				},
+				{
+					"alt": "2026-05-03-flashbackgold-0 (1).jpg",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 3,
+					"orientation": "landscape",
+					"stillFile": "08-flashback-may-day/04-flashback-may-04.jpg"
+				},
+				{
+					"alt": "2026-05-03-flashbackgold-1 (1).jpg",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 4,
+					"orientation": "landscape",
+					"stillFile": "08-flashback-may-day/05-flashback-may-05.jpg"
+				},
+				{
+					"alt": "2026-05-03-flashbackgold-14 (2).jpg",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 5,
+					"orientation": "landscape",
+					"stillFile": "08-flashback-may-day/06-flashback-may-06.jpg"
+				},
+				{
+					"alt": "2026-05-03-flashbackgold-20.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 6,
+					"orientation": "landscape",
+					"stillFile": "08-flashback-may-day/08-flashback-may-08.jpg"
+				},
+				{
+					"alt": "2026-05-03-flashbackgold-21 (2).jpg",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 7,
+					"orientation": "landscape",
+					"stillFile": "08-flashback-may-day/09-flashback-may-09.jpg"
+				},
+				{
+					"alt": "2026-05-05-flashbackgold-0.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 8,
+					"orientation": "landscape",
+					"stillFile": "08-flashback-may-day/10-flashback-may-10.jpg"
+				}
+			],
+			"publishOrder": 12,
+			"title": "Flashback 拍的五一"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "内鬼版本内测杯杯（不是）\n\n支持肉食狗喵支持肉食狗谢谢喵，用好看的杯子喝清凉的饮料应该很舒服吧！",
+			"chapterHint": "2026 · 04–05",
+			"eyebrow": "CLUSTER · 13",
+			"i18n": {
+				"en": {
+					"caption": "Leaked beta-test edition cup (kidding).\n\nBig support for Roushigou—drinking something ice-cold out of a good-looking glass just hits different!",
+					"title": "Summer on Ice"
+				},
+				"ja": {
+					"caption": "リーク版クローズドβカップ（嘘です）。\n\n肉食狗さんを全力応援！お気に入りのグラスで冷たいドリンクを飲むのって、やっぱり最高に気持ちいいですね！",
+					"title": "夏に氷を"
+				},
+				"zh-cn": {
+					"caption": "内鬼版本内测杯杯（不是）\n\n支持肉食狗喵支持肉食狗谢谢喵，用好看的杯子喝清凉的饮料应该很舒服吧！",
+					"title": "夏日加冰"
+				},
+				"zh-tw": {
+					"caption": "內鬼版本內測杯杯（不是）\n\n支持肉食狗喵支持肉食狗謝謝喵，用好看的杯子喝清涼的飲料應該很舒服吧！",
+					"title": "夏日加冰"
+				}
+			},
+			"id": "09-summer-cup",
+			"items": [
+				{
+					"alt": "内测版肉食狗焦糖勒野夏日杯杯（姑且算是内测吧）",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 1,
+					"orientation": "landscape",
+					"stillFile": "09-summer-cup/01-cup-beta.jpg"
+				},
+				{
+					"alt": "正式版的杯杯",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 2,
+					"orientation": "landscape",
+					"stillFile": "09-summer-cup/02-cup-final-01.jpg"
+				},
+				{
+					"alt": "IMG_20260508_203943.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 3,
+					"orientation": "landscape",
+					"stillFile": "09-summer-cup/03-cup-final-02.jpg"
+				},
+				{
+					"alt": "IMG_20260508_204050.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 4,
+					"orientation": "landscape",
+					"stillFile": "09-summer-cup/04-cup-final-03.jpg"
+				}
+			],
+			"publishOrder": 13,
+			"title": "夏日加冰"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "终于赴约了！虽然是一个单休的周六赶去的不过还是好好喝了咖啡～ 学艺不精的店长（我）第一次去别人店里开眼了（对）\n\n朋友很清楚地讲解咖啡的香气、构成，还有讲到不同类型做法适配什么豆子，要了解的还有很多啊。。。",
+			"chapterHint": "2026 · 05",
+			"eyebrow": "CLUSTER · 14",
+			"i18n": {
+				"en": {
+					"caption": "Finally made it! Even though I had to rush over on a single-day-off Saturday, I still got to enjoy some genuinely great coffee. This amateur café owner (me) had his eyes opened visiting someone else's shop for the first time.\n\nMy friend walked through aroma, structure, and which beans suit which brewing methods so clearly—there's still so much to learn...",
+					"title": "A Quick Break at a Friend's Friend's Shop"
+				},
+				"ja": {
+					"caption": "やっと約束を果たせました！週休1日の土曜日に急いで向かったけれど、しっかり美味しいコーヒーを堪能。修行不足の店長（自分）はよそのお店に行って初めて目から鱗が落ちました。\n\nコーヒーの香りや構成、抽出方法ごとの豆の相性まで分かりやすく説明してくれて、まだまだ学ぶことが山ほどあるなぁと実感……。",
+					"title": "友達の友達のお店でひと休み"
+				},
+				"zh-cn": {
+					"caption": "终于赴约了！虽然是一个单休的周六赶去的不过还是好好喝了咖啡～ 学艺不精的店长（我）第一次去别人店里开眼了（对）\n\n朋友很清楚地讲解咖啡的香气、构成，还有讲到不同类型做法适配什么豆子，要了解的还有很多啊。。。",
+					"title": "朋友的朋友店里小憩"
+				},
+				"zh-tw": {
+					"caption": "終於赴約了！雖然是一個單休的週六趕去的不過還是好好喝了咖啡～ 學藝不精的店長（我）第一次去別人店裡開眼了（對）\n\n朋友很清楚地講解咖啡的香氣、構成，還有講到不同類型做法適配什麼豆子，要瞭解的還有很多啊。。。",
+					"title": "朋友的朋友店裡小憩"
+				}
+			},
+			"id": "29-friend-shop",
+			"items": [
+				{
+					"alt": "在朋友的朋友店里小憩",
+					"kind": "live",
+					"objectPosition": "50% 50%",
+					"order": 1,
+					"orientation": "landscape",
+					"stillFile": "29-friend-shop/01-friend-shop-01.jpg",
+					"videoFile": "29-friend-shop/01-friend-shop-01.mp4"
+				},
+				{
+					"alt": "MVIMG_20260510_144732.jpg",
+					"kind": "live",
+					"objectPosition": "50% 40%",
+					"order": 2,
+					"orientation": "portrait",
+					"stillFile": "29-friend-shop/02-friend-shop-02.jpg",
+					"videoFile": "29-friend-shop/02-friend-shop-02.mp4"
+				}
+			],
+			"publishOrder": 14,
+			"title": "朋友的朋友店里小憩"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "见站内文章[《我自己的嘉年华》](https://tito.cafe/posts/my-own-horizon-festival)。",
+			"chapterHint": "2026 · 05",
+			"eyebrow": "CLUSTER · 15",
+			"i18n": {
+				"en": {
+					"caption": "See the full post: [From Horizon 4 to Horizon 6, My Own Festival](https://tito.cafe/en/posts/my-own-horizon-festival).",
+					"title": "Forza Horizon 6"
+				},
+				"ja": {
+					"caption": "詳しくはブログ記事[『僕だけのフェスティバル（From Horizon 4 to Horizon 6）』](https://tito.cafe/ja/posts/my-own-horizon-festival)へ。",
+					"title": "Forza Horizon 6"
+				},
+				"zh-cn": {
+					"caption": "见站内文章[《我自己的嘉年华》](https://tito.cafe/posts/my-own-horizon-festival)。",
+					"title": "FH6 相关"
+				},
+				"zh-tw": {
+					"caption": "見站內文章[《我自己的嘉年華》](https://tito.cafe/zh-tw/posts/my-own-horizon-festival)。",
+					"title": "FH6 相關"
+				}
+			},
+			"id": "30-fh6",
+			"items": [
+				{
+					"alt": "客厅电视上的极限竞速地平线 6 界面",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 1,
+					"orientation": "landscape",
+					"stillFile": "30-fh6/01-fh6-tv.jpg"
+				},
+				{
+					"alt": "FH6 相关 见文章",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 2,
+					"orientation": "landscape",
+					"stillFile": "30-fh6/02-fh6-01.png"
+				},
+				{
+					"alt": "1707de59-d515-4cb2-b4cc-f5fe43c1eb4e.png",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 3,
+					"orientation": "landscape",
+					"stillFile": "30-fh6/03-fh6-02.png"
+				}
+			],
+			"publishOrder": 15,
+			"title": "FH6 相关"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "接上面说的入手了很多咖啡装备，最后还是喝了不少，一步步的把之前看的搞得全部替换了一遍。抱着买都买了不能不用的心态还是用了，不确定自己喝出了多少名堂但是沉下心来做这一件事情的时候还是很舒服很有趣，暂时放下各种事情不管是注水还是闻香，总是静下来了。\n\n制冰机也换成了方冰的款式，夏天的冷饮时间还是这么快乐哇。",
+			"chapterHint": "2026 · 03–07",
+			"eyebrow": "CLUSTER · 16",
+			"i18n": {
+				"en": {
+					"caption": "Following up on all the coffee gear I picked up—I ended up drinking plenty of it and gradually replaced pretty much my whole setup. Partly out of \"I already bought it, might as well use it,\" I kept brewing. Not sure how much of a connoisseur I actually became, but slowing down to focus on one simple ritual—pouring water, catching the aroma—always felt calm and grounding.\n\nI also upgraded to a square-ice maker. Summer iced-drink time is still pure joy.",
+					"title": "Falling Back Down the Coffee Rabbit Hole"
+				},
+				"ja": {
+					"caption": "さっきの話の続きでコーヒー器具をいろいろ買い揃え、なんだかんだ結構飲みました。前に気になっていた道具も少しずつ全部入れ替え完了。「せっかく買ったんだから使わないと」という気持ちもあったけれど、詳しいことが分かっているかはさておき、雑事を忘れてお湯を注いだり香りを楽しんだり、ひとつのことに集中する時間はやっぱり落ち着くし楽しいです。\n\n製氷機もキューブ氷タイプに買い替えて、夏のアイスドリンクタイムは今年も最高でした。",
+					"title": "飲んで飲んで飲みまくる"
+				},
+				"zh-cn": {
+					"caption": "接上面说的入手了很多咖啡装备，最后还是喝了不少，一步步的把之前看的搞得全部替换了一遍。抱着买都买了不能不用的心态还是用了，不确定自己喝出了多少名堂但是沉下心来做这一件事情的时候还是很舒服很有趣，暂时放下各种事情不管是注水还是闻香，总是静下来了。\n\n制冰机也换成了方冰的款式，夏天的冷饮时间还是这么快乐哇。",
+					"title": "喝喝喝喝喝喝喝"
+				},
+				"zh-tw": {
+					"caption": "接上面說的入手了很多咖啡裝備，最後還是喝了不少，一步步的把之前看的搞得全部替換了一遍。抱著買都買了不能不用的心態還是用了，不確定自己喝出了多少名堂但是沈下心來做這一件事情的時候還是很舒服很有趣，暫時放下各種事情不管是注水還是聞香，總是靜下來了。\n\n制冰機也換成了方冰的款式，夏天的冷飲時間還是這麼快樂哇。",
+					"title": "喝喝喝喝喝喝喝"
+				}
+			},
+			"id": "10-coffee-gear",
+			"items": [
+				{
+					"alt": "咖啡机到了所以这一年又开始投入很多时间在这上面了？",
+					"kind": "live",
+					"objectPosition": "50% 40%",
+					"order": 1,
+					"orientation": "portrait",
+					"stillFile": "10-coffee-gear/01-coffee-machine.jpg",
+					"videoFile": "10-coffee-gear/01-coffee-machine.mp4"
+				},
+				{
+					"alt": "老虎玻璃杯旁的冰气泡咖啡",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 2,
+					"orientation": "portrait",
+					"stillFile": "10-coffee-gear/02-coffee-iced-tiger.heic"
+				},
+				{
+					"alt": "IMG_20260424_222653.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 3,
+					"orientation": "portrait",
+					"stillFile": "10-coffee-gear/03-coffee-cup.jpg"
+				},
+				{
+					"alt": "工位的冷萃咖啡",
+					"kind": "live",
+					"objectPosition": "50% 40%",
+					"order": 4,
+					"orientation": "portrait",
+					"stillFile": "10-coffee-gear/04-coffee-cold-brew.jpg",
+					"videoFile": "10-coffee-gear/04-coffee-cold-brew.mp4"
+				},
+				{
+					"alt": "升级了咖啡磨",
+					"kind": "live",
+					"objectPosition": "50% 40%",
+					"order": 5,
+					"orientation": "portrait",
+					"stillFile": "10-coffee-gear/05-coffee-grinder.jpg",
+					"videoFile": "10-coffee-gear/05-coffee-grinder.mp4"
+				},
+				{
+					"alt": "咖啡装备",
+					"kind": "live",
+					"objectPosition": "50% 40%",
+					"order": 6,
+					"orientation": "portrait",
+					"stillFile": "10-coffee-gear/06-coffee-gear-01.jpg",
+					"videoFile": "10-coffee-gear/06-coffee-gear-01.mp4"
+				},
+				{
+					"alt": "MVIMG_20260618_200417.jpg",
+					"kind": "live",
+					"objectPosition": "50% 50%",
+					"order": 7,
+					"orientation": "landscape",
+					"stillFile": "10-coffee-gear/07-coffee-gear-02.jpg",
+					"videoFile": "10-coffee-gear/07-coffee-gear-02.mp4"
+				},
+				{
+					"alt": "MVIMG_20260622_202710.jpg",
+					"kind": "live",
+					"objectPosition": "50% 40%",
+					"order": 8,
+					"orientation": "portrait",
+					"stillFile": "10-coffee-gear/08-coffee-gear-03.jpg",
+					"videoFile": "10-coffee-gear/08-coffee-gear-03.mp4"
+				},
+				{
+					"alt": "升级制冰机",
+					"kind": "live",
+					"objectPosition": "50% 40%",
+					"order": 9,
+					"orientation": "portrait",
+					"stillFile": "10-coffee-gear/09-coffee-ice-maker.jpg",
+					"videoFile": "10-coffee-gear/09-coffee-ice-maker.mp4"
+				}
+			],
+			"publishOrder": 16,
+			"title": "喝喝喝喝喝喝喝"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "借给 [@批评机器人](https://space.bilibili.com/9219471/) 做视频的 13 mini 终于回归了，还是熟悉的小屏手感，只是当初刚寄出的时候 AI 还没成这个样子，13 mini 也还算堪用，现在就很难啦。什么都在变化，变了好多，变得好快。拿到手上的时候感觉好像年轻了两岁，我又要回到那个男大时期了吗。（[看看视频](https://www.bilibili.com/en/video/BV1kTVt6EE5h)）",
+			"chapterHint": "2026 · 06",
+			"eyebrow": "CLUSTER · 17",
+			"i18n": {
+				"en": {
+					"caption": "The iPhone 13 mini I lent to [@批评机器人](https://space.bilibili.com/9219471/) for a video finally came home. That familiar compact feel is still unbeatable—except back when I first shipped it out, AI wasn't even like this yet and the 13 mini still held up fine; now it's a lot tougher to daily-drive. Everything has changed so much, so fast. Holding it again somehow made me feel two years younger—am I back in my college days already? ([Watch the video](https://www.bilibili.com/en/video/BV1kTVt6EE5h))",
+					"title": "The Return of the iPhone 13 mini"
+				},
+				"ja": {
+					"caption": "動画撮影のために[@批评机器人](https://space.bilibili.com/9219471/)さんへ貸していたiPhone 13 miniがついに戻ってきました。懐かしいコンパクトな握り心地。ただ、送った当時はまだAIもここまでじゃなかったし13 miniも十分現役だったのに、今となっては少し厳しいですね。何もかもがすごく変わって、しかも速すぎる。手に取ったらなんだか2歳くらい若返った気分で、大学生時代に戻ったみたいです。（[動画はこちら](https://www.bilibili.com/en/video/BV1kTVt6EE5h)）",
+					"title": "iPhone 13 mini 帰還"
+				},
+				"zh-cn": {
+					"caption": "借给 [@批评机器人](https://space.bilibili.com/9219471/) 做视频的 13 mini 终于回归了，还是熟悉的小屏手感，只是当初刚寄出的时候 AI 还没成这个样子，13 mini 也还算堪用，现在就很难啦。什么都在变化，变了好多，变得好快。拿到手上的时候感觉好像年轻了两岁，我又要回到那个男大时期了吗。（[看看视频](https://www.bilibili.com/en/video/BV1kTVt6EE5h)）",
+					"title": "13 mini 回归"
+				},
+				"zh-tw": {
+					"caption": "借給 [@批評機器人](https://space.bilibili.com/9219471/) 做視頻的 13 mini 終於回歸了，還是熟悉的小屏手感，只是當初剛寄出的時候 AI 還沒成這個樣子，13 mini 也還算堪用，現在就很難啦。什麼都在變化，變了好多，變得好快。拿到手上的時候感覺好像年輕了兩歲，我又要回到那個男大時期了嗎。（[看看視頻](https://www.bilibili.com/en/video/BV1kTVt6EE5h)）",
+					"title": "13 mini 回歸"
+				}
+			},
+			"id": "41-13-mini-return",
+			"items": [
+				{
+					"alt": "13 mini 回归",
+					"kind": "live",
+					"objectPosition": "50% 50%",
+					"order": 1,
+					"orientation": "landscape",
+					"stillFile": "41-13-mini-return/01-13-mini-return.jpg",
+					"videoFile": "41-13-mini-return/01-13-mini-return.mp4"
+				}
+			],
+			"publishOrder": 17,
+			"title": "13 mini 回归"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "又是一年盛夏，顶着大太阳就这样出门。好像一直都很喜欢夏天，不知道因为什么，可能夏天也是接连不断发生的奇迹？\n\n可以稍微肆无忌惮的贪恋冷饮，在风起的时候感受穿过身体和衣服之间的凉爽，吃着重调味的食物一边出汗一边不停，虽然冬天懒懒的也会感觉身体在充电，可我果然还是更喜欢夏天吧。",
+			"chapterHint": "2026 · 06",
+			"eyebrow": "CLUSTER · 18",
+			"i18n": {
+				"en": {
+					"caption": "Another midsummer, heading straight out under the blazing sun. I've always loved summer—not even sure why, maybe because summer feels like a string of small miracles happening back to back?\n\nYou get to indulge in iced drinks without guilt, feel the breeze slip coolly under your shirt when the wind picks up, and keep eating boldly spiced food while sweating through it. Winter has its own lazy recharging charm, sure, but I still love summer best.",
+					"title": "Summer Outing"
+				},
+				"ja": {
+					"caption": "今年も真夏がやって来て、強い日差しの中そのまま外へ。昔からずっと夏が好きなんですよね。理由はよく分からないけれど、夏って小さな奇跡が立て続けに起きる季節だからかな？\n\n冷たい飲み物を思いっきり楽しんで、風が吹いた瞬間に服の間を抜ける涼しさを感じて、濃い味のものを汗だくになりながら夢中で食べる。冬ののんびり充電する感じも悪くないけど、やっぱり僕は夏がいちばん好きみたいです。",
+					"title": "夏のお出かけ"
+				},
+				"zh-cn": {
+					"caption": "又是一年盛夏，顶着大太阳就这样出门。好像一直都很喜欢夏天，不知道因为什么，可能夏天也是接连不断发生的奇迹？\n\n可以稍微肆无忌惮的贪恋冷饮，在风起的时候感受穿过身体和衣服之间的凉爽，吃着重调味的食物一边出汗一边不停，虽然冬天懒懒的也会感觉身体在充电，可我果然还是更喜欢夏天吧。",
+					"title": "夏日出游"
+				},
+				"zh-tw": {
+					"caption": "又是一年盛夏，頂著大太陽就這樣出門。好像一直都很喜歡夏天，不知道因為什麼，可能夏天也是接連不斷發生的奇跡？\n\n可以稍微肆無忌憚的貪戀冷飲，在風起的時候感受穿過身體和衣服之間的涼爽，吃著重調味的食物一邊出汗一邊不停，雖然冬天懶懶的也會感覺身體在充電，可我果然還是更喜歡夏天吧。",
+					"title": "夏日出遊"
+				}
+			},
+			"id": "11-frank-kayu-summer",
+			"items": [
+				{
+					"alt": "Frank & Kayu 夏日出游 · 四人对镜拍手绘版",
+					"kind": "photo",
+					"objectPosition": "50% 35%",
+					"order": 1,
+					"orientation": "portrait",
+					"stillFile": "11-frank-kayu-summer/01-fk-summer-01-sketch.jpg"
+				},
+				{
+					"alt": "2026-06-28-flashbackgold-10.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 2,
+					"orientation": "landscape",
+					"stillFile": "11-frank-kayu-summer/02-fk-summer-02.jpg"
+				},
+				{
+					"alt": "R0003620.JPG",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 3,
+					"orientation": "landscape",
+					"stillFile": "11-frank-kayu-summer/03-fk-summer-03.jpg"
+				},
+				{
+					"alt": "MVIMG_20260628_114646.jpg",
+					"kind": "live",
+					"objectPosition": "50% 40%",
+					"order": 4,
+					"orientation": "portrait",
+					"stillFile": "11-frank-kayu-summer/04-fk-summer-04.jpg",
+					"videoFile": "11-frank-kayu-summer/04-fk-summer-04.mp4"
+				},
+				{
+					"alt": "MVIMG_20260628_202342.jpg",
+					"kind": "live",
+					"objectPosition": "50% 50%",
+					"order": 5,
+					"orientation": "landscape",
+					"stillFile": "11-frank-kayu-summer/05-fk-summer-05.jpg",
+					"videoFile": "11-frank-kayu-summer/05-fk-summer-05.mp4"
+				},
+				{
+					"alt": "MVIMG_20260628_202825.jpg",
+					"kind": "live",
+					"objectPosition": "50% 50%",
+					"order": 6,
+					"orientation": "landscape",
+					"stillFile": "11-frank-kayu-summer/06-fk-summer-06.jpg",
+					"videoFile": "11-frank-kayu-summer/06-fk-summer-06.mp4"
+				},
+				{
+					"alt": "包上的蓝色狼/路卡利欧挂件",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 7,
+					"orientation": "landscape",
+					"stillFile": "11-frank-kayu-summer/08-fk-keychain.jpg"
+				}
+			],
+			"publishOrder": 18,
+			"title": "夏日出游"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "挑挑拣拣最后也是拽来一堆萌物开陪我上班啊，有时候工作一半走神发呆看着看着就忘了干啥了，反正上班嘛就这样消耗生命的事情，看点萌物还舒服一点呢。",
+			"chapterHint": "2026 · 05–08",
+			"eyebrow": "CLUSTER · 19",
+			"i18n": {
+				"en": {
+					"caption": "After picking and choosing, I ended up recruiting a whole squad of cute little Pokémon to keep me company at work. Sometimes I zone out mid-task staring at them and completely forget what I was doing—hey, work is already draining my life force anyway, might as well have something cute to look at.",
+					"title": "Desk Buddies on Duty"
+				},
+				"ja": {
+					"caption": "あれこれ選んだ結果、可愛い子たちをずらっと職場に連れてきてしまいました。仕事の途中でぼーっと眺めているうちに何をしていたか忘れることもあるけれど、どうせ仕事なんて命を削るものだし、可愛いものを見ながらの方が少しは気分が楽ですよね。",
+					"title": "デスクのポケモンたち"
+				},
+				"zh-cn": {
+					"caption": "挑挑拣拣最后也是拽来一堆萌物开陪我上班啊，有时候工作一半走神发呆看着看着就忘了干啥了，反正上班嘛就这样消耗生命的事情，看点萌物还舒服一点呢。",
+					"title": "工位宝可梦"
+				},
+				"zh-tw": {
+					"caption": "挑挑揀揀最後也是拽來一堆萌物開陪我上班啊，有時候工作一半走神發呆看著看著就忘了乾啥了，反正上班嘛就這樣消耗生命的事情，看點萌物還舒服一點呢。",
+					"title": "工位寶可夢"
+				}
+			},
+			"id": "12-desk-pokemon",
+			"items": [
+				{
+					"alt": "工位陪我一起上班的宝可梦",
+					"kind": "live",
+					"objectPosition": "50% 50%",
+					"order": 1,
+					"orientation": "landscape",
+					"stillFile": "12-desk-pokemon/01-desk-pkmn-01.jpg",
+					"videoFile": "12-desk-pokemon/01-desk-pkmn-01.mp4"
+				},
+				{
+					"alt": "MVIMG_20260708_152313.jpg",
+					"kind": "live",
+					"objectPosition": "50% 50%",
+					"order": 2,
+					"orientation": "landscape",
+					"stillFile": "12-desk-pokemon/02-desk-pkmn-02.jpg",
+					"videoFile": "12-desk-pokemon/02-desk-pkmn-02.mp4"
+				},
+				{
+					"alt": "MVIMG_20260804_104510.jpg",
+					"kind": "live",
+					"objectPosition": "50% 40%",
+					"order": 3,
+					"orientation": "portrait",
+					"stillFile": "12-desk-pokemon/03-desk-pkmn-03.jpg",
+					"videoFile": "12-desk-pokemon/03-desk-pkmn-03.mp4"
+				},
+				{
+					"alt": "MVIMG_20260804_104515.jpg",
+					"kind": "live",
+					"objectPosition": "50% 40%",
+					"order": 4,
+					"orientation": "portrait",
+					"stillFile": "12-desk-pokemon/04-desk-pkmn-04.jpg",
+					"videoFile": "12-desk-pokemon/04-desk-pkmn-04.mp4"
+				}
+			],
+			"publishOrder": 19,
+			"title": "工位宝可梦"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "我来玩洛已经忘了是因为什么玩的了，鉴于此今年还一连把开了的终末地、绝区零、星布谷地、地平线 6 都弃了，玩游戏对于我来说真的是一个耗精神的事情感觉真的很占我自己的一部分心智，所以最近不想玩的干脆就碰都不碰了，钱都花了不玩就不玩吧我累了！晚安！",
+			"chapterHint": "2026 · 05–08",
+			"eyebrow": "CLUSTER · 20",
+			"i18n": {
+				"en": {
+					"caption": "I don't even remember why I started playing Roco Kingdom. On a similar note, I ended up dropping Endfield, Zenless Zone Zero, Petit Planet, and Forza Horizon 6 this year too. Gaming genuinely takes mental energy for me and occupies a real chunk of headspace, so lately if I don't feel like playing, I just don't touch it at all. Already spent the money? Whatever, I'm tired! Goodnight!",
+					"title": "Roco Kingdom Notes"
+				},
+				"ja": {
+					"caption": "そもそも何がきっかけで始めたのかもう忘れてしまいました。ついでに今年は始めたばかりのエンドフィールド、ゼンゼロ、プチプラネット、フォルツァ ホライゾン6も軒並みリタイア。自分にとってゲームって結構頭と気力を使う趣味なので、最近は気が乗らないならいっそ触らないことにしました。課金済みでもやらないときはやらない、疲れた！おやすみ！",
+					"title": "ロコ・キングダム（洛克王国）"
+				},
+				"zh-cn": {
+					"caption": "我来玩洛已经忘了是因为什么玩的了，鉴于此今年还一连把开了的终末地、绝区零、星布谷地、地平线 6 都弃了，玩游戏对于我来说真的是一个耗精神的事情感觉真的很占我自己的一部分心智，所以最近不想玩的干脆就碰都不碰了，钱都花了不玩就不玩吧我累了！晚安！",
+					"title": "洛克王国"
+				},
+				"zh-tw": {
+					"caption": "我來玩洛已經忘了是因為什麼玩的了，鑒於此今年還一連把開了的終末地、絕區零、星布穀地、地平線 6 都棄了，玩遊戲對於我來說真的是一個耗精神的事情感覺真的很佔我自己的一部分心智，所以最近不想玩的乾脆就碰都不碰了，錢都花了不玩就不玩吧我累了！晚安！",
+					"title": "洛克王國"
+				}
+			},
+			"id": "13-rocom-world",
+			"items": [
+				{
+					"alt": "洛克王国相关",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 1,
+					"orientation": "landscape",
+					"stillFile": "13-rocom-world/01-rocom-01.png"
+				},
+				{
+					"alt": "MVIMG_20260712_141356.jpg",
+					"kind": "live",
+					"objectPosition": "50% 50%",
+					"order": 2,
+					"orientation": "landscape",
+					"stillFile": "13-rocom-world/02-rocom-02.jpg",
+					"videoFile": "13-rocom-world/02-rocom-02.mp4"
+				},
+				{
+					"alt": "15298417873753835081.png",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 3,
+					"orientation": "landscape",
+					"stillFile": "13-rocom-world/03-rocom-03.png"
+				}
+			],
+			"publishOrder": 20,
+			"title": "洛克王国"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "孝宝是从武汉首家官道开业开始的，不过宝睡（Pokémon Sleep）是年初就开始了。因为工作搬迁，搬到了距离家很远的地方，所以就想趁机改善一下睡眠。然后就把以前没怎么好好玩过的 Pokémon Sleep 又下载回来继续玩了。\n\n最开始只是为了监督自己好好睡觉，到后来呢，其实可能有一点偏离重心了，有时候会很在意抓到什么宝可梦。也刚好借着这个机会赶上了官道开业，孝宝这件事情就这样开始了。\n\n因为不想每天给手表充电，但又想继续留着 Pokémon Sleep 的睡眠数据，就换了支持接入的 Garmin 手表。结果图里这块 955 Solar 后来电池性能下降，寄回售后竟然免费换新成了 OLED 屏版的 965，也算是赚到了吗？\n\n不得不说的是，这一年的生活因为宝可梦真的丰富了很多。包括买了 RG Rotate、自己写 151 图鉴测验（好像讲过了）还有 TitoDex App 等等，花在有关宝可梦的事情上的时间也变得多了起来。\n\n所以，什么是你的最爱？",
+			"chapterHint": "2026 · 07–08",
+			"eyebrow": "CLUSTER · 21",
+			"i18n": {
+				"en": {
+					"caption": "My Pokémon spending era started when Wuhan's first official Pokémon Gym opened, though Pokémon Sleep actually began back at the start of the year. After the office moved way out from home, I figured I should finally fix my sleep schedule and redownloaded Pokémon Sleep, which I'd barely touched before.\n\nAt first it was just to keep myself sleeping on time, though somewhere along the way the focus drifted a bit—I started caring way too much about which Pokémon showed up. Then the official Gym opened right around then, and down the rabbit hole I went.\n\nNot wanting to charge my watch every single day—yet still wanting to keep syncing sleep data to Pokémon Sleep—I switched to a compatible Garmin watch. Turned out the battery on the Forerunner 955 Solar in the photo degraded, and when I sent it in for service they replaced it for free with the OLED Forerunner 965. Guess that counts as a win?\n\nHonestly, Pokémon made my year so much richer—from buying an RG Rotate to building a 151 Pokédex quiz (I think I mentioned that already) and coding the TitoDex app. I ended up pouring a lot of happy hours into Pokémon stuff.\n\nSo—what's your favorite?",
+					"title": "Summer Pokémon Haul & Switching to Garmin"
+				},
+				"ja": {
+					"caption": "ポケモンへの課金・グッズ沼は武漢初の公式ジム開店から始まりましたが、『Pokémon Sleep』自体は年明けから続けていました。職場の移転で家からかなり遠くなったのを機に睡眠を改善したくて、昔あまり遊んでいなかったポケスリを再インストールしたんです。\n\n最初はちゃんと寝るための監視役だったのに、途中から少し目的がずれてきて、どのポケモンが出るかばかり気にするように。ちょうどそのタイミングで公式ジムもオープンして、本格的に沼が始まりました。\n\n毎日腕時計を充電するのは面倒だけど、Pokémon Sleepの睡眠データはちゃんと連携させ続けたくて、対応しているGarminのスマートウォッチに乗り換えました。ところが写真のForerunner 955 Solarは途中でバッテリーが劣化してしまい、修理に出したらなんとOLED画面の965に無償交換されて戻ってきました。これってちょっと得したのかな？\n\nでも正直、ポケモンのおかげで今年一年の生活はすごく豊かになりました。RG Rotateを買ったり、初代151匹図鑑クイズを自作したり（前にも話したかも）、TitoDexアプリを作ったりと、ポケモン関連に使う時間がぐっと増えました。\n\nさて、あなたのお気に入りはどれ？",
+					"title": "夏のポケモンお布施＆Pokémon Sleep"
+				},
+				"zh-cn": {
+					"caption": "孝宝是从武汉首家官道开业开始的，不过宝睡（Pokémon Sleep）是年初就开始了。因为工作搬迁，搬到了距离家很远的地方，所以就想趁机改善一下睡眠。然后就把以前没怎么好好玩过的 Pokémon Sleep 又下载回来继续玩了。\n\n最开始只是为了监督自己好好睡觉，到后来呢，其实可能有一点偏离重心了，有时候会很在意抓到什么宝可梦。也刚好借着这个机会赶上了官道开业，孝宝这件事情就这样开始了。\n\n因为不想每天给手表充电，但又想继续留着 Pokémon Sleep 的睡眠数据，就换了支持接入的 Garmin 手表。结果图里这块 955 Solar 后来电池性能下降，寄回售后竟然免费换新成了 OLED 屏版的 965，也算是赚到了吗？\n\n不得不说的是，这一年的生活因为宝可梦真的丰富了很多。包括买了 RG Rotate、自己写 151 图鉴测验（好像讲过了）还有 TitoDex App 等等，花在有关宝可梦的事情上的时间也变得多了起来。\n\n所以，什么是你的最爱？",
+					"title": "孝宝（夏）与 Pokémon Sleep"
+				},
+				"zh-tw": {
+					"caption": "孝寶是從武漢首家官道開業開始的，不過寶睡（Pokémon Sleep）是年初就開始了。因為工作搬遷，搬到了距離家很遠的地方，所以就想趁機改善一下睡眠。然後就把以前沒怎麼好好玩過的 Pokémon Sleep 又下載回來繼續玩了。\n\n最開始只是為了監督自己好好睡覺，到後來呢，其實可能有一點偏離重心了，有時候會很在意抓到什麼寶可夢。也剛好借著這個機會趕上了官道開業，孝寶這件事情就這樣開始了。\n\n因為不想每天幫手錶充電，但又想繼續留著 Pokémon Sleep 的睡眠數據，就換了支援接入的 Garmin 手錶。結果圖裡這塊 955 Solar 後來電池效能下降，寄回售後竟然免費換新成了 OLED 螢幕版的 965，也算是賺到了嗎？\n\n不得不說的是，這一年的生活因為寶可夢真的豐富了很多。包括買了 RG Rotate、自己寫 151 圖鑒測驗（好像講過了）還有 TitoDex App 等等，花在有關寶可夢的事情上的時間也變得多了起來。\n\n所以，什麼是你的最愛？",
+					"title": "孝寶（夏）與 Pokémon Sleep"
+				}
+			},
+			"id": "15-pokemon-summer",
+			"items": [
+				{
+					"alt": "孝宝",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 1,
+					"orientation": "portrait",
+					"stillFile": "15-pokemon-summer/01-xiaobao-sum-01.jpg"
+				},
+				{
+					"alt": "mmexport1782691936399.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 2,
+					"orientation": "portrait",
+					"stillFile": "15-pokemon-summer/02-xiaobao-sum-02.jpg"
+				},
+				{
+					"alt": "MVIMG_20260629_185852.jpg",
+					"kind": "live",
+					"objectPosition": "50% 40%",
+					"order": 3,
+					"orientation": "portrait",
+					"stillFile": "15-pokemon-summer/03-xiaobao-sum-03.jpg",
+					"videoFile": "15-pokemon-summer/03-xiaobao-sum-03.mp4"
+				},
+				{
+					"alt": "MVIMG_20260703_200301.jpg",
+					"kind": "live",
+					"objectPosition": "50% 50%",
+					"order": 4,
+					"orientation": "landscape",
+					"stillFile": "15-pokemon-summer/04-xiaobao-sum-04-crop.jpg",
+					"videoFile": "15-pokemon-summer/04-xiaobao-sum-04-crop.mp4"
+				},
+				{
+					"alt": "MVIMG_20260704_194851.jpg",
+					"kind": "live",
+					"objectPosition": "50% 40%",
+					"order": 5,
+					"orientation": "portrait",
+					"stillFile": "15-pokemon-summer/05-xiaobao-sum-05.jpg",
+					"videoFile": "15-pokemon-summer/05-xiaobao-sum-05.mp4"
+				},
+				{
+					"alt": "MVIMG_20260708_222809.jpg",
+					"kind": "live",
+					"objectPosition": "50% 40%",
+					"order": 6,
+					"orientation": "portrait",
+					"stillFile": "15-pokemon-summer/06-xiaobao-sum-06.jpg",
+					"videoFile": "15-pokemon-summer/06-xiaobao-sum-06.mp4"
+				},
+				{
+					"alt": "又开始孝宝 因为不能不玩 Pokemon Sleep 但又不想每天充电从 AppleWatch 换到了 Garmin",
+					"kind": "live",
+					"objectPosition": "50% 40%",
+					"order": 7,
+					"orientation": "portrait",
+					"stillFile": "15-pokemon-summer/07-garmin-sleep-01.jpg",
+					"videoFile": "15-pokemon-summer/07-garmin-sleep-01.mp4"
+				},
+				{
+					"alt": "换上 Pokemon Sleep 火球鼠表盘的 Garmin 手表",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 8,
+					"orientation": "portrait",
+					"stillFile": "15-pokemon-summer/08-garmin-sleep-02.heic"
+				}
+			],
+			"publishOrder": 21,
+			"title": "孝宝（夏）与 Pokémon Sleep"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "七月底八月初，算是真正的盛夏了吧。因为前期加班换来的一天调休刚好在这个周五用掉了。真是晒人啊走来走去地汗都没有停过，一路上闲逛着聊些有的没的，工作日不上班就是爽吧，等待下一个假期中……",
+			"chapterHint": "2026 · 07",
+			"eyebrow": "CLUSTER · 22",
+			"i18n": {
+				"en": {
+					"caption": "Late July into early August—peak midsummer. I cashed in a comp day earned from earlier overtime on this Friday. The sun was relentless and I didn't stop sweating once while walking around, wandering aimlessly and chatting about nothing in particular. Not working on a weekday just hits different—already counting down to the next day off...",
+					"title": "Spots & Midsummer Arrival"
+				},
+				"ja": {
+					"caption": "7月末から8月初め、いよいよ本格的な真夏。残業で貯まった代休をちょうどこの金曜日に使いました。日差しが強烈で歩いている間ずっと汗が止まらなかったけれど、ぶらぶら散歩しながらたわいない話をする時間。平日に仕事が休みってやっぱり最高ですね。次の休みを待機中……。",
+					"title": "スポットと真夏の到来"
+				},
+				"zh-cn": {
+					"caption": "七月底八月初，算是真正的盛夏了吧。因为前期加班换来的一天调休刚好在这个周五用掉了。真是晒人啊走来走去地汗都没有停过，一路上闲逛着聊些有的没的，工作日不上班就是爽吧，等待下一个假期中……",
+					"title": "斑点与盛夏来袭"
+				},
+				"zh-tw": {
+					"caption": "七月底八月初，算是真正的盛夏了吧。因為前期加班換來的一天調休剛好在這個週五用掉了。真是曬人啊走來走去地汗都沒有停過，一路上閒逛著聊些有的沒的，工作日不上班就是爽吧，等待下一個假期中……",
+					"title": "斑點與盛夏來襲"
+				}
+			},
+			"id": "14-spots-midsummer",
+			"items": [
+				{
+					"alt": "斑点来袭和盛夏来袭",
+					"kind": "live",
+					"objectPosition": "50% 40%",
+					"order": 1,
+					"orientation": "portrait",
+					"stillFile": "14-spots-midsummer/01-spots-01.jpg",
+					"videoFile": "14-spots-midsummer/01-spots-01.mp4"
+				},
+				{
+					"alt": "MVIMG_20260731_134453.jpg",
+					"kind": "live",
+					"objectPosition": "50% 40%",
+					"order": 2,
+					"orientation": "portrait",
+					"stillFile": "14-spots-midsummer/02-spots-02.jpg",
+					"videoFile": "14-spots-midsummer/02-spots-02.mp4"
+				},
+				{
+					"alt": "MVIMG_20260731_160929.jpg",
+					"kind": "live",
+					"objectPosition": "50% 40%",
+					"order": 3,
+					"orientation": "portrait",
+					"stillFile": "14-spots-midsummer/03-spots-03.jpg",
+					"videoFile": "14-spots-midsummer/03-spots-03.mp4"
+				},
+				{
+					"alt": "MVIMG_20260731_160936.jpg",
+					"kind": "live",
+					"objectPosition": "50% 40%",
+					"order": 4,
+					"orientation": "portrait",
+					"stillFile": "14-spots-midsummer/04-spots-04.jpg",
+					"videoFile": "14-spots-midsummer/04-spots-04.mp4"
+				}
+			],
+			"publishOrder": 22,
+			"title": "斑点与盛夏来袭"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "其实本来是 520、521 的，但是鲨鱼老师七夕前画完的那就干脆——\n\n欢迎收看虎头的一个普通周末",
+			"chapterHint": "2026 · 08",
+			"eyebrow": "CLUSTER · 23",
+			"i18n": {
+				"en": {
+					"caption": "It was originally meant for 520/521, but since Shark finished it right before Qixi, let's just roll with it—\n\nWelcome to an ordinary weekend with Tiger and Tito.",
+					"title": "Qixi Festival Illustration"
+				},
+				"ja": {
+					"caption": "本当は5月20日・21日（告白の日）向けに頼んでいたものですが、ちょうど七夕の前に仕上がったのでそのまま——\n\n虎とトトのありふれた週末へようこそ。",
+					"title": "七夕のイラスト"
+				},
+				"zh-cn": {
+					"caption": "其实本来是 520、521 的，但是鲨鱼老师七夕前画完的那就干脆——\n\n欢迎收看虎头的一个普通周末",
+					"title": "七夕的图"
+				},
+				"zh-tw": {
+					"caption": "其實本來是 520、521 的，但是鯊魚老師七夕前畫完的那就乾脆——\n\n歡迎收看虎頭的一個普通週末",
+					"title": "七夕的圖"
+				}
+			},
+			"id": "43-qixi-art",
+			"items": [
+				{
+					"alt": "七夕的图",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 1,
+					"orientation": "landscape",
+					"stillFile": "43-qixi-art/01-qixi-art.png"
+				}
+			],
+			"publishOrder": 23,
+			"title": "七夕的图"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "vibe coding 副产物但是也不是不能用，起死回生一下",
+			"chapterHint": "2026 · 08",
+			"eyebrow": "CLUSTER · 24",
+			"i18n": {
+				"en": {
+					"caption": "A vibe-coding side product—not half bad, honestly. Brought an old Kindle back from the dead.",
+					"title": "Turning an Old Kindle into an E-Ink Dashboard"
+				},
+				"ja": {
+					"caption": "バイブコーディングの副産物だけど、意外と普通に使える。眠っていたKindleをちょっと蘇生してみました。",
+					"title": "古いKindleをE-Ink看板に改造"
+				},
+				"zh-cn": {
+					"caption": "vibe coding 副产物但是也不是不能用，起死回生一下",
+					"title": "老 Kindle 改造成墨水屏看板"
+				},
+				"zh-tw": {
+					"caption": "vibe coding 副產物但是也不是不能用，起死回生一下",
+					"title": "老 Kindle 改造成墨水屏看板"
+				}
+			},
+			"id": "44-kindle-eink",
+			"items": [
+				{
+					"alt": "许愿中 老 kindle 改造成了墨水屏看板",
+					"kind": "live",
+					"objectPosition": "50% 40%",
+					"order": 1,
+					"orientation": "portrait",
+					"stillFile": "44-kindle-eink/01-kindle-eink.jpg",
+					"videoFile": "44-kindle-eink/01-kindle-eink.mp4"
+				}
+			],
+			"publishOrder": 24,
+			"title": "老 Kindle 改造成墨水屏看板"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "人没到但是签绘到了感谢廖糖老师呜呜呜，当然也谢谢 Frank 帮我特意带了！",
+			"chapterHint": "2026 · 08–09",
+			"eyebrow": "CLUSTER · 25",
+			"i18n": {
+				"en": {
+					"caption": "Couldn't make it in person, yet the signed sketch still made it to me—thank you so much, Liao Tang! And huge thanks to Frank for going out of his way to bring it back for me!",
+					"title": "Signed Sketch from Liao Tang"
+				},
+				"ja": {
+					"caption": "本人は行けなかったのにサインイラストが届きました、廖糖先生本当にありがとうございます……！わざわざ持って帰ってくれたFrankにも大感謝！",
+					"title": "廖糖先生のサイン色紙"
+				},
+				"zh-cn": {
+					"caption": "人没到但是签绘到了感谢廖糖老师呜呜呜，当然也谢谢 Frank 帮我特意带了！",
+					"title": "廖糖老师签绘"
+				},
+				"zh-tw": {
+					"caption": "人沒到但是簽繪到了感謝廖糖老師嗚嗚嗚，當然也謝謝 Frank 幫我特意帶了！",
+					"title": "廖糖老師簽繪"
+				}
+			},
+			"id": "31-liaotang-sign",
+			"items": [
+				{
+					"alt": "人没到但是签绘到了感谢廖糖老师呜呜呜",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 1,
+					"orientation": "portrait",
+					"stillFile": "31-liaotang-sign/01-liaotang-sign-01.jpg"
+				},
+				{
+					"alt": "签绘（同上）",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 2,
+					"orientation": "square",
+					"stillFile": "31-liaotang-sign/02-liaotang-sign-02.jpg"
+				}
+			],
+			"publishOrder": 25,
+			"title": "廖糖老师签绘"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "如果没记错大概是这一年这段时间里最后一张咖啡师头的稿子 后面就开始养鬣狗了！",
+			"chapterHint": "2026 · 09",
+			"eyebrow": "CLUSTER · 26",
+			"i18n": {
+				"en": {
+					"caption": "If I remember right, this was the last commission of Barista Tito from that stretch of the year—right after this, the hyena era began!",
+					"title": "One Last Barista-Head Commission"
+				},
+				"ja": {
+					"caption": "記憶が正しければ、この時期に頼んだバリスタ姿のトトのイラストはこれが最後。この後からハイエナを育て始めました！",
+					"title": "バリスタ姿の最後のコミッション"
+				},
+				"zh-cn": {
+					"caption": "如果没记错大概是这一年这段时间里最后一张咖啡师头的稿子 后面就开始养鬣狗了！",
+					"title": "最后一张咖啡师头的稿子"
+				},
+				"zh-tw": {
+					"caption": "如果沒記錯大概是這一年這段時間里最後一張咖啡師頭的稿子 後面就開始養鬣狗了！",
+					"title": "最後一張咖啡師頭的稿子"
+				}
+			},
+			"id": "45-barista-last-comm",
+			"items": [
+				{
+					"alt": "如果没记错大概是这一年这段时间里最后一张咖啡师头的稿子 后面就开始养鬣狗了！",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 1,
+					"orientation": "portrait",
+					"stillFile": "45-barista-last-comm/01-barista-last-comm.png"
+				}
+			],
+			"publishOrder": 26,
+			"title": "最后一张咖啡师头的稿子"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "是刚工作的时候朋友提起想要做毛练手！于是就拜托了朋友这件事，后面一段时间里都没怎么去想不过也是因为一些巧合就在今年收到了！新毛首拍也交给了 Frank。\n\n怎么说呢，看着实体化的自己…还挺感慨的？虽然其实有时候也会想到这一步，但是从来没有想过真的能实现啊，虽然并不是什么多么难的事但还是觉得，有点不可思议。\n\n我算是一个混圈子的人吗？不算吗？我有或者没有会有什么区别吗？我其实也说不太上来，只是好像从这个时候起是有一些不一样的变化，或好或坏我也不太清楚，但是这种感觉暂时还不错吧~",
+			"chapterHint": "2026 · 09–10",
+			"eyebrow": "CLUSTER · 27",
+			"i18n": {
+				"en": {
+					"caption": "Back when I first started working, a friend mentioned wanting to practice making a fursuit, so I asked them to give mine a shot. I didn't think much about it for a while, and then by a chain of coincidences, it arrived this year! Naturally, I handed the debut photoshoot over to Frank.\n\nHow do I put it—seeing a physical version of my character felt weirdly moving. I'd pictured it occasionally, sure, yet never really thought it would actually happen. It's not some impossible feat, and still it felt surreal.\n\nDo I count as someone in the fandom? Or not? Would having a suit or not make any real difference? I honestly can't say. All I know is something subtly shifted from that moment on—whether for better or worse, I'm not sure yet, but for now it feels pretty good~",
+					"title": "First Fursuit Shoot"
+				},
+				"ja": {
+					"caption": "働き始めた頃に友達が「練習で着ぐるみを作ってみたい」と言っていたのでお願いしたんです。しばらく忘れていたのに、いろんな偶然が重なって今年ついに手元に届きました！初撮影はもちろんFrankにお願いしました。\n\nなんというか、自分のキャラクターが実体化した姿を見ると……結構グッとくるものがありますね。いつかそうなるかもと思ったことはあっても、本当に実現するとは想像していなかったので、大げさなことではないのに不思議な感覚でした。\n\n自分は界隈の人間なのか、そうじゃないのか。持っているかいないかで何か変わるのか。正直よく分からないけれど、この頃から少しずつ何かが変わり始めた気がしています。良い変化か悪い変化かはまだ分からないけれど、今のところ悪くない気分です〜。",
+					"title": "着ぐるみ初撮影"
+				},
+				"zh-cn": {
+					"caption": "是刚工作的时候朋友提起想要做毛练手！于是就拜托了朋友这件事，后面一段时间里都没怎么去想不过也是因为一些巧合就在今年收到了！新毛首拍也交给了 Frank。\n\n怎么说呢，看着实体化的自己…还挺感慨的？虽然其实有时候也会想到这一步，但是从来没有想过真的能实现啊，虽然并不是什么多么难的事但还是觉得，有点不可思议。\n\n我算是一个混圈子的人吗？不算吗？我有或者没有会有什么区别吗？我其实也说不太上来，只是好像从这个时候起是有一些不一样的变化，或好或坏我也不太清楚，但是这种感觉暂时还不错吧~",
+					"title": "拍毛（兽装初拍）"
+				},
+				"zh-tw": {
+					"caption": "是剛工作的時候朋友提起想要做毛練手！於是就拜託了朋友這件事，後面一段時間里都沒怎麼去想不過也是因為一些巧合就在今年收到了！新毛首拍也交給了 Frank。\n\n怎麼說呢，看著實體化的自己…還挺感慨的？雖然其實有時候也會想到這一步，但是從來沒有想過真的能實現啊，雖然並不是什麼多麼難的事但還是覺得，有點不可思議。\n\n我算是一個混圈子的人嗎？不算嗎？我有或者沒有會有什麼區別嗎？我其實也說不太上來，只是好像從這個時候起是有一些不一樣的變化，或好或壞我也不太清楚，但是這種感覺暫時還不錯吧~",
+					"title": "拍毛（獸裝初拍）"
+				}
+			},
+			"id": "16-fursuit-shoot",
+			"items": [
+				{
+					"alt": "有毛了？！",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 1,
+					"orientation": "landscape",
+					"stillFile": "16-fursuit-shoot/01-fursuit-01.jpg"
+				},
+				{
+					"alt": "拍毛",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 2,
+					"orientation": "portrait",
+					"stillFile": "16-fursuit-shoot/02-fursuit-02.jpg"
+				},
+				{
+					"alt": "IMG_20261002_182844.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 3,
+					"orientation": "portrait",
+					"stillFile": "16-fursuit-shoot/03-fursuit-03.jpg"
+				},
+				{
+					"alt": "IMG_20261002_182721.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 4,
+					"orientation": "landscape",
+					"stillFile": "16-fursuit-shoot/05-fursuit-05.jpg"
+				},
+				{
+					"alt": "Image_1792338509971_461.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 5,
+					"orientation": "portrait",
+					"stillFile": "16-fursuit-shoot/06-fursuit-06.jpg"
+				}
+			],
+			"publishOrder": 27,
+			"title": "拍毛（兽装初拍）"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "本意是想着反客流出门所以找了个小一点的地方！结果呢又是下雨然后民宿又踩了坑体验可以说是完全不好呀。。。和去年在咸宁订到的绝美（可能没有绝）私汤民宿比就是完全没办法比，最后还是提前一天打道回鄂 A 了，因为当时也没有想到天气会一直下雨，第二天去天坑下矿洞的时候应该是今年运动量最大的一次。已经不记得总共有多少级台阶了反正最后手表说让我好好休息，躺尸了。",
+			"chapterHint": "2026 · 10",
+			"eyebrow": "CLUSTER · 28",
+			"i18n": {
+				"en": {
+					"caption": "The whole idea was to dodge holiday crowds by picking a smaller town—only to get hit with non-stop rain and a disappointing Airbnb. Nowhere near the gorgeous (okay, maybe not *that* gorgeous) private hot-spring stay we found in Xianning last year. We ended up heading back to Wuhan a day early. Never expected it to rain the entire time, and climbing down into the sinkhole mine on day two was easily my biggest workout of the year. Lost count of how many steps there were; by the end my watch told me to get some rest, and I just collapsed.",
+					"title": "A Trip to Huangshi"
+				},
+				"ja": {
+					"caption": "連休の人混みを避けようと小さめの街を選んだはずが、あいにくの雨続きなうえに宿もハズレで散々な体験に……。去年咸寧で泊まった素敵な（言い過ぎかも）貸切温泉付きの宿とは比べ物にならず、結局予定より1日早く武漢へ帰りました。ずっと降り続くとは思っていなかったし、2日目に天坑の鉱山跡へ降りたときは今年いちばんの運動量だったはず。階段が何段あったか覚えていないけれど、最後にはスマートウォッチに「しっかり休んでください」と言われて完全にダウンしました。",
+					"title": "黄石にて"
+				},
+				"zh-cn": {
+					"caption": "本意是想着反客流出门所以找了个小一点的地方！结果呢又是下雨然后民宿又踩了坑体验可以说是完全不好呀。。。和去年在咸宁订到的绝美（可能没有绝）私汤民宿比就是完全没办法比，最后还是提前一天打道回鄂 A 了，因为当时也没有想到天气会一直下雨，第二天去天坑下矿洞的时候应该是今年运动量最大的一次。已经不记得总共有多少级台阶了反正最后手表说让我好好休息，躺尸了。",
+					"title": "在黄石"
+				},
+				"zh-tw": {
+					"caption": "本意是想著反客流出門所以找了個小一點的地方！結果呢又是下雨然後民宿又踩了坑體驗可以說是完全不好呀。。。和去年在咸寧訂到的絕美（可能沒有絕）私湯民宿比就是完全沒辦法比，最後還是提前一天打道回鄂 A 了，因為當時也沒有想到天氣會一直下雨，第二天去天坑下礦洞的時候應該是今年運動量最大的一次。已經不記得總共有多少級台階了反正最後手錶說讓我好好休息，躺屍了。",
+					"title": "在黃石"
+				}
+			},
+			"id": "18-huangshi-trip",
+			"items": [
+				{
+					"alt": "在黄石 这里我会多写",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 1,
+					"orientation": "landscape",
+					"stillFile": "18-huangshi-trip/01-huangshi-01.jpg"
+				},
+				{
+					"alt": "IMG20261003112747_30650.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 2,
+					"orientation": "landscape",
+					"stillFile": "18-huangshi-trip/02-huangshi-02.jpg"
+				},
+				{
+					"alt": "IMG20261003112926_30686.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 3,
+					"orientation": "portrait",
+					"stillFile": "18-huangshi-trip/03-huangshi-03.jpg"
+				},
+				{
+					"alt": "IMG20261003114749_30609.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 4,
+					"orientation": "portrait",
+					"stillFile": "18-huangshi-trip/04-huangshi-04.jpg"
+				},
+				{
+					"alt": "IMG20261003115648_30621.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 5,
+					"orientation": "portrait",
+					"stillFile": "18-huangshi-trip/05-huangshi-05.jpg"
+				},
+				{
+					"alt": "IMG20261003120043_30636.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 6,
+					"orientation": "portrait",
+					"stillFile": "18-huangshi-trip/06-huangshi-06.jpg"
+				},
+				{
+					"alt": "IMG20261003120158_30626.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 7,
+					"orientation": "portrait",
+					"stillFile": "18-huangshi-trip/07-huangshi-07.jpg"
+				},
+				{
+					"alt": "IMG20261003121112_30677.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 8,
+					"orientation": "portrait",
+					"stillFile": "18-huangshi-trip/08-huangshi-08.jpg"
+				},
+				{
+					"alt": "IMG20261003121436_30687.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 9,
+					"orientation": "portrait",
+					"stillFile": "18-huangshi-trip/09-huangshi-09.jpg"
+				},
+				{
+					"alt": "IMG20261003142130_30640.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 10,
+					"orientation": "portrait",
+					"stillFile": "18-huangshi-trip/10-huangshi-10.jpg"
+				},
+				{
+					"alt": "IMG20261003142139_30606.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 11,
+					"orientation": "landscape",
+					"stillFile": "18-huangshi-trip/11-huangshi-11.jpg"
+				},
+				{
+					"alt": "IMG20261003142646_30634.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 12,
+					"orientation": "landscape",
+					"stillFile": "18-huangshi-trip/12-huangshi-12.jpg"
+				},
+				{
+					"alt": "VID20261003142701_1793109770604.mp4",
+					"kind": "video",
+					"objectPosition": "50% 50%",
+					"order": 13,
+					"orientation": "landscape",
+					"videoFile": "18-huangshi-trip/13-huangshi-13.mp4"
+				},
+				{
+					"alt": "IMG20261003143108_30572.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 14,
+					"orientation": "portrait",
+					"stillFile": "18-huangshi-trip/14-huangshi-14.jpg"
+				},
+				{
+					"alt": "IMG20261003153535_30602.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 15,
+					"orientation": "portrait",
+					"stillFile": "18-huangshi-trip/15-huangshi-15.jpg"
+				},
+				{
+					"alt": "IMG20261003163150_30635.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 16,
+					"orientation": "portrait",
+					"stillFile": "18-huangshi-trip/16-huangshi-16.jpg"
+				},
+				{
+					"alt": "IMG20261003164222_30593.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 17,
+					"orientation": "portrait",
+					"stillFile": "18-huangshi-trip/17-huangshi-17.jpg"
+				},
+				{
+					"alt": "Flashback 胶片风格炸鸡餐",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 18,
+					"orientation": "landscape",
+					"stillFile": "18-huangshi-trip/18-huangshi-flashback-food.jpg"
+				}
+			],
+			"publishOrder": 28,
+			"title": "在黄石"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "一年一年一年一年的第四年，不停前进呀~",
+			"chapterHint": "2026 · 10",
+			"eyebrow": "CLUSTER · 29",
+			"i18n": {
+				"en": {
+					"caption": "Year after year—year four already. Let's keep moving forward~",
+					"title": "Tiger's Birthday"
+				},
+				"ja": {
+					"caption": "一年また一年と重ねて、もう4年目。これからもずっと前に進んでいこうね〜。",
+					"title": "虎の誕生日"
+				},
+				"zh-cn": {
+					"caption": "一年一年一年一年的第四年，不停前进呀~",
+					"title": "虎的生日"
+				},
+				"zh-tw": {
+					"caption": "一年一年一年一年的第四年，不停前進呀~",
+					"title": "虎的生日"
+				}
+			},
+			"id": "32-tiger-bday",
+			"items": [
+				{
+					"alt": "虎的生日",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 1,
+					"orientation": "portrait",
+					"stillFile": "32-tiger-bday/01-tiger-bday-01.jpg"
+				},
+				{
+					"alt": "虎的生日（同上）",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 2,
+					"orientation": "portrait",
+					"stillFile": "32-tiger-bday/02-tiger-bday-02.png"
+				}
+			],
+			"publishOrder": 29,
+			"title": "虎的生日"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "刚搬到新厂区之后就想换掉了，之前其实一直没有什么很必要的理由，虽然知道换的时候也不算是有吧。同事说午休时间我赶工的时候打字声音太大了，本着不打扰他打呼的好心最终换了这块 NuPhy Node 75，因为想要轻一点打字+小一点的配列就选择了这个。很喜欢很喜欢，回邮件都变得有点享受了起来。结果发现其实用了不到三个月就已经有使用痕迹了，果然还是上班打字最多了……",
+			"chapterHint": "2026 · 10",
+			"eyebrow": "CLUSTER · 30",
+			"i18n": {
+				"en": {
+					"caption": "I'd wanted to swap my office keyboard ever since we moved to the new campus, even without a strictly necessary excuse. Then a coworker mentioned my typing was too loud when I was rushing through tasks during lunch break—so, out of kindness not to disturb his snoring, I switched to a NuPhy Node 75 for a lighter feel and more compact layout. I love it so much that even replying to emails feels oddly enjoyable now. Less than three months in and it's already showing shine—turns out work really is where I do most of my typing...",
+					"title": "A Low-Profile Upgrade for My Desk"
+				},
+				"ja": {
+					"caption": "新しい拠点に引っ越した直後から買い替えたかったのですが、決定的な理由がないままでした。そんなとき同僚に「昼休みに仕事してる時の打鍵音が大きい」と言われ、彼のいびきを邪魔しないよう優しさでNuPhy Node 75に変更。軽めの打鍵感とコンパクトな配列が欲しくて選びましたが、これが本当に大当たりで、メール返信までちょっと楽しくなりました。ただ3ヶ月も経たないうちに使用感が出てきて、やっぱり一番タイピングしているのは職場なんだなと実感……。",
+					"title": "職場の新しいキーボード"
+				},
+				"zh-cn": {
+					"caption": "刚搬到新厂区之后就想换掉了，之前其实一直没有什么很必要的理由，虽然知道换的时候也不算是有吧。同事说午休时间我赶工的时候打字声音太大了，本着不打扰他打呼的好心最终换了这块 NuPhy Node 75，因为想要轻一点打字+小一点的配列就选择了这个。很喜欢很喜欢，回邮件都变得有点享受了起来。结果发现其实用了不到三个月就已经有使用痕迹了，果然还是上班打字最多了……",
+					"title": "工位新键盘"
+				},
+				"zh-tw": {
+					"caption": "剛搬到新廠區之後就想換掉了，之前其實一直沒有什麼很必要的理由，雖然知道換的時候也不算是有吧。同事說午休時間我趕工的時候打字聲音太大了，本著不打擾他打呼的好心最終換了這塊 NuPhy Node 75，因為想要輕一點打字+小一點的配列就選擇了這個。很喜歡很喜歡，回郵件都變得有點享受了起來。結果發現其實用了不到三個月就已經有使用痕跡了，果然還是上班打字最多了……",
+					"title": "工位新鍵盤"
+				}
+			},
+			"id": "19-desk-keyboard",
+			"items": [
+				{
+					"alt": "工位的新键盘 本来只是单纯想换结果换了之后发现矮轴打字真舒服啊还是应该在工位打字最多的地方换个看着喜欢打字喜欢的键盘",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 1,
+					"orientation": "landscape",
+					"stillFile": "19-desk-keyboard/01-keyboard-01.jpg"
+				},
+				{
+					"alt": "IMG20261023111114_30057.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 2,
+					"orientation": "landscape",
+					"stillFile": "19-desk-keyboard/02-keyboard-02.jpg"
+				},
+				{
+					"alt": "IMG20261023111152_30065.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 3,
+					"orientation": "landscape",
+					"stillFile": "19-desk-keyboard/03-keyboard-03.jpg"
+				},
+				{
+					"alt": "VID20261023111545.mp4",
+					"kind": "video",
+					"objectPosition": "50% 50%",
+					"order": 4,
+					"orientation": "portrait",
+					"videoFile": "19-desk-keyboard/04-keyboard-04.mp4"
+				},
+				{
+					"alt": "VID20261023113310.mp4",
+					"kind": "video",
+					"objectPosition": "50% 50%",
+					"order": 5,
+					"orientation": "portrait",
+					"videoFile": "19-desk-keyboard/05-keyboard-05.mp4"
+				}
+			],
+			"publishOrder": 30,
+			"title": "工位新键盘"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "什么是你的最爱？\n\n目前来说应该是利欧路和火球鼠吧…大概。这半年武汉连开了三家宝可梦道馆钱包听完也死了，万圣节前夕在家附近的道馆刷到了去年的万圣节火球鼠返场，想着去新馆看看刚好可以凑个满赠，结果压根没有！\n\n当天因为大家都在万圣节出游人也是十二分的多啊，为了避开一点所以干脆坐了新开的 12 号线环线，环线就是没有太环，最后反正都绕了这么久了干脆就回家附近买吧，还是带回家啦~",
+			"chapterHint": "2026 · 10–11",
+			"eyebrow": "CLUSTER · 31",
+			"i18n": {
+				"en": {
+					"caption": "What's your favorite?\n\nRight now it's probably Riolu and Cyndaquil... maybe. Wuhan opened three Pokémon Gyms in six months, which pretty much killed my wallet. Right before Halloween, I spotted last year's Halloween Cyndaquil restocked at the Gym near home, thought I'd check a newer location to hit a spend-bonus threshold—and they didn't even have it!\n\nEveryone was out for Halloween so the crowds were wild. Trying to dodge them, I rode the newly opened Metro Line 12 loop—except the loop wasn't quite looping yet. After all that detouring, I just headed back to my neighborhood Gym and brought it home anyway~",
+					"title": "Halloween Cyndaquil & Local Gym Finds"
+				},
+				"ja": {
+					"caption": "あなたのお気に入りは？\n\n今のところはリオルとヒノアラシかな……たぶん。この半年で武漢にポケモン公式ジムが立て続けに3店舗もオープンして、財布が悲鳴を上げています。ハロウィン前夜、家の近くのジムで去年のハロウィンヒノアラシが再販されているのを見かけて、せっかくなら新しい店舗でノベルティの金額合わせをしようと思ったら、そっちには置いていない！\n\n当日はハロウィンのお出かけ客で超満員。人混みを避けようと新しく開通した地下鉄12号線の環状線に乗ったものの、まだ完全な環状ではなくて大回りする羽目に。結局そのまま地元のジムに戻って無事お迎えしました〜。",
+					"title": "ハロウィンヒノアラシとジムグッズ"
+				},
+				"zh-cn": {
+					"caption": "什么是你的最爱？\n\n目前来说应该是利欧路和火球鼠吧…大概。这半年武汉连开了三家宝可梦道馆钱包听完也死了，万圣节前夕在家附近的道馆刷到了去年的万圣节火球鼠返场，想着去新馆看看刚好可以凑个满赠，结果压根没有！\n\n当天因为大家都在万圣节出游人也是十二分的多啊，为了避开一点所以干脆坐了新开的 12 号线环线，环线就是没有太环，最后反正都绕了这么久了干脆就回家附近买吧，还是带回家啦~",
+					"title": "万圣节火球鼠与道馆周边"
+				},
+				"zh-tw": {
+					"caption": "什麼是你的最愛？\n\n目前來說應該是利歐路和火球鼠吧…大概。這半年武漢連開了三家寶可夢道館錢包聽完也死了，萬聖節前夕在家附近的道館刷到了去年的萬聖節火球鼠返場，想著去新館看看剛好可以湊個滿贈，結果壓根沒有！\n\n當天因為大家都在萬聖節出遊人也是十二分的多啊，為了避開一點所以乾脆坐了新開的 12 號線環線，環線就是沒有太環，最後反正都繞了這麼久了乾脆就回家附近買吧，還是帶回家啦~",
+					"title": "萬聖節火球鼠與道館周邊"
+				}
+			},
+			"id": "21-halloween-gym",
+			"items": [
+				{
+					"alt": "宝可梦门店橱窗「什么是你的最爱？」",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 1,
+					"orientation": "landscape",
+					"stillFile": "21-halloween-gym/01-pkmn-window.heic"
+				},
+				{
+					"alt": "万圣节出去结果最后绕了一大圈还是在家最近的道馆买到了万圣节火球鼠",
+					"kind": "live",
+					"objectPosition": "50% 50%",
+					"order": 2,
+					"orientation": "landscape",
+					"stillFile": "21-halloween-gym/02-halloween-01.jpg",
+					"videoFile": "21-halloween-gym/02-halloween-01.mp4"
+				},
+				{
+					"alt": "MVIMG_20261031_183752.jpg",
+					"kind": "live",
+					"objectPosition": "50% 40%",
+					"order": 3,
+					"orientation": "portrait",
+					"stillFile": "21-halloween-gym/03-halloween-02.jpg",
+					"videoFile": "21-halloween-gym/03-halloween-02.mp4"
+				},
+				{
+					"alt": "家附近道馆的周边",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 4,
+					"orientation": "landscape",
+					"stillFile": "21-halloween-gym/04-gym-merch.jpg"
+				}
+			],
+			"publishOrder": 31,
+			"title": "万圣节火球鼠与道馆周边"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "是上面说的做 TitoDex 的时候 vibe coding 的副产物，无意间在小红书上刷到了这个叫 glance 小屏的产品，感觉到一些 UI 细节很有趣，所以在还没收到产品的时候试着复刻了一下，等真的收到之后确实是还有很多没上手看到的细节没做到啊。\n\n不过今年好像通过这个实现了不少东西，帮忙做了[学校广播站的活动](https://radio.tito.cafe)，做了一半的每日设计打卡和亚克力预览，做了 blog 还有孝宝的时候搞了网页图鉴和 1025 MV 切图工具，以及本站点的全部翻新。\n\n工作上也用这些提效了不少，就是不提效可能是做都做不完吧，有点不可思议的撑下来了，我真厉害啊。",
+			"chapterHint": "2026 · 11",
+			"eyebrow": "CLUSTER · 32",
+			"i18n": {
+				"en": {
+					"caption": "Another vibe-coding side project from when I was building TitoDex. I stumbled across this little Glance desk display on Xiaohongshu, loved some of its UI details, and tried recreating it before the actual hardware even arrived. Once I finally had it in hand, there were definitely plenty of tactile details I hadn't noticed beforehand.\n\nStill, vibe coding let me ship a ton of things this year: helping out with [a campus radio station event](https://radio.tito.cafe), half-built daily design check-ins and an acrylic charm previewer, this blog, a web Pokédex and a 1025 MV frame-slicing tool during my Pokémon spree, plus a full overhaul of tito.cafe.\n\nIt sped up my day job a lot too—honestly, without it I probably wouldn't have finished everything on time. Somehow I pulled through. Pretty proud of myself.",
+					"title": "Vibe-Coding a Glance Mini Display"
+				},
+				"ja": {
+					"caption": "TitoDexを作っていた時のバイブコーディング副産物。小紅書（RED）でGlanceという小型ディスプレイを見かけてUIの細部が面白いなと思い、実物が届く前に自分で再現してみました。いざ届いて触ってみると、実機を見ないと分からないこだわりがまだまだたくさんありましたね。\n\nでも今年はバイブコーディングのおかげでいろんなものを形にできました。[学校の放送部イベントサイト](https://radio.tito.cafe)の手伝い、作りかけの毎日デザイン記録やアクキープレビュー、ブログ構築に、ポケモン沼の勢いで作ったWeb図鑑や1025 MVの切り出しツール、そしてこのサイト全体のフルリニューアルまで。\n\n仕事でもかなり効率化できて、というか効率化しないと終わらなかった気がします。なんだかんだ乗り切れた自分、えらい！",
+					"title": "Glanceミニディスプレイをバイブコーディングで再現"
+				},
+				"zh-cn": {
+					"caption": "是上面说的做 TitoDex 的时候 vibe coding 的副产物，无意间在小红书上刷到了这个叫 glance 小屏的产品，感觉到一些 UI 细节很有趣，所以在还没收到产品的时候试着复刻了一下，等真的收到之后确实是还有很多没上手看到的细节没做到啊。\n\n不过今年好像通过这个实现了不少东西，帮忙做了[学校广播站的活动](https://radio.tito.cafe)，做了一半的每日设计打卡和亚克力预览，做了 blog 还有孝宝的时候搞了网页图鉴和 1025 MV 切图工具，以及本站点的全部翻新。\n\n工作上也用这些提效了不少，就是不提效可能是做都做不完吧，有点不可思议的撑下来了，我真厉害啊。",
+					"title": "Vibe 复刻 Glance 小屏"
+				},
+				"zh-tw": {
+					"caption": "是上面說的做 TitoDex 的時候 vibe coding 的副產物，無意間在小紅書上刷到了這個叫 glance 小屏的產品，感覺到一些 UI 細節很有趣，所以在還沒收到產品的時候試著復刻了一下，等真的收到之後確實是還有很多沒上手看到的細節沒做到啊。\n\n不過今年好像通過這個實現了不少東西，幫忙做了[學校廣播站的活動](https://radio.tito.cafe)，做了一半的每日設計打卡和亞克力預覽，做了 blog 還有孝寶的時候搞了網頁圖鑒和 1025 MV 切圖工具，以及本站點的全部翻新。\n\n工作上也用這些提效了不少，就是不提效可能是做都做不完吧，有點不可思議的撐下來了，我真厲害啊。",
+					"title": "Vibe 復刻 Glance 小屏"
+				}
+			},
+			"id": "22-glance-mini-screen",
+			"items": [
+				{
+					"alt": "vibe 复刻 glance 小屏",
+					"kind": "live",
+					"objectPosition": "50% 40%",
+					"order": 1,
+					"orientation": "portrait",
+					"stillFile": "22-glance-mini-screen/01-glance-01.jpg",
+					"videoFile": "22-glance-mini-screen/01-glance-01.mp4"
+				},
+				{
+					"alt": "IMG_20261121_160239.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 2,
+					"orientation": "portrait",
+					"stillFile": "22-glance-mini-screen/02-glance-02.jpg"
+				},
+				{
+					"alt": "VID_20261123_214509.mp4",
+					"kind": "video",
+					"objectPosition": "50% 50%",
+					"order": 3,
+					"orientation": "portrait",
+					"videoFile": "22-glance-mini-screen/03-glance-03.mp4"
+				}
+			],
+			"publishOrder": 32,
+			"title": "Vibe 复刻 Glance 小屏"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "因为最开始接触 furry 是因为明日方舟里的斑点！最开始的设定图只有填色模板所以最后阴差阳错的都按照狼来当做设定了。后来朋友有画过一次鬣狗版相近取色挑染的版本，因为今年有收到毛了所以就在想是不是该养这个孩子了！遂开始\n\n找あておん老师约稿是因为很早的时候有关注过画的斑点！后来有段时间很沉迷听 EstyDK 有发现 Esty 的 header 图和 PNGTuber 都是あておん画的！刚好看到有 Skeb 委托开放第一次 Skeb 就这样约出去了。后来也有顺带约了 Bug Clicker 和 PNGTuber！以及本站 home 页和 REWIND 文章的图。Hyena-Pro のあておん！\n\n趁着这张图（鬣狗头+狼头）顺带尝试做了亚克力和一些あておん自己画过的图的小卡和周边，第一次尝试寄菜鸟国际也是顺利下车了，不得不说还挺便宜的吗，寄到日本折合返现的猫超卡最后才三十几块？总之也是有顺利收到了！颇有一种很早时候和异地的笔友互寄信件的感觉，嘛，总之来年也多多指教啦。\n\n哦对了 BUGClicker 下载链接附在这里，欢迎大家来用呀：[简体中文](https://rewind-assets.tito.cafe/downloads/bugclicker/Tito-BUGClicker-zh-cn.cvclk) · [繁體中文](https://rewind-assets.tito.cafe/downloads/bugclicker/Tito-BUGClicker-zh-tw.cvclk) · [English](https://rewind-assets.tito.cafe/downloads/bugclicker/Tito-BUGClicker-en.cvclk) · [日本語](https://rewind-assets.tito.cafe/downloads/bugclicker/Tito-BUGClicker-ja.cvclk)（[全语言打包](https://rewind-assets.tito.cafe/downloads/bugclicker/Tito-BUGClicker-all.zip)）。",
+			"chapterHint": "2026 · 11",
+			"eyebrow": "CLUSTER · 33",
+			"i18n": {
+				"en": {
+					"caption": "My very first step into furry was actually Spot from Arknights! Back then I only had a coloring base for my ref sheet, so by pure accident my fursona ended up as a wolf. Later a friend drew a hyena version with similar colors and highlights—and since my fursuit arrived this year, I thought, why not finally raise this kid too? So here we are.\n\nI commissioned あておん because I'd followed their Spot fanart way back! Then during a phase when I was hooked on EstyDK, I noticed Esty's header and PNGTuber were both drawn by あておん too. Their Skeb happened to open, so I sent out my very first Skeb request—and went on to commission a Bug Clicker, a PNGTuber, plus the new homepage art and REWIND illustration for this site. Truly the Hyena-Pro, あておん!\n\nTaking the chance with this illustration (Hyena Tito + Wolf Tito), I also tried making acrylic charms along with photocards and little goods from some of あておん's own drawings. It was my first time shipping overseas with Cainiao International, and it went smoothly—honestly surprisingly cheap too, coming out to just thirty-something RMB to Japan after the cashback card. Either way, it arrived safe and sound! It felt a bit like exchanging letters with a long-distance pen pal back in the day. Anyway, looking forward to another great year ahead!\n\nOh right, here are the BUGClicker downloads—feel free to try it out: [English](https://rewind-assets.tito.cafe/downloads/bugclicker/Tito-BUGClicker-en.cvclk) · [简体中文](https://rewind-assets.tito.cafe/downloads/bugclicker/Tito-BUGClicker-zh-cn.cvclk) · [繁體中文](https://rewind-assets.tito.cafe/downloads/bugclicker/Tito-BUGClicker-zh-tw.cvclk) · [日本語](https://rewind-assets.tito.cafe/downloads/bugclicker/Tito-BUGClicker-ja.cvclk) ([All languages .zip](https://rewind-assets.tito.cafe/downloads/bugclicker/Tito-BUGClicker-all.zip)).",
+					"title": "hyena-tito"
+				},
+				"ja": {
+					"caption": "そもそもケモノに触れたきっかけは『アークナイツ』のスポットだったんです！最初のキャラシートは塗り絵テンプレートしかなかったせいで、成り行きでオオカミ設定になってしまいました。その後、友達が似た配色とメッシュのハイエナ版を描いてくれて、今年ちょうど着ぐるみも届いたことだし「そろそろこの子も育てようかな！」と始めてみました。\n\nあておんさんに依頼したのは、ずっと前に描かれていたスポットのイラストをフォローしていたから！その後EstyDKにハマっていた時期に、EstyのヘッダーもPNGTuberもあておんさん作だと気づいて、ちょうどSkebが開いていたので人生初のSkebを依頼しました。そこからBug ClickerやPNGTuber、さらにはこのサイトのトップ絵とREWIND記事のイラストまでお願いすることに。まさにハイエナのプロ、あておんさん！\n\nせっかくこのイラスト（ハイエナ姿＋オオカミ姿）を描いてもらったので、ついでにアクキーや、あておんさん自身が描いたイラストのトレカや小物グッズも作ってみました。初めて菜鳥国際（Cainiao）で海外発送にチャレンジしたけれど無事成功——日本まで送ってキャッシュバック分を差し引いたら30元ちょっとしかかからなくて、意外と安くてびっくり。ともあれちゃんと届いてよかったです！なんだか昔、遠く離れたペンパルと手紙をやり取りしていたみたいな感覚で嬉しかったな。まあ、来年もどうぞよろしくお願いします！\n\nそうそう、BUGClickerのダウンロードリンクも置いておくので、よかったらぜひ使ってみてくださいね：[日本語](https://rewind-assets.tito.cafe/downloads/bugclicker/Tito-BUGClicker-ja.cvclk) · [简体中文](https://rewind-assets.tito.cafe/downloads/bugclicker/Tito-BUGClicker-zh-cn.cvclk) · [繁體中文](https://rewind-assets.tito.cafe/downloads/bugclicker/Tito-BUGClicker-zh-tw.cvclk) · [English](https://rewind-assets.tito.cafe/downloads/bugclicker/Tito-BUGClicker-en.cvclk)（[全言語まとめ .zip](https://rewind-assets.tito.cafe/downloads/bugclicker/Tito-BUGClicker-all.zip)）。",
+					"title": "ハイエナ姿のトトを育てる"
+				},
+				"zh-cn": {
+					"caption": "因为最开始接触 furry 是因为明日方舟里的斑点！最开始的设定图只有填色模板所以最后阴差阳错的都按照狼来当做设定了。后来朋友有画过一次鬣狗版相近取色挑染的版本，因为今年有收到毛了所以就在想是不是该养这个孩子了！遂开始\n\n找あておん老师约稿是因为很早的时候有关注过画的斑点！后来有段时间很沉迷听 EstyDK 有发现 Esty 的 header 图和 PNGTuber 都是あておん画的！刚好看到有 Skeb 委托开放第一次 Skeb 就这样约出去了。后来也有顺带约了 Bug Clicker 和 PNGTuber！以及本站 home 页和 REWIND 文章的图。Hyena-Pro のあておん！\n\n趁着这张图（鬣狗头+狼头）顺带尝试做了亚克力和一些あておん自己画过的图的小卡和周边，第一次尝试寄菜鸟国际也是顺利下车了，不得不说还挺便宜的吗，寄到日本折合返现的猫超卡最后才三十几块？总之也是有顺利收到了！颇有一种很早时候和异地的笔友互寄信件的感觉，嘛，总之来年也多多指教啦。\n\n哦对了 BUGClicker 下载链接附在这里，欢迎大家来用呀：[简体中文](https://rewind-assets.tito.cafe/downloads/bugclicker/Tito-BUGClicker-zh-cn.cvclk) · [繁體中文](https://rewind-assets.tito.cafe/downloads/bugclicker/Tito-BUGClicker-zh-tw.cvclk) · [English](https://rewind-assets.tito.cafe/downloads/bugclicker/Tito-BUGClicker-en.cvclk) · [日本語](https://rewind-assets.tito.cafe/downloads/bugclicker/Tito-BUGClicker-ja.cvclk)（[全语言打包](https://rewind-assets.tito.cafe/downloads/bugclicker/Tito-BUGClicker-all.zip)）。",
+					"title": "养鬣狗头"
+				},
+				"zh-tw": {
+					"caption": "因為最開始接觸 furry 是因為明日方舟里的斑點！最開始的設定圖只有填色模板所以最後陰差陽錯的都按照狼來當做設定了。後來朋友有畫過一次鬣狗版相近取色挑染的版本，因為今年有收到毛了所以就在想是不是該養這個孩子了！遂開始\n\n找あておん老師約稿是因為很早的時候有關注過畫的斑點！後來有段時間很沈迷聽 EstyDK 有發現 Esty 的 header 圖和 PNGTuber 都是あておん畫的！剛好看到有 Skeb 委託開放第一次 Skeb 就這樣約出去了。後來也有順帶約了 Bug Clicker 和 PNGTuber！以及本站 home 頁和 REWIND 文章的圖。Hyena-Pro のあておん！\n\n趁著這張圖（鬣狗頭+狼頭）順帶嘗試做了亞克力和一些あておん自己畫過的圖的小卡和周邊，第一次嘗試寄菜鳥國際也是順利下車了，不得不說還挺便宜的嗎，寄到日本折合返現的貓超卡最後才三十幾塊？總之也是有順利收到了！頗有一種很早時候和異地的筆友互寄信件的感覺，嘛，總之來年也多多指教啦。\n\n哦對了 BUGClicker 下載鏈接附在這裡，歡迎大家來用呀：[簡體中文](https://rewind-assets.tito.cafe/downloads/bugclicker/Tito-BUGClicker-zh-cn.cvclk) · [繁體中文](https://rewind-assets.tito.cafe/downloads/bugclicker/Tito-BUGClicker-zh-tw.cvclk) · [English](https://rewind-assets.tito.cafe/downloads/bugclicker/Tito-BUGClicker-en.cvclk) · [日本語](https://rewind-assets.tito.cafe/downloads/bugclicker/Tito-BUGClicker-ja.cvclk)（[全語言打包](https://rewind-assets.tito.cafe/downloads/bugclicker/Tito-BUGClicker-all.zip)）。",
+					"title": "養鬣狗頭"
+				}
+			},
+			"id": "20-atheon-hyena",
+			"items": [
+				{
+					"alt": "养鬣狗头 あておん 合集",
+					"kind": "video",
+					"objectPosition": "50% 50%",
+					"order": 1,
+					"orientation": "landscape",
+					"videoFile": "20-atheon-hyena/01-atheon-01.mp4"
+				},
+				{
+					"alt": "4178526-1.png",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 2,
+					"orientation": "square",
+					"stillFile": "20-atheon-hyena/02-atheon-02.png"
+				},
+				{
+					"alt": "IMG_20261123_204912.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 3,
+					"orientation": "square",
+					"stillFile": "20-atheon-hyena/03-atheon-03.jpg"
+				},
+				{
+					"alt": "养鬣狗头",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 4,
+					"orientation": "landscape",
+					"stillFile": "20-atheon-hyena/05-hyena-extra-01.png"
+				},
+				{
+					"alt": "养鬣狗头",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 5,
+					"orientation": "portrait",
+					"stillFile": "20-atheon-hyena/06-hyena-extra-02.png"
+				}
+			],
+			"publishOrder": 33,
+			"title": "养鬣狗头"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "用手冲咖啡的方式冲了一下这个薄荷巧克力红茶，结果意外的很好喝啊？\n\n今年除了买各种咖啡道具感觉还有一点就是愿意在这个上面花一点时间，能够静下心来也算是一件好事吧。虽然说呢感觉闲的时间太少了。。。",
+			"chapterHint": "2026 · 11",
+			"eyebrow": "CLUSTER · 34",
+			"i18n": {
+				"en": {
+					"caption": "Tried brewing this mint-chocolate black tea like a pour-over coffee, and it turned out surprisingly delicious?\n\nBeyond buying all the coffee gear this year, I think the real win was being willing to spend a little time on it—slowing down to focus is a good thing, even if free time still felt way too scarce...",
+					"title": "Pour-Over Mint Chocolate Black Tea"
+				},
+				"ja": {
+					"caption": "ハンドドリップの要領でチョコミント紅茶を淹れてみたら、意外とすごく美味しい！？\n\n今年はコーヒー器具をいろいろ買っただけでなく、こういうことに少し時間をかけられるようになったのも良かった点かなと思います。落ち着く時間を持てるのはいいことですよね。まあ、暇な時間自体が少なすぎる気もするけれど……。",
+					"title": "ハンドドリップのチョコミント紅茶"
+				},
+				"zh-cn": {
+					"caption": "用手冲咖啡的方式冲了一下这个薄荷巧克力红茶，结果意外的很好喝啊？\n\n今年除了买各种咖啡道具感觉还有一点就是愿意在这个上面花一点时间，能够静下心来也算是一件好事吧。虽然说呢感觉闲的时间太少了。。。",
+					"title": "手冲薄荷巧克力红茶"
+				},
+				"zh-tw": {
+					"caption": "用手衝咖啡的方式衝了一下這個薄荷巧克力紅茶，結果意外的很好喝啊？\n\n今年除了買各種咖啡道具感覺還有一點就是願意在這個上面花一點時間，能夠靜下心來也算是一件好事吧。雖然說呢感覺閒的時間太少了。。。",
+					"title": "手衝薄荷巧克力紅茶"
+				}
+			},
+			"id": "48-mint-choc-tea",
+			"items": [
+				{
+					"alt": "没事冲了薄荷巧克力红茶的茶汤 还挺好喝的按照手冲咖啡的方式冲的",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 1,
+					"orientation": "portrait",
+					"stillFile": "48-mint-choc-tea/01-mint-choc-tea.jpg"
+				}
+			],
+			"publishOrder": 34,
+			"title": "手冲薄荷巧克力红茶"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "偶然挖到的宝藏小画师？！\n\n我觉得这个姿势真帅吧所以灵机一动想到这个标题了（对\n\n不然今年本来什么都不想写来着\n\n双手类似快门的动作感觉也很像标题栏的最大化，应用界面从 App 窗口直接扩展到整个屏幕，就是想要这样的自我",
+			"chapterHint": "2026 · 11",
+			"eyebrow": "CLUSTER · 35",
+			"i18n": {
+				"en": {
+					"caption": "Stumbled upon a hidden-gem artist?!\n\nI thought this pose looked so cool that it sparked the title right on the spot—otherwise I honestly wasn't planning to write anything this year at all.\n\nThe two hands framing like a camera shutter also remind me of the maximize button on a window title bar: an app expanding straight from a small window to fill the whole screen. That's the kind of self I want to be.",
+					"title": "Inspiration Behind \"Maximize Self\""
+				},
+				"ja": {
+					"caption": "偶然見つけた隠れた名絵師さん！？\n\nこのポーズがあまりにもかっこよくて、閃いたのが今年のタイトルです（本当）。それがなかったら今年は何も書かないつもりだったくらい。\n\n両手でシャッターを切るような仕草が、タイトルバーの「最大化」ボタンにも見えて——アプリが小さなウィンドウから画面いっぱいに広がるみたいに、自分自身もそうありたいなと思いました。",
+					"title": "「最大化自我」タイトルのインスピレーション"
+				},
+				"zh-cn": {
+					"caption": "偶然挖到的宝藏小画师？！\n\n我觉得这个姿势真帅吧所以灵机一动想到这个标题了（对\n\n不然今年本来什么都不想写来着\n\n双手类似快门的动作感觉也很像标题栏的最大化，应用界面从 App 窗口直接扩展到整个屏幕，就是想要这样的自我",
+					"title": "最大化自我灵感"
+				},
+				"zh-tw": {
+					"caption": "偶然挖到的寶藏小畫師？！\n\n我覺得這個姿勢真帥吧所以靈機一動想到這個標題了（對\n\n不然今年本來什麼都不想寫來著\n\n雙手類似快門的動作感覺也很像標題欄的最大化，應用界面從 App 窗口直接擴展到整個屏幕，就是想要這樣的自我",
+					"title": "最大化自我靈感"
+				}
+			},
+			"id": "34-maximize-self",
+			"items": [
+				{
+					"alt": "Image_1795000840360_606.png",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 1,
+					"orientation": "landscape",
+					"stillFile": "34-maximize-self/02-maximize-self-02.png"
+				}
+			],
+			"publishOrder": 35,
+			"title": "最大化自我灵感"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "祝贺优秀的人能在任何地方闪闪发光！新一年的生活也敬请期待吧～",
+			"chapterHint": "2026 · 11",
+			"eyebrow": "CLUSTER · 36",
+			"i18n": {
+				"en": {
+					"caption": "Cheers to brilliant people shining wherever they go! Looking forward to what the new year brings~",
+					"title": "Celebratory BBQ for Rachel's Offer"
+				},
+				"ja": {
+					"caption": "優秀な人はどこへ行っても輝けるね、本当におめでとう！新しい一年の生活も楽しみにしてるよ〜。",
+					"title": "内定祝いの焼肉"
+				},
+				"zh-cn": {
+					"caption": "祝贺优秀的人能在任何地方闪闪发光！新一年的生活也敬请期待吧～",
+					"title": "offer 之烤"
+				},
+				"zh-tw": {
+					"caption": "祝賀優秀的人能在任何地方閃閃發光！新一年的生活也敬請期待吧～",
+					"title": "offer 之烤"
+				}
+			},
+			"id": "23-rachel-offer-bbq",
+			"items": [
+				{
+					"alt": "祝贺 Rachel 斩获 offer 的烧烤！",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 1,
+					"orientation": "landscape",
+					"stillFile": "23-rachel-offer-bbq/01-rachel-bbq-01.jpg"
+				},
+				{
+					"alt": "IMG_20261127_193247.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 2,
+					"orientation": "landscape",
+					"stillFile": "23-rachel-offer-bbq/02-rachel-bbq-02.jpg"
+				},
+				{
+					"alt": "IMG_20261127_194603.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 3,
+					"orientation": "landscape",
+					"stillFile": "23-rachel-offer-bbq/03-rachel-bbq-03.jpg"
+				},
+				{
+					"alt": "IMG_20261127_200232.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 4,
+					"orientation": "landscape",
+					"stillFile": "23-rachel-offer-bbq/04-rachel-bbq-04.jpg"
+				},
+				{
+					"alt": "IMG_20261127_200630.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 5,
+					"orientation": "portrait",
+					"stillFile": "23-rachel-offer-bbq/05-rachel-bbq-05.jpg"
+				},
+				{
+					"alt": "IMG_20261127_202759.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 6,
+					"orientation": "landscape",
+					"stillFile": "23-rachel-offer-bbq/06-rachel-bbq-06.jpg"
+				}
+			],
+			"publishOrder": 36,
+			"title": "offer 之烤"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "周一虎突然发来一个视频说「白玉」这家店搞活动手机号里有四位 1 连号可以拿 11 张 100 元无门槛代金券共计 1100？！还有这种好事当然不能错过了，遂在那个周末去核验登记，结果就是这 1100 只在当月有效，所以还是狂吃了两个周末啊还好都有朋友来一起解决掉了，感觉还是最开始二百块的团购套餐好吃一点因为分量刚好。吃多了还是挺腻的。。。",
+			"chapterHint": "2026 · 11",
+			"eyebrow": "CLUSTER · 37",
+			"i18n": {
+				"en": {
+					"caption": "On Monday, Tiger suddenly sent a video saying this BBQ spot \"Baiyu\" was running a promo: if your phone number has four 1s in a row, you get eleven ¥100 no-minimum vouchers—¥1,100 total?! No way I'm passing that up. Went over that weekend to verify and claim them, only to realize the ¥1,100 expired at the end of the month. So we went on a two-weekend BBQ marathon—thank goodness friends came to help finish it all. Honestly though, the original ¥200 group-buy set tasted better because the portion was just right. Too much BBQ gets heavy fast...",
+					"title": "BBQ Night with Halu (& a 11.11 Voucher)"
+				},
+				"ja": {
+					"caption": "月曜日に虎から突然動画が送られてきて、「白玉」という焼肉店で電話番号に『1』が4つ連続していると100元分の無条件クーポンが11枚、合計1,100元もらえるとのこと！？そんな美味しい話を見逃すわけがなく、週末にさっそく登録しに行ったら有効期限がなんと当月中のみ。おかげで2週連続で焼肉を食べまくる羽目になりましたが、友達が一緒に消化してくれて助かりました。ただ正直、最初の200元セットの方が量もちょうど良くて美味しかったかも。食べすぎるとさすがに重たいですね……。",
+					"title": "Haluとの焼肉と11.11クーポン"
+				},
+				"zh-cn": {
+					"caption": "周一虎突然发来一个视频说「白玉」这家店搞活动手机号里有四位 1 连号可以拿 11 张 100 元无门槛代金券共计 1100？！还有这种好事当然不能错过了，遂在那个周末去核验登记，结果就是这 1100 只在当月有效，所以还是狂吃了两个周末啊还好都有朋友来一起解决掉了，感觉还是最开始二百块的团购套餐好吃一点因为分量刚好。吃多了还是挺腻的。。。",
+					"title": "和 halu 的烧烤与双十一券"
+				},
+				"zh-tw": {
+					"caption": "週一虎突然發來一個視頻說「白玉」這家店搞活動手機號里有四位 1 連號可以拿 11 張 100 元無門檻代金券共計 1100？！還有這種好事當然不能錯過了，遂在那個週末去核驗登記，結果就是這 1100 只在當月有效，所以還是狂吃了兩個週末啊還好都有朋友來一起解決掉了，感覺還是最開始二百塊的團購套餐好吃一點因為分量剛好。吃多了還是挺膩的。。。",
+					"title": "和 halu 的燒烤與雙十一券"
+				}
+			},
+			"id": "24-halu-bbq",
+			"items": [
+				{
+					"alt": "双十一烧烤 100 元代金券截图",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 1,
+					"orientation": "portrait",
+					"stillFile": "24-halu-bbq/01-bbq-voucher.png"
+				},
+				{
+					"alt": "和 halu 一起的烧烤！",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 2,
+					"orientation": "landscape",
+					"stillFile": "24-halu-bbq/02-halu-bbq.jpg"
+				}
+			],
+			"publishOrder": 37,
+			"title": "和 halu 的烧烤与双十一券"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "想起来在前年的这个时间，无意中带着虎去附近学校看红枫。这次则是虎提起的，还是一样带着瓶水就进去乱逛。走走停停抬头看看枫叶，爬上小山包又抄近路返回。虎笑着说你拿着个矿泉水瓶一样像老头子，老头子就不也是头嘛~",
+			"chapterHint": "2026 · 12",
+			"eyebrow": "CLUSTER · 38",
+			"i18n": {
+				"en": {
+					"caption": "Remembered how around this same time two years ago, I randomly brought Tiger to a nearby campus to see the red maples. This time it was Tiger who brought it up—same routine, just grabbed a bottle of water and wandered in. Strolling and pausing to look up at the leaves, climbing a little hill and taking a shortcut back. Tiger laughed that carrying a water bottle made me look like an old man (\"lǎotóuzi\"). Hey, \"old man\" still has \"Tito\" in it~",
+					"title": "When the Maples Turned Red"
+				},
+				"ja": {
+					"caption": "一昨年のちょうど今頃、たまたま虎を近くの大学へ紅葉狩りに連れて行ったのを思い出しました。今回は虎の方から誘ってくれて、相変わらずペットボトルの水を片手にぶらぶら散歩。立ち止まって紅葉を見上げ、小さな丘に登って近道で帰る。虎に「水筒じゃなくてペットボトル持って歩くのおじいちゃんみたい」と笑われたけれど、まあ僕の名前にも「頭（トト）」が入ってるしね〜。",
+					"title": "紅葉の季節"
+				},
+				"zh-cn": {
+					"caption": "想起来在前年的这个时间，无意中带着虎去附近学校看红枫。这次则是虎提起的，还是一样带着瓶水就进去乱逛。走走停停抬头看看枫叶，爬上小山包又抄近路返回。虎笑着说你拿着个矿泉水瓶一样像老头子，老头子就不也是头嘛~",
+					"title": "枫叶红了"
+				},
+				"zh-tw": {
+					"caption": "想起來在前年的這個時間，無意中帶著虎去附近學校看紅楓。這次則是虎提起的，還是一樣帶著瓶水就進去亂逛。走走停停抬頭看看楓葉，爬上小山包又抄近路返回。虎笑著說你拿著個礦泉水瓶一樣像老頭子，老頭子就不也是頭嘛~",
+					"title": "楓葉紅了"
+				}
+			},
+			"id": "25-autumn-maple",
+			"items": [
+				{
+					"alt": "枫叶红了",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 1,
+					"orientation": "portrait",
+					"stillFile": "25-autumn-maple/01-maple-01.jpg"
+				},
+				{
+					"alt": "IMG_20261129_134156.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 2,
+					"orientation": "landscape",
+					"stillFile": "25-autumn-maple/02-maple-02.jpg"
+				},
+				{
+					"alt": "MVIMG_20261129_135515.jpg",
+					"kind": "live",
+					"objectPosition": "50% 40%",
+					"order": 3,
+					"orientation": "portrait",
+					"stillFile": "25-autumn-maple/03-maple-03.jpg",
+					"videoFile": "25-autumn-maple/03-maple-03.mp4"
+				},
+				{
+					"alt": "IMG_20261129_135808.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 4,
+					"orientation": "portrait",
+					"stillFile": "25-autumn-maple/04-maple-04.jpg"
+				}
+			],
+			"publishOrder": 38,
+			"title": "枫叶红了"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "不知道这阵火怎么吹过来的不过吃了，有点像大号糖葫芦？但是苹果本身就很好吃啊多吃点吧（嚼嚼嚼",
+			"chapterHint": "2026 · 11–12",
+			"eyebrow": "CLUSTER · 39",
+			"i18n": {
+				"en": {
+					"caption": "Not sure where this trend came from, but I tried it anyway—kinda like an oversized tanghulu? Apples are delicious on their own though, so I'm not complaining (munch munch).",
+					"title": "Candy Apples"
+				},
+				"ja": {
+					"caption": "どこから流行りだしたのか分からないけれど食べてみました。ちょっと大きなサンザシ飴みたい？でもりんご自体が美味しいからどんどん食べちゃいます（もぐもぐ）。",
+					"title": "りんご飴"
+				},
+				"zh-cn": {
+					"caption": "不知道这阵火怎么吹过来的不过吃了，有点像大号糖葫芦？但是苹果本身就很好吃啊多吃点吧（嚼嚼嚼",
+					"title": "苹果糖"
+				},
+				"zh-tw": {
+					"caption": "不知道這陣火怎麼吹過來的不過吃了，有點像大號糖葫蘆？但是蘋果本身就很好吃啊多吃點吧（嚼嚼嚼",
+					"title": "蘋果糖"
+				}
+			},
+			"id": "35-candy-apple",
+			"items": [
+				{
+					"alt": "苹果糖～",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 1,
+					"orientation": "portrait",
+					"stillFile": "35-candy-apple/01-candy-apple-01.jpg"
+				},
+				{
+					"alt": "苹果糖（同上）",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 2,
+					"orientation": "landscape",
+					"stillFile": "35-candy-apple/02-candy-apple-02.jpg"
+				}
+			],
+			"publishOrder": 39,
+			"title": "苹果糖"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "Apple Music 年度歌单这么早就出了吗，果然还是网易云的比较真年终啊，有人想看主包的年终的点这里",
+			"chapterHint": "2026 · 12",
+			"eyebrow": "CLUSTER · 40",
+			"i18n": {
+				"en": {
+					"caption": "Apple Music Replay dropped this early? NetEase Cloud Music still feels like the real year-end wrap-up—if anyone wants to check out my year-end playlist, click here.",
+					"title": "Year-End Playlist (Basically a Resignation Letter)"
+				},
+				"ja": {
+					"caption": "Apple Musicの年間リプレイってこんなに早く出るんだっけ？やっぱり年末感があるのは網易雲音楽の方だなぁ。僕の年間まとめを見てみたい人はこちらからどうぞ。",
+					"title": "年間プレイリスト（もはや退職届）"
+				},
+				"zh-cn": {
+					"caption": "Apple Music 年度歌单这么早就出了吗，果然还是网易云的比较真年终啊，有人想看主包的年终的点这里",
+					"title": "年度歌单（辞职信）"
+				},
+				"zh-tw": {
+					"caption": "Apple Music 年度歌單這麼早就出了嗎，果然還是網易雲的比較真年終啊，有人想看主包的年終的點這裡",
+					"title": "年度歌單（辭職信）"
+				}
+			},
+			"id": "49-yearly-playlist",
+			"items": [
+				{
+					"alt": "这么早就出年度歌单了果然是辞职信",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 1,
+					"orientation": "portrait",
+					"stillFile": "49-yearly-playlist/01-yearly-playlist.jpg"
+				}
+			],
+			"publishOrder": 40,
+			"title": "年度歌单（辞职信）"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "不说了懂我的都知道我喜欢利欧路了，请欣赏⬆️",
+			"chapterHint": "2026 · 10–12",
+			"eyebrow": "CLUSTER · 41",
+			"i18n": {
+				"en": {
+					"caption": "Enough said—if you know me, you know how much I love Riolu. Please enjoy ⬆️",
+					"title": "Aura Season: Riolu & Lucario"
+				},
+				"ja": {
+					"caption": "もう何も言わなくていいですよね。僕を知っている人ならリオル大好きなのはご存じのはず、どうぞご覧ください⬆️",
+					"title": "秋冬のポケモンお布施（リオル＆ルカリオ）"
+				},
+				"zh-cn": {
+					"caption": "不说了懂我的都知道我喜欢利欧路了，请欣赏⬆️",
+					"title": "孝宝（秋冬 · 利欧路与路卡利欧）"
+				},
+				"zh-tw": {
+					"caption": "不說了懂我的都知道我喜歡利歐路了，請欣賞⬆️",
+					"title": "孝寶（秋冬 · 利歐路與路卡利歐）"
+				}
+			},
+			"id": "26-lucario-winter",
+			"items": [
+				{
+					"alt": "路卡利欧手套 也是孝宝",
+					"kind": "video",
+					"objectPosition": "50% 50%",
+					"order": 1,
+					"orientation": "portrait",
+					"videoFile": "26-lucario-winter/01-lucario-gloves.mp4"
+				},
+				{
+					"alt": "第一发抽到了利欧路 孝宝",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 2,
+					"orientation": "landscape",
+					"stillFile": "26-lucario-winter/02-riolu-pull.jpg"
+				},
+				{
+					"alt": "IMG_20261212_174103.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 3,
+					"orientation": "landscape",
+					"stillFile": "26-lucario-winter/04-lucario-jacket-02.jpg"
+				},
+				{
+					"alt": "孝宝 利欧路真的很萌有没有动一下的",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 4,
+					"orientation": "portrait",
+					"stillFile": "26-lucario-winter/05-riolu-01.jpg"
+				},
+				{
+					"alt": "IMG_20261215_223531.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 5,
+					"orientation": "portrait",
+					"stillFile": "26-lucario-winter/06-riolu-02.jpg"
+				},
+				{
+					"alt": "IMG_20261215_223611.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 6,
+					"orientation": "portrait",
+					"stillFile": "26-lucario-winter/07-riolu-03.jpg"
+				},
+				{
+					"alt": "IMG_20261215_223626.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 7,
+					"orientation": "portrait",
+					"stillFile": "26-lucario-winter/08-riolu-04.jpg"
+				},
+				{
+					"alt": "IMG_20261215_223648.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 8,
+					"orientation": "portrait",
+					"stillFile": "26-lucario-winter/09-riolu-05.jpg"
+				},
+				{
+					"alt": "带狗回家！",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 9,
+					"orientation": "portrait",
+					"stillFile": "26-lucario-winter/10-dog-home-01.jpg"
+				},
+				{
+					"alt": "IMG_20261204_224741.jpg",
+					"kind": "live",
+					"objectPosition": "50% 50%",
+					"order": 10,
+					"orientation": "square",
+					"stillFile": "26-lucario-winter/11-dog-home-02.jpg",
+					"videoFile": "26-lucario-winter/11-dog-home-02.mp4"
+				}
+			],
+			"publishOrder": 41,
+			"title": "孝宝（秋冬 · 利欧路与路卡利欧）"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "拜托了年度委托的其中之一，因为感觉看起来很温暖所以就用作了新的 home 页图！\n\n谢谢你啦 あておん",
+			"chapterHint": "2026 · 12",
+			"eyebrow": "CLUSTER · 42",
+			"i18n": {
+				"en": {
+					"caption": "One of my annual commissions—it felt so warm that I made it the new homepage illustration!\n\nThank you, あておん.",
+					"title": "Annual Commission for the New Homepage"
+				},
+				"ja": {
+					"caption": "今年お願いした記念コミッションのひとつ。すごく温かみのある雰囲気だったので、そのまま新しいトップページのイラストにしました！\n\nあておんさん、本当にありがとう。",
+					"title": "年間コミッション（新しいトップページ絵）"
+				},
+				"zh-cn": {
+					"caption": "拜托了年度委托的其中之一，因为感觉看起来很温暖所以就用作了新的 home 页图！\n\n谢谢你啦 あておん",
+					"title": "年度委托（新 Home 页图）"
+				},
+				"zh-tw": {
+					"caption": "拜託了年度委託的其中之一，因為感覺看起來很溫暖所以就用作了新的 home 頁圖！\n\n謝謝你啦 あておん",
+					"title": "年度委託（新 Home 頁圖）"
+				}
+			},
+			"id": "51-annual-comm-home",
+			"items": [
+				{
+					"alt": "拜托了年度委托的其中之一，因为感觉看起来很温暖所以就用作了新的 home 页图！",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 1,
+					"orientation": "square",
+					"stillFile": "51-annual-comm-home/01-annual-comm-home.png"
+				}
+			],
+			"publishOrder": 42,
+			"title": "年度委托（新 Home 页图）"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "上面图画成了雪地里，然后就顺手把 tito.cafe 风格焕新了，首页用那张插图的时候顺手写了一句冬天来了下雪了吗结果就真的下雪了，好冷！",
+			"chapterHint": "2026 · 12",
+			"eyebrow": "CLUSTER · 43",
+			"i18n": {
+				"en": {
+					"caption": "The illustration right above was set in the snow, so I went ahead and refreshed tito.cafe for winter. When I put it on the homepage, I casually wrote \"Winter's here—is it snowing yet?\"—and then it actually snowed. Freezing!",
+					"title": "It Actually Snowed"
+				},
+				"ja": {
+					"caption": "上のイラストが雪景色だったので、そのまま勢いで tito.cafe も冬仕様にリニューアル。トップページに載せたとき、何気なく「冬になったけど雪は降ったかな」と書いたら本当に降ってしまいました。寒い！",
+					"title": "本当に雪が降った"
+				},
+				"zh-cn": {
+					"caption": "上面图画成了雪地里，然后就顺手把 tito.cafe 风格焕新了，首页用那张插图的时候顺手写了一句冬天来了下雪了吗结果就真的下雪了，好冷！",
+					"title": "真的下雪了"
+				},
+				"zh-tw": {
+					"caption": "上面圖畫成了雪地裡，然後就順手把 tito.cafe 風格煥新了，首頁用那張插圖的時候順手寫了一句冬天來了下雪了嗎結果就真的下雪了，好冷！",
+					"title": "真的下雪了"
+				}
+			},
+			"id": "37-first-snow",
+			"items": [
+				{
+					"alt": "真的下雪了 好大学",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 1,
+					"orientation": "landscape",
+					"stillFile": "37-first-snow/01-snow-01.jpg"
+				},
+				{
+					"alt": "IMG_20261216_095415.jpg",
+					"kind": "photo",
+					"objectPosition": "50% 50%",
+					"order": 2,
+					"orientation": "landscape",
+					"stillFile": "37-first-snow/02-snow-02.jpg"
+				}
+			],
+			"publishOrder": 43,
+			"title": "真的下雪了"
+		},
+		{
+			"aspectRatio": "4 / 3",
+			"caption": "那么祝你冬日快乐呀，过个暖冬吧～",
+			"chapterHint": "2026 · 12",
+			"eyebrow": "CLUSTER · 44",
+			"i18n": {
+				"en": {
+					"caption": "Wishing you a happy winter—stay warm and cozy~",
+					"title": "Black & Gold Glass Pine Tree"
+				},
+				"ja": {
+					"caption": "それでは素敵な冬になりますように、暖かく過ごしてね〜",
+					"title": "黒金の小さなガラスツリー"
+				},
+				"zh-cn": {
+					"caption": "那么祝你冬日快乐呀，过个暖冬吧～",
+					"title": "黑金小玻璃松"
+				},
+				"zh-tw": {
+					"caption": "那麼祝你冬日快樂呀，過個暖冬吧～",
+					"title": "黑金小玻璃松"
+				}
+			},
+			"id": "52-glass-pine",
+			"items": [
+				{
+					"alt": "黑金小玻璃松！虽然自己没抽但是刚好收到了想要的颜色真不错啊",
+					"kind": "photo",
+					"objectPosition": "50% 40%",
+					"order": 1,
+					"orientation": "portrait",
+					"stillFile": "52-glass-pine/01-glass-pine.jpg"
+				}
+			],
+			"publishOrder": 44,
+			"title": "黑金小玻璃松"
+		}
+	]
+}

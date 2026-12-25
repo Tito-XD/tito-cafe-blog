@@ -21,10 +21,9 @@ const t = getMessages(locale);
 const allPosts = await getPostsForLocale(locale, false, 'desc');
 const annualPosts = allPosts
 	.filter((item) => isAnnualPost(item.post))
-	.slice(0, 2);
-const annualIds = new Set(annualPosts.map((item) => item.post.id));
+	.slice(0, 1);
 const recentRegularPosts = allPosts
-	.filter((item) => !annualIds.has(item.post.id))
+	.filter((item) => !isAnnualPost(item.post))
 	.slice(0, 4);
 
 const localizedTools = getLocalizedTools(locale);

@@ -1,0 +1,140 @@
+---
+interface Props {
+	src: string;
+	alt: string;
+	caption?: string;
+}
+
+const { src, alt, caption } = Astro.props;
+---
+
+<figure class="chapter-slit" data-chapter-slit>
+	<div class="chapter-slit__window">
+		<img
+			class="chapter-slit__img"
+			data-slit-img
+			src={src}
+			alt={alt}
+			loading="lazy"
+			decoding="async"
+		/>
+	</div>
+	{caption && <figcaption class="chapter-slit__caption">{caption}</figcaption>}
+</figure>
+
+<script>
+	function setupChapterSlits() {
+		const win = window as Window & { __chapterSlitsCleanup?: () => void };
+		win.__chapterSlitsCleanup?.();
+
+		const slits = Array.from(
+			document.querySelectorAll<HTMLElement>('[data-chapter-slit]'),
+		);
+		if (slits.length === 0) return;
+
+		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+		const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+
+		const items = slits
+			.map((el) => {
+				const img = el.querySelector<HTMLImageElement>('[data-slit-img]');
+				const winEl = el.querySelector<HTMLElement>('.chapter-slit__window');
+				return img && winEl ? { el, img, winEl } : null;
+			})
+			.filter((x): x is NonNullable<typeof x> => x !== null);
+
+		let rafId = 0;
+
+		const update = () => {
+			rafId = 0;
+			const vh = window.innerHeight || 800;
+
+			for (const item of items) {
+				const winH = item.winEl.offsetHeight;
+				const imgH = item.img.offsetHeight;
+				const travel = Math.max(0, imgH - winH);
+
+				if (reducedMotion.matches || travel <= 1) {
+					item.img.style.transform = `translate3d(0, ${(-travel * 0.4).toFixed(1)}px, 0)`;
+					continue;
+				}
+
+				const rect = item.winEl.getBoundingClientRect();
+				if (rect.bottom < -120 || rect.top > vh + 120) continue;
+
+				// Progress 0 as the narrow strip enters the bottom edge -> 1 as it exits the top edge
+				const progress = clamp01((vh - rect.top) / (vh + rect.height));
+				// Smoothly pan the full image behind the fixed narrow strip (staying 100% within [0, travel] so zero gap ever appears)
+				const offsetPx = -progress * travel;
+				item.img.style.transform = `translate3d(0, ${offsetPx.toFixed(2)}px, 0)`;
+			}
+		};
+
+		const onScroll = () => {
+			if (!rafId) {
+				rafId = window.requestAnimationFrame(update);
+			}
+		};
+
+		window.addEventListener('scroll', onScroll, { passive: true });
+		window.addEventListener('resize', onScroll, { passive: true });
+		for (const item of items) {
+			if (!item.img.complete) {
+				item.img.addEventListener('load', onScroll, { once: true });
+			}
+		}
+		update();
+
+		win.__chapterSlitsCleanup = () => {
+			window.removeEventListener('scroll', onScroll);
+			window.removeEventListener('resize', onScroll);
+			if (rafId) window.cancelAnimationFrame(rafId);
+		};
+	}
+
+	document.addEventListener('astro:page-load', setupChapterSlits);
+	document.addEventListener('astro:before-swap', () => {
+		(
+			window as Window & { __chapterSlitsCleanup?: () => void }
+		).__chapterSlitsCleanup?.();
+	});
+	setupChapterSlits();
+</script>
+
+<style>
+	.chapter-slit {
+		margin: 2rem 0;
+	}
+
+	/* Fixed narrow horizontal strip ratio; never resizes height, artwork glides smoothly behind it on scroll */
+	.chapter-slit__window {
+		position: relative;
+		width: 100%;
+		aspect-ratio: 4.35 / 1;
+		overflow: hidden;
+		border-radius: 0.42rem;
+		border: 1px solid var(--color-border);
+		background: var(--color-surface-2);
+	}
+
+	@media (max-width: 36rem) {
+		.chapter-slit__window {
+			aspect-ratio: 3.4 / 1;
+		}
+	}
+
+	.chapter-slit__img {
+		display: block;
+		width: 100%;
+		height: auto;
+		will-change: transform;
+	}
+
+	.chapter-slit__caption {
+		margin-top: 0.4rem;
+		font-family: var(--font-ui);
+		font-size: 0.76rem;
+		color: var(--color-muted);
+		text-align: right;
+	}
+</style>

@@ -1,0 +1,1356 @@
+---
+export interface FilmFrame {
+	frameNo: string;
+	code: string;
+	src: string;
+	alt: string;
+	credit?: string;
+	/** Solo phase focal center X/Y (0..1) */
+	focusX?: number;
+	focusY?: number;
+	/** Assembled 3-up focal object-position X/Y (0..1) */
+	framedX?: number;
+	framedY?: number;
+	/** Assembled 3-up transform-origin X/Y (0..1) and zoom scale to normalize head size */
+	framedOriginX?: number;
+	framedOriginY?: number;
+	framedZoom?: number;
+	/** Relative column width weight when assembled in 3-up filmstrip (e.g. 2 : 3 : 2) */
+	weight?: number;
+}
+
+interface Props {
+	windowTitle?: string;
+	stock?: string;
+	replayLabel?: string;
+	skipLabel?: string;
+	showCaption?: boolean;
+	frames: [FilmFrame, FilmFrame, FilmFrame];
+}
+
+const {
+	windowTitle = 'REWIND 2026 — 最大化自我',
+	stock = 'REWIND',
+	replayLabel = '重播',
+	skipLabel = '跳过开场',
+	showCaption = false,
+	frames,
+} = Astro.props;
+
+const assembledGridCols = frames.map((f) => `${f.weight ?? 1}fr`).join(' ');
+const sprocketCount = 21;
+const sprockets = Array.from({ length: sprocketCount }, (_, i) => i);
+---
+
+<div class="rewind-window" data-rewind-window data-phase="slit">
+	<!-- GPU-composited cotton-paper window backdrop (opacity-only fade, zero color-mix repaint) -->
+	<div class="rewind-window__paper" data-rewind-paper aria-hidden="true"></div>
+
+	<!-- Stage:
+	     - Outer window stays at steady full article width (100% / 52rem) from start to finish.
+	     - Final 2:3:2 Kodak 500T filmstrip is always laid out at its exact final geometry (zero per-frame reflow).
+	     - Solo slides run on a GPU-composited overlay deck (transform + opacity only).
+	     - Pullback animates pure compositor transform/opacity with fast-start, single-overshoot spring curves.
+	     - Maximize triggers a single layout pass + GPU clip-path/transform unfold with one gentle settle. -->
+	<div class="rewind-stage" data-rewind-stage>
+		<header class="rewind-chrome" data-rewind-chrome>
+			<div class="rewind-chrome__left">
+				<span class="rewind-chrome__title">{windowTitle}</span>
+			</div>
+
+			<div class="rewind-chrome__right">
+				<button
+					type="button"
+					class="rewind-chrome__replay"
+					data-film-replay
+					title={replayLabel}
+					aria-label={replayLabel}
+				>
+					↻ {replayLabel}
+				</button>
+
+				<div class="rewind-winbtns" aria-label="窗口控制">
+					<span class="rewind-winbtn rewind-winbtn--decor" aria-hidden="true">
+						<svg viewBox="0 0 12 12" width="11" height="11" fill="none">
+							<path d="M2 6.5h8" stroke="currentColor" stroke-width="1.3" />
+						</svg>
+					</span>
+					<button
+						type="button"
+						class="rewind-winbtn rewind-winbtn--max"
+						data-win-max
+						title="最大化展开"
+						aria-label="最大化展开"
+					>
+						<svg
+							class="icon-max"
+							viewBox="0 0 12 12"
+							width="11"
+							height="11"
+							fill="none"
+						>
+							<rect
+								x="2"
+								y="2"
+								width="8"
+								height="8"
+								rx="1"
+								stroke="currentColor"
+								stroke-width="1.3"
+							/>
+						</svg>
+						<svg
+							class="icon-restore"
+							viewBox="0 0 12 12"
+							width="11"
+							height="11"
+							fill="none"
+						>
+							<rect
+								x="2"
+								y="3.6"
+								width="6.4"
+								height="6.4"
+								rx="0.9"
+								stroke="currentColor"
+								stroke-width="1.25"
+							/>
+							<path
+								d="M4.2 3.6V2.6c0-.33.27-.6.6-.6h4.6c.33 0 .6.27.6.6v4.6c0 .33-.27.6-.6.6h-1"
+								stroke="currentColor"
+								stroke-width="1.25"
+							/>
+						</svg>
+					</button>
+					<span class="rewind-winbtn rewind-winbtn--decor" aria-hidden="true">
+						<svg viewBox="0 0 12 12" width="11" height="11" fill="none">
+							<path
+								d="M2.6 2.6l6.8 6.8M9.4 2.6l-6.8 6.8"
+								stroke="currentColor"
+								stroke-width="1.3"
+							/>
+						</svg>
+					</span>
+				</div>
+			</div>
+		</header>
+
+		<!-- Assembled 3-up Kodak 500T filmstrip (fixed final layout; animated strictly via transform + opacity) -->
+		<section class="film-stage-pad" aria-label="卷首胶片片头">
+			<div class="film-opening__viewport" data-film-viewport>
+				<!-- Continuous top 35mm Kodak rail -->
+				<div class="film-rail film-rail--top" aria-hidden="true">
+					<div class="film-rail__inner">
+						<div class="film-mark-row" style={`grid-template-columns: ${assembledGridCols};`}>
+							<span class="film-mark-group">
+								<span class="film-stock">{stock} 001</span>
+							</span>
+							<span class="film-mark-group">
+								<span class="film-stock">{stock} 002</span>
+							</span>
+							<span class="film-mark-group">
+								<span class="film-stock">{stock} 003</span>
+							</span>
+						</div>
+						<div class="film-sprockets">
+							{sprockets.map(() => <span class="film-hole" />)}
+						</div>
+					</div>
+				</div>
+
+				<!-- Fixed 2:3:2 photo grid -->
+				<div class="film-frames-viewport">
+					<div
+						class="film-strip"
+						data-film-strip
+						style={`grid-template-columns: ${assembledGridCols};`}
+					>
+						{
+							frames.map((frame, idx) => {
+								const framedX = Math.round(
+									(frame.framedX ?? frame.focusX ?? 0.5) * 100,
+								);
+								const framedY = Math.round(
+									(frame.framedY ?? frame.focusY ?? 0.42) * 100,
+								);
+								const originX = Math.round((frame.framedOriginX ?? 0.5) * 100);
+								const originY = Math.round((frame.framedOriginY ?? 0.1) * 100);
+								const framedZoom = frame.framedZoom ?? 1;
+								const imgStyle = [
+									`object-position: ${framedX}% ${framedY}%`,
+									`transform-origin: ${originX}% ${originY}%`,
+									`transform: scale(${framedZoom})`,
+								].join('; ');
+								return (
+									<figure class="film-unit" data-film-unit={idx}>
+										<div class="film-window" data-film-slot={idx}>
+											<img
+												src={frame.src}
+												alt={frame.alt}
+												style={imgStyle}
+												loading="eager"
+												fetchpriority={idx === 0 ? 'high' : undefined}
+												decoding="sync"
+											/>
+										</div>
+									</figure>
+								);
+							})
+						}
+					</div>
+				</div>
+
+				<!-- Continuous bottom 35mm Kodak rail -->
+				<div class="film-rail film-rail--bottom" aria-hidden="true">
+					<div class="film-rail__inner">
+						<div class="film-sprockets">
+							{sprockets.map(() => <span class="film-hole film-hole--lit" />)}
+						</div>
+						<div class="film-barcode-row" style={`grid-template-columns: ${assembledGridCols};`}>
+							<span class="film-barcode-group">
+								<span class="film-bars">||| | ||||</span>
+								<span class="film-code">{frames[0].code}</span>
+								<span class="film-arrow">→ 12A</span>
+							</span>
+							<span class="film-barcode-group">
+								<span class="film-bars">|| |||| | |||</span>
+								<span class="film-code">{frames[1].code}</span>
+								<span class="film-arrow">→ 12A</span>
+							</span>
+							<span class="film-barcode-group">
+								<span class="film-bars">||| | ||||</span>
+								<span class="film-code">{frames[2].code}</span>
+								<span class="film-arrow">→ 12A</span>
+							</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- GPU-composited solo slide overlay (full-bleed 100% width -> pulls cleanly into Frame 3 slot) -->
+		<div class="film-solo-deck" data-solo-deck aria-hidden="true">
+			<div class="film-solo-track" data-solo-track>
+				{
+					frames.map((frame, idx) => {
+						const soloX = Math.round((frame.focusX ?? 0.5) * 100);
+						const soloY = Math.round((frame.focusY ?? 0.42) * 100);
+						return (
+							<div class="film-solo-slide" data-solo-slide={idx}>
+								<img
+									src={frame.src}
+									alt=""
+									data-solo-img={idx}
+									data-solo-x={soloX}
+									data-solo-y={soloY}
+									style={`object-position: ${soloX}% ${soloY}%;`}
+									loading="eager"
+									decoding="sync"
+								/>
+							</div>
+						);
+					})
+				}
+			</div>
+		</div>
+	</div>
+
+	<div class="film-opening__foot" data-no-caption={showCaption ? undefined : 'true'}>
+		{
+			showCaption && (
+				<p class="film-opening__caption" data-film-caption>
+					{frames[0].credit ?? frames[0].alt}
+				</p>
+			)
+		}
+		<button type="button" class="film-opening__skip" data-film-skip>
+			{skipLabel}
+		</button>
+	</div>
+
+	<!-- Article content: hidden until maximized, then revealed via 1 layout pass + GPU compositor unfold -->
+	<div class="rewind-article-wrap" data-article-wrap>
+		<div class="rewind-article-inner">
+			<slot />
+		</div>
+	</div>
+</div>
+
+<script>
+	function setupRewindWindow() {
+		const win = window as Window & { __rewindWindowCleanup?: () => void };
+		win.__rewindWindowCleanup?.();
+
+		const roots = Array.from(
+			document.querySelectorAll<HTMLElement>('[data-rewind-window]'),
+		);
+		if (roots.length === 0) return;
+
+		const cleanups: (() => void)[] = [];
+
+		// Fast-start, strictly clamped smooth deceleration (for opacity / breathing drift)
+		const easeOutCubic = (t: number) => {
+			const c = Math.max(0, Math.min(1, t));
+			return 1 - (1 - c) ** 3;
+		};
+
+		// Fast-start, soft-landing, single-overshoot spring curve (exact 1 extremum, zero secondary wobble).
+		// Initial velocity = 3 + s; peak = 1 + (4 * s^3) / (27 * (s + 1)^2); final velocity = 0.
+		// s = 0.85 -> +2.66% overshoot; s = 1.05 -> +4.08% overshoot.
+		const easeOutBack = (t: number, s: number) => {
+			const c = Math.max(0, Math.min(1, t));
+			const u = c - 1;
+			return 1 + (s + 1) * u * u * u + s * u * u;
+		};
+
+		for (const root of roots) {
+			const stage = root.querySelector<HTMLElement>('[data-rewind-stage]');
+			const paper = root.querySelector<HTMLElement>('[data-rewind-paper]');
+			const chrome = root.querySelector<HTMLElement>('[data-rewind-chrome]');
+			const viewport = root.querySelector<HTMLElement>('[data-film-viewport]');
+			const soloDeck = root.querySelector<HTMLElement>('[data-solo-deck]');
+			const soloTrack = root.querySelector<HTMLElement>('[data-solo-track]');
+			const slot2 = root.querySelector<HTMLElement>('[data-film-slot="2"]');
+			const labelEl = root.querySelector<HTMLElement>('[data-film-label]');
+			const captionEl = root.querySelector<HTMLElement>('[data-film-caption]');
+			const replayBtn =
+				root.querySelector<HTMLButtonElement>('[data-film-replay]');
+			const skipBtn = root.querySelector<HTMLButtonElement>('[data-film-skip]');
+			const maxBtn = root.querySelector<HTMLButtonElement>('[data-win-max]');
+			if (!stage || !viewport || !soloDeck || !soloTrack) continue;
+
+			const stripImgs = Array.from(
+				root.querySelectorAll<HTMLImageElement>('[data-film-strip] img'),
+			);
+			const soloImgs = Array.from(
+				soloTrack.querySelectorAll<HTMLImageElement>('[data-solo-img]'),
+			);
+			const credits = stripImgs.map((img) => img.getAttribute('alt') ?? '');
+			const allSummary = credits.join('  ｜  ');
+
+			const reducedMotion = window.matchMedia(
+				'(prefers-reduced-motion: reduce)',
+			);
+
+			let rafId = 0;
+			let timers: number[] = [];
+			let isPlaying = false;
+
+			const clearTimers = () => {
+				for (const id of timers) window.clearTimeout(id);
+				timers = [];
+			};
+
+			const stopAnim = () => {
+				if (rafId) {
+					window.cancelAnimationFrame(rafId);
+					rafId = 0;
+				}
+				clearTimers();
+				isPlaying = false;
+			};
+
+			const setCaption = (text: string) => {
+				if (captionEl && captionEl.textContent !== text) {
+					captionEl.textContent = text;
+				}
+			};
+
+			const setLabel = (text: string) => {
+				if (labelEl && labelEl.textContent !== text) {
+					labelEl.textContent = text;
+				}
+			};
+
+			const resetSoloDrifts = () => {
+				for (const img of soloImgs) {
+					img.style.transform = 'scale(1)';
+				}
+			};
+
+			// Compute exact pixel-to-pixel transform mapping un-cropped Solo Frame 3 -> Final Slot 3
+			// using top-left `transform-origin: 0 0` so Frame 3 NEVER letterboxes during pullback.
+			const measurePullbackGeometry = () => {
+				const stageRect = stage.getBoundingClientRect();
+				const vpRect = viewport.getBoundingClientRect();
+				const slotRect = slot2?.getBoundingClientRect();
+				const soloImg2 = soloImgs[2];
+				const stripImg2 = stripImgs[2];
+
+				if (
+					!slotRect ||
+					stageRect.width === 0 ||
+					stageRect.height === 0 ||
+					!soloImg2 ||
+					!stripImg2
+				) {
+					return null;
+				}
+
+				const W = stageRect.width;
+				const H = stageRect.height;
+				const natW = soloImg2.naturalWidth || 1024;
+				const natH = soloImg2.naturalHeight || 1022;
+
+				// Un-cropped Solo Frame 3 box at scale = 1 (matches focusX/focusY inside W x H)
+				const soloPx = Number(soloImg2.dataset.soloX ?? '50') / 100;
+				const soloPy = Number(soloImg2.dataset.soloY ?? '42') / 100;
+				const soloCover = Math.max(W / natW, H / natH);
+				const soloDw = natW * soloCover;
+				const soloDh = natH * soloCover;
+				const soloX0 = (W - soloDw) * soloPx;
+				const soloY0 = (H - soloDh) * soloPy;
+
+				// Exact rendered box of Frame 3 inside Final Slot 3 (in stage coordinates)
+				const slotLeft = slotRect.left - stageRect.left;
+				const slotTop = slotRect.top - stageRect.top;
+				const slotW = slotRect.width;
+				const slotH = slotRect.height;
+
+				const stripPos = getComputedStyle(stripImg2).objectPosition.split(' ');
+				const framedPx = Number.parseFloat(stripPos[0] ?? '50') / 100;
+				const framedPy = Number.parseFloat(stripPos[1] ?? '42') / 100;
+				const stripOrigin =
+					getComputedStyle(stripImg2).transformOrigin.split(' ');
+				const originX = Number.parseFloat(stripOrigin[0] ?? String(slotW / 2));
+				const originY = Number.parseFloat(stripOrigin[1] ?? String(slotH / 2));
+				const framedZoomMatch =
+					stripImg2.style.transform.match(/scale\(([^)]+)\)/);
+				const framedZoom = framedZoomMatch
+					? Number.parseFloat(framedZoomMatch[1] ?? '1')
+					: 1;
+
+				const slotCover = Math.max(slotW / natW, slotH / natH);
+				const slotDw = natW * slotCover;
+				const slotDh = natH * slotCover;
+				const slotRawX0 = (slotW - slotDw) * framedPx;
+				const slotRawY0 = (slotH - slotDh) * framedPy;
+
+				const targetDw = slotDw * framedZoom;
+				const targetX0 = slotLeft + originX + (slotRawX0 - originX) * framedZoom;
+				const targetY0 = slotTop + originY + (slotRawY0 - originY) * framedZoom;
+
+				// Pin Kodak viewport's transform-origin directly onto Slot 3's center
+				const vpOriginX = slotRect.left + slotW / 2 - vpRect.left;
+				const vpOriginY = slotRect.top + slotH / 2 - vpRect.top;
+
+				return {
+					W,
+					H,
+					soloDw,
+					soloDh,
+					soloX0,
+					soloY0,
+					slotCx: slotLeft + slotW / 2,
+					slotCy: slotTop + slotH / 2,
+					slotW,
+					slotH,
+					targetX0,
+					targetY0,
+					targetScale: targetDw / soloDw,
+					vpOriginX,
+					vpOriginY,
+				};
+			};
+
+			const measureCenterOffset = () => {
+				// Measure natural compact top position (at translateY = 0) and center within viewport
+				const prev = root.style.getPropertyValue('--center-y');
+				root.style.setProperty('--center-y', '0px');
+				const rect = root.getBoundingClientRect();
+				if (prev) root.style.setProperty('--center-y', prev);
+				if (rect.height === 0) return 0;
+				const idealTop = (window.innerHeight - rect.height) / 2;
+				const rawOffset = idealTop - rect.top;
+				// Clamp cleanly so short viewports never clip header/footer
+				const maxSafe = Math.max(0, window.innerHeight - rect.bottom - 96);
+				return Math.max(0, Math.min(rawOffset, maxSafe, 180));
+			};
+
+			const setAssembledFinalStyles = () => {
+				if (paper) paper.style.opacity = '1';
+				if (chrome) {
+					chrome.style.opacity = '1';
+					chrome.style.transform = 'translate3d(0, 0%, 0)';
+				}
+				viewport.style.opacity = '1';
+				viewport.style.transform = 'translate3d(0, 0, 0) scale(1)';
+				soloDeck.style.opacity = '0';
+				soloDeck.style.pointerEvents = 'none';
+				soloTrack.style.transform = 'translate3d(-66.6667%, 0, 0)';
+				resetSoloDrifts();
+			};
+
+			const jumpToFinalInstant = () => {
+				stopAnim();
+				root.style.setProperty('--center-y', '0px');
+				root.dataset.phase = 'maximized';
+				setAssembledFinalStyles();
+				setLabel('FRAMES 01 — 03');
+				setCaption(allSummary);
+				window.requestAnimationFrame(() => {
+					window.dispatchEvent(new Event('resize'));
+				});
+			};
+
+			const runMaximizeSequence = () => {
+				// Short 110ms settle breath -> crisp 440ms double-tap -> glide back to top & unfold article
+				const t0 = window.setTimeout(() => {
+					root.dataset.phase = 'blinking';
+
+					const t1 = window.setTimeout(() => {
+						root.dataset.phase = 'maximized';
+						root.style.setProperty('--center-y', '0px');
+
+						const t2 = window.setTimeout(() => {
+							window.dispatchEvent(new Event('resize'));
+						}, 580);
+						timers.push(t2);
+					}, 440);
+					timers.push(t1);
+				}, 110);
+				timers.push(t0);
+			};
+
+			// Rhythmic ~4.5s opening timeline (100% GPU compositor during slit + assemble):
+			//    0..520ms:  Frame 1 beat (subtle living micro-zoom 1.024 -> 1.0)
+			//  520..1040ms: Fast-launch slide 1 -> 2 (easeOutBack s=0.85: +2.66% overshoot, 1 short settle)
+			// 1040..1580ms: Frame 2 beat (subtle micro-zoom 1.018 -> 1.0)
+			// 1580..2100ms: Fast-launch slide 2 -> 3 (easeOutBack s=0.85: +2.66% overshoot, 1 short settle)
+			// 2100..2600ms: Frame 3 beat (subtle micro-zoom 1.018 -> 1.0)
+			// 2600..3380ms: Pixel-locked GPU pullback into 2:3:2 Kodak 500T filmstrip + window chrome
+			//               (single shared easeOutBack s=0.95 curve driving clip, content, filmstrip & chrome together)
+			// 3380..3930ms: 110ms settle breath + 440ms tactile double-tap on maximize button
+			// 3930..4490ms: Immediate 560ms article unfold (1 layout pass + GPU clip-path/transform spring settle)
+			const playFullIntro = () => {
+				stopAnim();
+				delete root.dataset.direct;
+
+				if (reducedMotion.matches) {
+					jumpToFinalInstant();
+					return;
+				}
+
+				window.scrollTo({ top: 0, behavior: 'auto' });
+				root.dataset.phase = 'slit';
+				isPlaying = true;
+
+				// Center the compact stage vertically in the viewport during slit -> framed -> blinking
+				const centerY = measureCenterOffset();
+				root.style.setProperty('--center-y', `${centerY.toFixed(1)}px`);
+
+				// Reset compositor layers cleanly before starting the clock
+				// Keep paper/viewport at 0.001 behind opaque soloDeck so Chrome pre-uploads their GPU layers before t=0
+				if (paper) paper.style.opacity = '0.001';
+				if (chrome) {
+					chrome.style.opacity = '0.001';
+					chrome.style.transform = 'translate3d(0, -100%, 0)';
+				}
+				viewport.style.opacity = '0.001';
+
+				soloDeck.style.visibility = 'visible';
+				soloDeck.style.pointerEvents = 'auto';
+				soloDeck.style.opacity = '1';
+				soloDeck.style.clipPath = 'inset(0px 0px 0px 0px round 7px)';
+				soloDeck.style.transform = 'translate3d(0, 0, 0) scale(1)';
+				soloTrack.style.transform = 'translate3d(0%, 0, 0)';
+				resetSoloDrifts();
+				if (soloImgs[0]) soloImgs[0].style.transform = 'scale(1.024)';
+
+				setLabel('FRAME 01 / 03');
+				setCaption(credits[0] ?? '');
+
+				// Pre-decode all 3 images and wait 1 frame after layout reset so t=0 has zero frame-0 stall
+				const allImgs = [...soloImgs, ...stripImgs];
+				Promise.all(
+					allImgs.map((img) =>
+						typeof img.decode === 'function'
+							? img.decode().catch(() => {})
+							: Promise.resolve(),
+					),
+				).then(() => {
+					if (!isPlaying) return;
+
+					// Measure exact final Slot 3 pixel geometry at scale(1) once (safe even if replayed mid-flight)
+					viewport.style.transform = 'none';
+					const geo = measurePullbackGeometry();
+					const soloImg2 = soloImgs[2];
+					const setSolo2Zoom = (z: number) => {
+						if (!geo || !soloImg2) return;
+						const zx = geo.W / 2 + (geo.soloX0 - geo.W / 2) * z;
+						const zy = geo.H / 2 + (geo.soloY0 - geo.H / 2) * z;
+						soloImg2.style.transform = `translate3d(${zx.toFixed(2)}px, ${zy.toFixed(2)}px, 0) scale(${z.toFixed(4)})`;
+					};
+
+					if (geo) {
+						viewport.style.transformOrigin = `${geo.vpOriginX.toFixed(1)}px ${geo.vpOriginY.toFixed(1)}px`;
+						if (soloImg2) {
+							// Size Solo Frame 3 to its full un-cropped cover dimensions so pullback never letterboxes
+							soloImg2.style.position = 'absolute';
+							soloImg2.style.left = '0';
+							soloImg2.style.top = '0';
+							soloImg2.style.width = `${geo.soloDw.toFixed(2)}px`;
+							soloImg2.style.height = `${geo.soloDh.toFixed(2)}px`;
+							soloImg2.style.maxWidth = 'none';
+							soloImg2.style.objectFit = 'fill';
+							soloImg2.style.transformOrigin = '0 0';
+							setSolo2Zoom(1.018);
+						}
+					}
+					viewport.style.transform = 'translate3d(0, 0, 0) scale(1.14)';
+
+					let assembledTriggered = false;
+
+					// Start clock on the next clean vsync tick
+					rafId = window.requestAnimationFrame((start) => {
+						if (!isPlaying) return;
+
+						const step = (now: number) => {
+							if (!isPlaying) return;
+							const elapsed = now - start;
+
+							if (elapsed <= 520) {
+								const k = easeOutCubic(elapsed / 520);
+								const z = 1.024 - 0.024 * k;
+								soloTrack.style.transform = 'translate3d(0%, 0, 0)';
+								if (soloImgs[0]) {
+									soloImgs[0].style.transform = `scale(${z.toFixed(4)})`;
+								}
+								setCaption(credits[0] ?? '');
+							} else if (elapsed <= 1040) {
+								const raw = (elapsed - 520) / 520;
+								const k = easeOutBack(raw, 0.55);
+								const tx = -k * (100 / 3);
+								soloTrack.style.transform = `translate3d(${tx.toFixed(4)}%, 0, 0)`;
+								if (soloImgs[0]) soloImgs[0].style.transform = 'scale(1)';
+								if (soloImgs[1]) {
+									const z = 1.018 - 0.008 * easeOutCubic(raw);
+									soloImgs[1].style.transform = `scale(${z.toFixed(4)})`;
+								}
+								setCaption(raw < 0.35 ? (credits[0] ?? '') : (credits[1] ?? ''));
+							} else if (elapsed <= 1580) {
+								const k = easeOutCubic((elapsed - 1040) / 540);
+								const z = 1.01 - 0.01 * k;
+								soloTrack.style.transform = 'translate3d(-33.3333%, 0, 0)';
+								if (soloImgs[1]) {
+									soloImgs[1].style.transform = `scale(${z.toFixed(4)})`;
+								}
+								setCaption(credits[1] ?? '');
+							} else if (elapsed <= 2100) {
+								const raw = (elapsed - 1580) / 520;
+								const k = easeOutBack(raw, 0.55);
+								const tx = -(100 / 3) - k * (100 / 3);
+								soloTrack.style.transform = `translate3d(${tx.toFixed(4)}%, 0, 0)`;
+								if (soloImgs[1]) soloImgs[1].style.transform = 'scale(1)';
+								setSolo2Zoom(1.018 - 0.008 * easeOutCubic(raw));
+								setCaption(raw < 0.35 ? (credits[1] ?? '') : (credits[2] ?? ''));
+							} else if (elapsed <= 2600) {
+								const k = easeOutCubic((elapsed - 2100) / 500);
+								soloTrack.style.transform = 'translate3d(-66.6667%, 0, 0)';
+								setSolo2Zoom(1.01 - 0.01 * k);
+								setCaption(credits[2] ?? '');
+							} else if (elapsed < 3380) {
+								if (!assembledTriggered) {
+									assembledTriggered = true;
+									root.dataset.phase = 'framed';
+									soloTrack.style.transform = 'translate3d(-66.6667%, 0, 0)';
+									setSolo2Zoom(1);
+									setLabel('FRAMES 01 — 03');
+								}
+								const raw = (elapsed - 2600) / 780;
+								// ONE shared subtle single-overshoot spring curve (s=0.60 -> +1.25% micro click-in)
+								const sp = easeOutBack(raw, 0.6);
+								const u = easeOutCubic(Math.min(1, raw / 0.72));
+								const paperAlpha = easeOutCubic(Math.min(1, raw / 0.48));
+								const filmAlpha = easeOutCubic(
+									Math.max(0, Math.min(1, (raw - 0.05) / 0.3)),
+								);
+								// Once u === 1 (raw >= 0.72), Solo Frame 3 is pixel-identical to Live Slot 3
+								// underneath even during the spring bounce-back, making handoff invisible
+								const soloAlpha =
+									1 -
+									easeOutCubic(Math.max(0, Math.min(1, (raw - 0.72) / 0.22)));
+
+								// Kodak 500T filmstrip pulls back around Slot 3's exact center with single crisp click-in
+								const vScale = 1.14 - 0.14 * sp;
+								viewport.style.opacity = filmAlpha.toFixed(4);
+								viewport.style.transform = `translate3d(0, 0, 0) scale(${vScale.toFixed(4)})`;
+
+								if (geo && soloImg2) {
+									// Compute exact LIVE bounds & pixel geometry of Slot 3 under `vScale`
+									const liveTop = geo.slotCy - (geo.slotH / 2) * vScale;
+									const liveBottom =
+										geo.H - (geo.slotCy + (geo.slotH / 2) * vScale);
+									const liveLeft = geo.slotCx - (geo.slotW / 2) * vScale;
+									const liveRight =
+										geo.W - (geo.slotCx + (geo.slotW / 2) * vScale);
+
+									const cTop = Math.max(0, liveTop * u);
+									const cRight = Math.max(0, liveRight * u);
+									const cBottom = Math.max(0, liveBottom * u);
+									const cLeft = Math.max(0, liveLeft * u);
+									const cRadius = Math.max(1, 7 - 6 * u);
+									soloDeck.style.clipPath = `inset(${cTop.toFixed(2)}px ${cRight.toFixed(2)}px ${cBottom.toFixed(2)}px ${cLeft.toFixed(2)}px round ${cRadius.toFixed(1)}px)`;
+									soloDeck.style.opacity = soloAlpha.toFixed(4);
+
+									// Pixel-locked top-left transform: full un-cropped image scales seamlessly into Live Slot 3
+									const liveTargetScale = geo.targetScale * vScale;
+									const liveX0 =
+										geo.slotCx + (geo.targetX0 - geo.slotCx) * vScale;
+									const liveY0 =
+										geo.slotCy + (geo.targetY0 - geo.slotCy) * vScale;
+
+									const imgScale = 1 + (liveTargetScale - 1) * u;
+									const curX0 = geo.soloX0 + (liveX0 - geo.soloX0) * u;
+									const curY0 = geo.soloY0 + (liveY0 - geo.soloY0) * u;
+									soloImg2.style.transform = `translate3d(${curX0.toFixed(2)}px, ${curY0.toFixed(2)}px, 0) scale(${imgScale.toFixed(4)})`;
+								}
+
+								if (paper) paper.style.opacity = paperAlpha.toFixed(4);
+								if (chrome) {
+									const chromeY = -100 * (1 - sp);
+									chrome.style.opacity = paperAlpha.toFixed(4);
+									chrome.style.transform = `translate3d(0, ${chromeY.toFixed(3)}%, 0)`;
+								}
+
+								if (raw > 0.35) {
+									setCaption(allSummary);
+								}
+							} else {
+								setAssembledFinalStyles();
+								root.dataset.phase = 'framed';
+								setLabel('FRAMES 01 — 03');
+								setCaption(allSummary);
+								isPlaying = false;
+								rafId = 0;
+								runMaximizeSequence();
+								return;
+							}
+
+							rafId = window.requestAnimationFrame(step);
+						};
+
+						rafId = window.requestAnimationFrame(step);
+					});
+				});
+			};
+
+			const events = new AbortController();
+			const { signal } = events;
+			replayBtn?.addEventListener('click', playFullIntro, { signal });
+			skipBtn?.addEventListener('click', jumpToFinalInstant, { signal });
+			maxBtn?.addEventListener('click', () => {
+				if (root.dataset.phase !== 'maximized') {
+					stopAnim();
+					setAssembledFinalStyles();
+					root.dataset.phase = 'framed';
+					setLabel('FRAMES 01 — 03');
+					setCaption(allSummary);
+					runMaximizeSequence();
+				} else {
+					playFullIntro();
+				}
+			}, { signal });
+
+			// On return from the film, the anchor is initially in the folded article.
+			// Open it before positioning, then compensate for delayed fonts and Giscus.
+			const hash = window.location.hash;
+			const target = hash === '#role' || hash === '#comments'
+				? root.querySelector<HTMLElement>(hash)
+				: null;
+			if (target) {
+				root.dataset.direct = 'true';
+				jumpToFinalInstant();
+				target.focus({ preventScroll: true });
+				const align = () => target.scrollIntoView({ behavior: 'instant' });
+				align();
+				const observer = new ResizeObserver(align);
+				observer.observe(root);
+				const release = () => observer.disconnect();
+				for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'hashchange']) {
+					window.addEventListener(type, release, { signal, passive: true, once: true });
+				}
+				signal.addEventListener('abort', release, { once: true });
+				timers.push(window.setTimeout(release, 4000));
+			} else {
+				const firstImg = soloImgs[0] ?? stripImgs[0];
+				if (firstImg && !firstImg.complete) {
+					firstImg.addEventListener('load', playFullIntro, { once: true, signal });
+				} else {
+					playFullIntro();
+				}
+			}
+
+			cleanups.push(() => {
+				events.abort();
+				stopAnim();
+			});
+		}
+
+		win.__rewindWindowCleanup = () => {
+			for (const fn of cleanups) fn();
+		};
+	}
+
+	document.addEventListener('astro:page-load', setupRewindWindow);
+	document.addEventListener('astro:before-swap', () => {
+		(
+			window as Window & { __rewindWindowCleanup?: () => void }
+		).__rewindWindowCleanup?.();
+	});
+	setupRewindWindow();
+</script>
+
+<style>
+	/* Outer window frame:
+	   - Fixed 100% (52rem) width across all phases — zero outer resizing or reflow.
+	   - Cotton-paper backdrop sits on its own composited layer (`.rewind-window__paper`)
+	     so revealing the window only animates opacity (zero color-mix repaint). */
+	.rewind-window {
+		--center-y: 0px;
+		--chrome-h: 3.35rem;
+		--pad-x: clamp(0.9rem, 3.2vw, 2.2rem);
+		--pad-top: clamp(0.8rem, 2.2vw, 1.35rem);
+		--pad-bottom: clamp(0.5rem, 1.4vw, 0.85rem);
+		--rail-h: clamp(1.55rem, 3.4vw, 2.15rem);
+
+		position: relative;
+		width: 100%;
+		max-width: 52rem;
+		margin: var(--space-3) auto var(--space-8);
+		border-radius: var(--radius-shell);
+		transform: translate3d(0, var(--center-y), 0);
+		will-change: transform;
+	}
+
+	.rewind-window[data-phase='maximized'] {
+		transition: transform 540ms cubic-bezier(0.22, 1.03, 0.36, 1);
+	}
+
+	.rewind-window__paper {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		border: 1px solid var(--color-border);
+		border-radius: inherit;
+		background-color: var(--color-surface);
+		background-image: var(--paper-grain);
+		box-shadow:
+			0 1px 2px rgba(var(--color-shadow-rgb), 0.05),
+			0 12px 30px -14px rgba(var(--color-shadow-rgb), 0.14);
+		opacity: 0;
+		pointer-events: none;
+		will-change: opacity;
+	}
+
+	.rewind-stage {
+		position: relative;
+		z-index: 1;
+		width: 100%;
+		aspect-ratio: 2.08 / 1;
+		overflow: hidden;
+		border-radius: var(--radius-shell) var(--radius-shell) 0 0;
+	}
+
+	/* Window Title Bar: pure GPU transform + opacity */
+	.rewind-chrome {
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		z-index: 5;
+		height: var(--chrome-h);
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.65rem;
+		padding: 0 0.95rem;
+		border-bottom: 1px solid var(--color-border);
+		background: color-mix(
+			in srgb,
+			var(--color-surface-2) 68%,
+			var(--color-surface) 32%
+		);
+		font-family: var(--font-ui);
+		opacity: 0;
+		transform: translate3d(0, -100%, 0);
+		pointer-events: none;
+		will-change: transform, opacity;
+	}
+
+	.rewind-window[data-phase='framed'] .rewind-chrome,
+	.rewind-window[data-phase='blinking'] .rewind-chrome,
+	.rewind-window[data-phase='maximized'] .rewind-chrome {
+		pointer-events: auto;
+	}
+
+	.rewind-chrome__left {
+		display: flex;
+		align-items: baseline;
+		gap: 0.75rem;
+		min-width: 0;
+	}
+
+	.rewind-chrome__title {
+		font-size: clamp(0.96rem, 2.1vw, 1.1rem);
+		font-weight: 620;
+		letter-spacing: 0.01em;
+		color: var(--color-text);
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.rewind-chrome__status {
+		font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+		font-size: 0.72rem;
+		letter-spacing: 0.06em;
+		color: var(--color-muted);
+		white-space: nowrap;
+	}
+
+	.rewind-chrome__right {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+		flex-shrink: 0;
+		margin-left: auto;
+	}
+
+	.rewind-chrome__replay {
+		min-height: 1.7rem;
+		padding: 0 0.6rem;
+		border: 1px solid var(--color-border);
+		border-radius: 999px;
+		background: var(--color-surface-raised);
+		color: var(--color-muted);
+		font-family: var(--font-ui);
+		font-size: 0.74rem;
+		line-height: 1;
+		cursor: pointer;
+		transition:
+			border-color var(--motion-gentle),
+			color var(--motion-gentle);
+	}
+
+	.rewind-winbtns {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		padding-left: 0.5rem;
+		border-left: 1px solid var(--color-border);
+	}
+
+	.rewind-winbtn {
+		display: grid;
+		place-items: center;
+		width: 1.7rem;
+		height: 1.7rem;
+		padding: 0;
+		border: 1px solid var(--color-border);
+		border-radius: 0.3rem;
+		background: var(--color-surface-raised);
+		color: var(--color-muted);
+	}
+
+	.rewind-winbtn--decor {
+		opacity: 0.55;
+		pointer-events: none;
+	}
+
+	.rewind-winbtn--max {
+		position: relative;
+		color: var(--color-text);
+		cursor: pointer;
+		transition:
+			transform 160ms ease,
+			border-color 160ms ease,
+			background-color 160ms ease,
+			color 160ms ease,
+			box-shadow 160ms ease;
+	}
+
+	.rewind-winbtn--max .icon-restore {
+		display: none;
+	}
+
+	.rewind-window[data-phase='maximized'] .rewind-winbtn--max .icon-max {
+		display: none;
+	}
+
+	.rewind-window[data-phase='maximized'] .rewind-winbtn--max .icon-restore {
+		display: block;
+	}
+
+	/* Restrained, tactile double-tap (440ms) with subtle micro-rebound */
+	@keyframes maximize-tactile-double-tap {
+		0% {
+			transform: scale(1);
+			background-color: var(--color-surface-raised);
+			border-color: var(--color-border);
+			color: var(--color-text);
+			box-shadow: 0 0 0 0 rgba(173, 111, 48, 0);
+		}
+		18% {
+			transform: scale(0.9);
+			background-color: color-mix(
+				in srgb,
+				var(--color-leather) 22%,
+				var(--color-surface-raised)
+			);
+			border-color: var(--color-leather);
+			color: var(--color-leather-ink);
+			box-shadow: 0 0 0 2.5px
+				color-mix(in srgb, var(--color-leather) 24%, transparent);
+		}
+		38% {
+			transform: scale(1.025);
+			background-color: var(--color-surface-raised);
+			border-color: var(--color-border);
+			color: var(--color-text);
+			box-shadow: 0 0 0 0 rgba(173, 111, 48, 0);
+		}
+		52% {
+			transform: scale(1);
+			border-color: var(--color-border);
+		}
+		72% {
+			transform: scale(0.88);
+			background-color: color-mix(
+				in srgb,
+				var(--color-leather) 30%,
+				var(--color-surface-raised)
+			);
+			border-color: var(--color-leather);
+			color: var(--color-leather-ink);
+			box-shadow: 0 0 0 3px
+				color-mix(in srgb, var(--color-leather) 26%, transparent);
+		}
+		90% {
+			transform: scale(1.02);
+			background-color: var(--color-surface-raised);
+			border-color: var(--color-leather);
+			color: var(--color-leather-ink);
+			box-shadow: 0 0 0 0 rgba(173, 111, 48, 0);
+		}
+		100% {
+			transform: scale(1);
+			background-color: var(--color-surface-raised);
+			border-color: var(--color-leather);
+			color: var(--color-leather-ink);
+			box-shadow: 0 0 0 0 rgba(173, 111, 48, 0);
+		}
+	}
+
+	.rewind-window[data-phase='blinking'] .rewind-winbtn--max {
+		animation: maximize-tactile-double-tap 440ms cubic-bezier(0.22, 1, 0.36, 1)
+			forwards;
+	}
+
+	/* Fixed final padding container — zero layout mutation during animation */
+	.film-stage-pad {
+		position: relative;
+		z-index: 2;
+		width: 100%;
+		height: 100%;
+		box-sizing: border-box;
+		padding: calc(var(--chrome-h) + var(--pad-top)) var(--pad-x)
+			var(--pad-bottom);
+	}
+
+	.film-opening__viewport {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		height: 100%;
+		overflow: hidden;
+		border-radius: 0.42rem;
+		border: 1px solid #161513;
+		background-color: #161513;
+		box-shadow:
+			0 2px 8px rgba(var(--color-shadow-rgb), 0.1),
+			0 12px 26px -14px rgba(var(--color-shadow-rgb), 0.24);
+		opacity: 0;
+		transform-origin: center center;
+		will-change: transform, opacity;
+	}
+
+	/* Fixed final 35mm Kodak top & bottom rails */
+	.film-rail {
+		flex: 0 0 auto;
+		height: var(--rail-h);
+		overflow: hidden;
+		background-color: #161513;
+		user-select: none;
+	}
+
+	.film-rail__inner {
+		height: var(--rail-h);
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: 0.14rem;
+		padding: 0 0.45rem;
+		box-sizing: border-box;
+	}
+
+	.film-mark-row,
+	.film-barcode-row {
+		display: grid;
+		align-items: center;
+		gap: 0.6rem;
+		padding: 0 0.15rem;
+		font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+		font-size: clamp(0.36rem, 0.72vw, 0.5rem);
+		font-weight: 700;
+		line-height: 1;
+		letter-spacing: 0.08em;
+		color: #d6a254;
+		white-space: nowrap;
+		overflow: hidden;
+	}
+
+	.film-mark-group,
+	.film-barcode-group {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.35rem;
+		min-width: 0;
+	}
+
+	.film-sprockets {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.25rem;
+		padding: 0 0.1rem;
+	}
+
+	.film-hole {
+		display: block;
+		width: clamp(0.36rem, 1vw, 0.66rem);
+		height: clamp(0.48rem, 1.3vw, 0.86rem);
+		flex-shrink: 0;
+		border-radius: 18%;
+		background-color: #8c8a85;
+		box-shadow: inset 0 0.5px 1px rgba(0, 0, 0, 0.55);
+	}
+
+	.film-hole--lit {
+		background-color: #f4f1ea;
+	}
+
+	.film-bars {
+		letter-spacing: -0.04em;
+		opacity: 0.9;
+	}
+
+	/* Fixed 2:3:2 assembled photo grid */
+	.film-frames-viewport {
+		position: relative;
+		flex: 1 1 0;
+		min-height: 0;
+		width: 100%;
+		overflow: hidden;
+	}
+
+	.film-strip {
+		display: grid;
+		width: 100%;
+		height: 100%;
+		padding: 0 0.32rem;
+		box-sizing: border-box;
+	}
+
+	.film-unit {
+		display: flex;
+		height: 100%;
+		min-height: 0;
+		margin: 0;
+		padding: 0 0.28rem;
+		box-sizing: border-box;
+	}
+
+	.film-window {
+		position: relative;
+		flex: 1 1 0;
+		min-height: 0;
+		width: 100%;
+		overflow: hidden;
+		border-radius: 1px;
+		background: #24221f;
+	}
+
+	.film-window img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	/* GPU-composited solo slide overlay (runs strictly on transform + opacity) */
+	.film-solo-deck {
+		position: absolute;
+		inset: 0;
+		z-index: 3;
+		overflow: hidden;
+		border-radius: 0.42rem;
+		border: 1px solid var(--color-border);
+		background: #24221f;
+		box-shadow:
+			0 2px 8px rgba(var(--color-shadow-rgb), 0.1),
+			0 12px 26px -14px rgba(var(--color-shadow-rgb), 0.24);
+		transform-origin: center center;
+		will-change: clip-path, opacity;
+	}
+
+	.film-solo-track {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		width: 300%;
+		height: 100%;
+		will-change: transform;
+	}
+
+	.film-solo-slide {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		overflow: hidden;
+	}
+
+	.film-solo-slide img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transform-origin: center center;
+		will-change: transform;
+	}
+
+	/* Caption & skip bar below the stage (fixed padding — zero layout shift) */
+	.film-opening__foot {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.75rem;
+		padding: 0.55rem var(--pad-x) 1rem;
+	}
+
+	.film-opening__caption {
+		margin: 0;
+		min-height: 1.35em;
+		font-family: var(--font-ui);
+		font-size: 0.78rem;
+		color: var(--color-muted);
+	}
+
+	.film-opening__skip {
+		flex-shrink: 0;
+		padding: 0;
+		border: 0;
+		background: none;
+		font-family: var(--font-ui);
+		font-size: 0.76rem;
+		color: var(--color-muted);
+		text-decoration: underline;
+		text-decoration-color: var(--color-border);
+		text-underline-offset: 0.2em;
+		cursor: pointer;
+	}
+
+	.rewind-window[data-phase='maximized'] .film-opening__skip {
+		display: none;
+	}
+
+	.rewind-window[data-phase='maximized'] .film-opening__foot[data-no-caption='true'] {
+		display: none;
+	}
+
+	/* Article Reveal Wrapper:
+	   - Hidden (`display: none`) before maximize so the compact window sits cleanly above the footer.
+	   - On maximize: 1 single layout pass, then pure GPU compositor unfold (clip-path + transform + opacity)
+	     with a single soft overshoot settle — eliminates 40+ frames of grid-template-rows reflow. */
+	.rewind-article-wrap {
+		position: relative;
+		z-index: 1;
+		display: none;
+		padding: 0.85rem var(--pad-x) clamp(1.5rem, 3.6vw, 2.35rem);
+	}
+
+	.rewind-article-inner {
+		min-height: 0;
+	}
+
+	@keyframes rewind-article-clip {
+		0% {
+			clip-path: inset(0 0 100% 0);
+		}
+		100% {
+			clip-path: inset(0 0 0% 0);
+		}
+	}
+
+	@keyframes rewind-article-spring {
+		0% {
+			opacity: 0;
+			transform: translate3d(0, -12px, 0);
+		}
+		70% {
+			opacity: 1;
+			transform: translate3d(0, 1.5px, 0);
+		}
+		100% {
+			opacity: 1;
+			transform: translate3d(0, 0, 0);
+		}
+	}
+
+	.rewind-window[data-phase='maximized'] .rewind-article-wrap {
+		display: block;
+		animation: rewind-article-clip 540ms cubic-bezier(0.22, 1, 0.36, 1) both;
+	}
+
+	.rewind-window[data-phase='maximized'] .rewind-article-inner {
+		animation: rewind-article-spring 540ms cubic-bezier(0.22, 1, 0.36, 1) both;
+	}
+
+	.rewind-window[data-direct] .rewind-article-wrap,
+	.rewind-window[data-direct] .rewind-article-inner {
+		animation: none;
+	}
+
+	@media (max-width: 36rem) {
+		.rewind-window {
+			--chrome-h: 2.95rem;
+			--rail-h: 1.35rem;
+		}
+
+		.rewind-stage {
+			aspect-ratio: 1.72 / 1;
+		}
+
+		.rewind-chrome {
+			padding: 0 0.65rem;
+		}
+
+		.rewind-chrome__status,
+		.film-bars {
+			display: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.rewind-window[data-phase='maximized'],
+		.rewind-window[data-phase='maximized'] .rewind-article-wrap,
+		.rewind-window[data-phase='maximized'] .rewind-article-inner,
+		.rewind-window[data-phase='blinking'] .rewind-winbtn--max {
+			animation: none;
+			transition: none;
+		}
+	}
+</style>
