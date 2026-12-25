@@ -22,8 +22,9 @@ export const friends: FriendLink[] = [
 		homeOrder: 1,
 	},
 	{
-		id: '大路卡',
+		id: 'luarioujar',
 		avatar: '/friends/luariouj.png',
+		bio: 'a giant hybrid dragon',
 		link: 'https://luariouj.art/',
 		group: 'neighbor',
 	},
