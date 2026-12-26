@@ -53,15 +53,7 @@ export function mountRewind(page: HTMLElement) {
 		after.hidden = true;
 		page.classList.remove('ended');
 	};
-	function matchFrame() {
-		stage.classList.toggle(
-			'light-frame',
-			audio.currentTime < 21.6 || audio.currentTime >= 184.8,
-		);
-	}
-	audio.addEventListener('timeupdate', matchFrame, options);
 	function play() {
-		matchFrame();
 		resetEnd();
 		if (audio.error) audio.load();
 		if (audio.ended) audio.currentTime = 0;

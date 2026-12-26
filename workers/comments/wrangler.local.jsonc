@@ -1,0 +1,24 @@
+{
+	"name": "cafe-comments-local",
+	"main": "src/index.mjs",
+	"compatibility_date": "2026-05-01",
+	"workers_dev": false,
+	"preview_urls": false,
+	"dev": { "ip": "127.0.0.1", "port": 47863 },
+	"assets": {
+		"directory": "../../dist",
+		"html_handling": "drop-trailing-slash",
+		"run_worker_first": ["/api/comments", "/api/comments/*"]
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "cafe-comments-local",
+			"database_id": "00000000-0000-0000-0000-000000000000"
+		}
+	],
+	"vars": {
+		"SITE_ORIGIN": "http://127.0.0.1:47863",
+		"LOCAL_PREVIEW": "1"
+	}
+}

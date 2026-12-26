@@ -1,0 +1,22 @@
+{
+	"name": "tito-cafe-comments",
+	"main": "src/index.mjs",
+	"build": { "command": "bun threads.mjs" },
+	"compatibility_date": "2026-05-01",
+	"workers_dev": false,
+	"preview_urls": false,
+	"routes": [
+		{ "pattern": "https://tito.cafe/api/comments*", "zone_name": "tito.cafe" }
+	],
+	"vars": {
+		"SITE_ORIGIN": "https://tito.cafe",
+		"LOCAL_PREVIEW": "0"
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "tito-cafe-comments",
+			"database_id": "3736fd93-45c4-4078-b38b-b53a6bfc4f10"
+		}
+	]
+}

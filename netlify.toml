@@ -1,0 +1,3 @@
+# Only the production domain has the same-origin comments Worker.
+[context.production.environment]
+  PUBLIC_CAFE_COMMENTS = "1"

@@ -2,6 +2,7 @@
 import { Picture } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import walkImg from '~/assets/tito_xd-walk-by-frankuwu.png';
+import CafeComments from '~/components/CafeComments.astro';
 import { Socials } from '~/config';
 import { socialConfig } from '~/data/socials';
 import { DEFAULT_LOCALE, type Locale } from '~/i18n/config';
@@ -97,6 +98,12 @@ const socialRows: { key: string; label: string; note: string }[] = [
 				}
 			</ul>
 		</section>
+
+		{import.meta.env.PUBLIC_CAFE_COMMENTS === '1' && (
+			<div class="about-sec" id="comments">
+				<CafeComments {locale} thread="about" archive />
+			</div>
+		)}
 
 		<footer class="about-colophon">
 			<p>

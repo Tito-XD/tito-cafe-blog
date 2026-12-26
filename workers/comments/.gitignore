@@ -1,0 +1,7 @@
+/.dev.vars*
+/.env*
+/.wrangler/
+/src/threads.mjs
+/*.local.sql
+/import/*.sql
+/import/*.json

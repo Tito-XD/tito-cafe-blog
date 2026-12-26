@@ -95,9 +95,7 @@ function drift(x, y, scale, angle) {
 		angle,
 	);
 }
-const inkStep = (t) => Math.floor(t * 15) / 15;
-function wolf(time, lift, back = false) {
-	const t = inkStep(time);
+function wolf(t, lift, back = false) {
 	const twitch =
 		ease(0.1, 0.19, sin(t * 2.4)) * (1 - ease(0.2, 0.55, sin(t * 2.4)));
 	const ear =
@@ -1153,8 +1151,7 @@ const bag =
 	poly('#937355', '-37,-128 -86,-131 -113,-99 -93,-86 -63,-93') +
 	rect(-91, -100, 13, 27, oat);
 // The silhouette stays blank. Depth comes from the ear overlap and the folds at the nape.
-function threeQuarter(time, bow, back = false, turn = 0) {
-	const t = inkStep(time);
+function threeQuarter(t, bow, back = false, turn = 0) {
 	const ear = (x, a, size) =>
 		at(
 			x,
@@ -1940,15 +1937,23 @@ function streetWalk(kind, t, w, duration, dir, light = 1) {
 	return metro(kind, x, 455 + z * 188 + dy, z, dir, light, phase);
 }
 function metro(k, x, y, s, dir, alpha = 0.8, phase = 0) {
-	const m = visitor(k, dir, 0, 1, phase).replace(/#[0-9a-f]{6}/gi, (c) =>
-		cameoTint(c),
-	);
+	const m = visitor(k, dir, 0, 1, phase).replace(/#[0-9a-f]{6}/gi, cameoTint);
 	return at(x, y, m, s, 0, alpha);
 }
-function cameoTint(c) {
+// Palette transforms repeat across hundreds of shapes. Keep colours, never frames.
+function paletteFilter(convert) {
+	const cache = new Map();
+	return (c) => {
+		if (cache.has(c)) return cache.get(c);
+		const result = convert(c);
+		if (cache.size < 512) cache.set(c, result);
+		return result;
+	};
+}
+const cameoTint = paletteFilter((c) => {
 	const tint = shade(c, 0.66, 0.315);
 	return `rgb(${[1, 3, 5].map((i) => Number.parseInt(tint.slice(i, i + 2), 16)).join(',')})`;
-}
+});
 function shade(c, q, l = 0) {
 	const vals = [1, 3, 5].map((i) => Number.parseInt(c.slice(i, i + 2), 16));
 	const m = vals[0] * 0.24 + vals[1] * 0.61 + vals[2] * 0.15;
@@ -1963,8 +1968,14 @@ function shade(c, q, l = 0) {
 		)
 		.join('')}`;
 }
+const palettes = new Map();
 function muted(art, q = 0.54) {
-	return art.replace(/#[a-f0-9]{6}/gi, (c) => shade(c, q));
+	if (!palettes.has(q))
+		palettes.set(
+			q,
+			paletteFilter((c) => shade(c, q)),
+		);
+	return art.replace(/#[a-f0-9]{6}/gi, palettes.get(q));
 }
 
 const leaf =
@@ -2135,6 +2146,11 @@ function snap(k) {
 	);
 }
 const pictures = [1, 2, 3, 5, 0];
+const prints = [];
+function photoPrint(index) {
+	prints[index] ??= muted(snap(pictures[index]), 0.29);
+	return prints[index];
+}
 function stack(p, w = 1600) {
 	const z = Math.min(1.34, w / 681);
 	const leave = gather(0.8, 0.998, p);
@@ -2147,7 +2163,7 @@ function stack(p, w = 1600) {
 		return at(
 			offset - 15 * settle,
 			12 * i - 34 + (f - 1) * 515 + 18 * settle,
-			snap(pictures[i]),
+			photoPrint(i),
 			1,
 			[-16, 12, -8, 5, -3][i] - 23 * (1 - ease(0, 0.72, u)) + 4.2 * settle,
 			ease(0, 0.42, u),
@@ -2354,7 +2370,6 @@ function growing(p, w) {
 	);
 }
 function everyday(n, p = 0.61, w = 1600) {
-	if (n === 7) return stack(p, w);
 	if (n === 10) return wardrobe(n, p, w);
 	if (n === 28) return buildPace(p, w);
 	if (n === 14) return growing(p, w);
@@ -2482,7 +2497,7 @@ function celebration(t, w) {
 			0.23 * rand(i + 5) -
 			(late ? 0.42 : 0) -
 			(side > 0 ? 0.067 : 0);
-		if (sec < 0 || sec > 3) return '';
+
 		const v = rand(i + 33);
 		const q = rand(i + 396);
 		const k = 1 - Math.exp(-sec * 1.96);
@@ -2491,10 +2506,10 @@ function celebration(t, w) {
 			side * w * (0.13 + 0.49 * v) * k +
 			sin(sec * 4 + i) * 22 * k;
 		const y = 789 - (759 + 708 * q) * sec + (499 + 114 * v) * sec * sec;
-		if (y > 951 || y < -65) return '';
+		const hidden = sec < 0 || sec > 3 || y > 951 || y < -65;
 		const size = (0.54 + 1.25 * rand(i + 9)) * Math.min(1.1, w / 730 + 0.23);
 		const c = colours[i % 7];
-		const roll = sin(sec * (8 + q * 6) + i * 1.13);
+		const roll = hidden ? 0 : sin(sec * (8 + q * 6) + i * 1.13);
 		const shape =
 			i % 13 === 0
 				? glint(c)
@@ -2505,6 +2520,8 @@ function celebration(t, w) {
 							poly(c, '-6,-13 7,-11 4,13 -7,12') +
 								poly('#fff9dc', '-6,-13 7,-11 -7,12', 0.32),
 						);
+		// Keep a fixed slot per streamer so the whole runner isn't reparsed on entry/exit.
+		if (hidden) return at(0, 0, shape, 1, 0, 0);
 		return at(
 			x,
 			y,
@@ -2653,7 +2670,7 @@ const tau = 2 * PI;
 const ring = (r, c, width, a = 1) =>
 	`<circle r="${r}" fill="none" stroke="${c}" stroke-width="${width}" opacity="${a}"/>`;
 // Frame 18 is the source of the fragments, including the chest pin.
-function scatter(p, w, live = null) {
+function scatter(p, w, live = null, portrait = null) {
 	const lens = portraitZoom(w, 3.25);
 	const X = w / 2 - 11 * lens;
 	const Y = 450 + 158 * lens;
@@ -2663,12 +2680,14 @@ function scatter(p, w, live = null) {
 	];
 	if (p === 0 && !live) return badge(1, w);
 	const parts = [];
-	let defs = live ? '' : `<g id="unfold">${badge(1, w)}</g>`;
+	let defs = live || portrait ? '' : `<g id="unfold">${badge(1, w)}</g>`;
 	const add = (tr, a, art) => {
 		if (live) {
 			const node = live[parts.length];
-			node.setAttribute('transform', tr);
-			node.setAttribute('opacity', a);
+			if (node.getAttribute('transform') !== tr)
+				node.setAttribute('transform', tr);
+			if (node.getAttribute('opacity') !== String(a))
+				node.setAttribute('opacity', a);
 			parts.push('');
 		} else parts.push(group(tr, art, a));
 	};
@@ -2702,7 +2721,24 @@ function scatter(p, w, live = null) {
 					65 * sin(2 * PI * s) * u;
 				const dim = 1 - ease(0.58, 1, q);
 				const shrink = 1 - 0.61 * s;
-				const tr = `translate(${x + dx} ${y + dy}) rotate(${s * (u * 235 - 101) + air * (r - 0.5) * 58}) scale(${shrink} ${shrink * (1 - 0.71 * air * h)}) translate(${-x} ${-y})`;
+				const angle = s * (u * 235 - 101) + air * (r - 0.5) * 58;
+				const sy = shrink * (1 - 0.71 * air * h);
+				if (portrait) {
+					if (!dim) continue;
+					const { ctx, sheet, left, top, span } = portrait;
+					ctx.save();
+					ctx.translate(x + dx, y + dy);
+					ctx.rotate(angle * rad);
+					ctx.scale(shrink, sy);
+					ctx.globalAlpha = dim;
+					ctx.beginPath();
+					for (const [a, b] of v) ctx.lineTo((a - x) * 1.037, (b - y) * 1.037);
+					ctx.clip();
+					ctx.drawImage(sheet, left - x, top - y, span, span);
+					ctx.restore();
+					continue;
+				}
+				const tr = `translate(${x + dx} ${y + dy}) rotate(${angle}) scale(${shrink} ${sy}) translate(${-x} ${-y})`;
 				if (!live)
 					defs += `<clipPath id="${id}"><polygon points="${v.map(([a, b]) => [x + (a - x) * 1.037, y + (b - y) * 1.037].join(',')).join(' ')}"/></clipPath>`;
 				add(
@@ -2733,6 +2769,7 @@ function scatter(p, w, live = null) {
 		ease(0.66, 0.88, p),
 		live ? '' : petal(blues),
 	);
+	if (portrait) return parts.join('');
 	return live
 		? ''
 		: `<defs>${defs}</defs><g id="paper-flight">${parts.join('')}</g>`;
@@ -2772,7 +2809,6 @@ function resolvePaper(p, w) {
 		const y = 430 + 545 * d * sin(angle);
 		const delay = 0.29 + 0.24 * d + 0.08 * rand(i + 6);
 		const r = ease(delay, delay + 0.3, p);
-		if (!r) continue;
 		const px = mix(ox, x, r) + sin(PI * r) * 86 * sin(angle);
 		const py = mix(oy, y, r) - sin(PI * r) * 125;
 		const size = (0.3 + rand(i + 5)) * (8 + 21 * d);
@@ -2786,8 +2822,7 @@ function resolvePaper(p, w) {
 			0,
 			0.67 * sin(PI * r),
 		);
-		if (r > 0.22)
-			mask += circle(px, py, (size + 97) * ease(0.22, 1, r), 'white');
+		mask += circle(px, py, (size + 97) * ease(0.22, 1, r), 'white');
 	}
 	mask += circle(
 		ox,
@@ -2818,7 +2853,6 @@ const deviceCue = {
 	burst: 4.43,
 };
 const burstAt = deviceCue.burst;
-const beatTime = skyStart + burstAt + 0.067;
 function summitClock(pos) {
 	return mix(10.2, 17.95, (pos - cuts[22]) / (skyStart - cuts[22]));
 }
@@ -2834,6 +2868,7 @@ function scene(n, p = 0.5, w = 1600) {
 	}
 	if (n === 21 || n === 22)
 		return frame(n === 21 ? mix(0, 5.2, p) : mix(5.2, 10.2, p), w);
+	if (n === 7) return rect(0, 0, w, 900, bg) + stack(p, w);
 	const art = everyday(n, p, w);
 	return (
 		rect(0, 0, w, 900, bg) +
@@ -4738,10 +4773,17 @@ function memory(t, w = 1600, layer = null) {
 
 const credits = '音乐制作  ChiliChill 乐团    ·    演唱  宴宁 / 鹿喑kana';
 // Shoulder-high tracking shots. Layered foreground moves faster than the distant buildings.
+const skylines = new Map();
 function skylineLayer(w, pan, y, tint, litWindows) {
-	return repeat(Math.ceil(w / 114) + 4, (i) => {
-		const idx = i + Math.floor(pan / 114);
-		const x = i * 114 - 114 - (pan % 114);
+	const offset = Math.floor(pan / 114);
+	const count = Math.ceil(w / 114) + 4;
+	const shift = `translate(${-(pan % 114)} 0)`;
+	const last = skylines.get(tint);
+	if (last && last.count === count && last.offset === offset)
+		return group(shift, last.art);
+	const art = repeat(count, (i) => {
+		const idx = i + offset;
+		const x = i * 114 - 114;
 		const top = y - rand(idx + 38) * 119;
 		return (
 			rect(x, top, 116, 930, tint) +
@@ -4758,6 +4800,8 @@ function skylineLayer(w, pan, y, tint, litWindows) {
 			)
 		);
 	});
+	skylines.set(tint, { count, offset, art });
+	return group(shift, art);
 }
 function bustWalk(t, w, x, angle, weight = 1, pace = 0.79, lens = 0) {
 	const cycle = t * pace + 0.014 * sin(t * 3.2);
@@ -5734,28 +5778,22 @@ function workday(t, p, w, x, k, watches) {
 // Both scripts share one roll. Advance widths follow the letters as they
 // turn into view, so Play stays beside the name throughout the change.
 function rollingGlyph(x, y, text, size, color, turn, span = 1) {
-	if (Math.abs(turn) >= 1) return '';
-	const face = cos(turn * PI * 0.5);
+	// Keep both sides mounted even when edge-on. A glyph entering or leaving
+	// the roll must not replace the other letters or restart text layout.
+	const face = Math.abs(turn) >= 1 ? 0 : cos(turn * PI * 0.5);
 	const folded = group(
 		`scale(${span} ${face})`,
 		txt(0, size * 0.34, text, size, color),
 	);
 	return at(x, y - size * 0.34 + size * 0.79 * turn, folded, 1, 0, face * face);
 }
-function openingLine(t) {
-	const u = clamp((t - 9.18) / 1.29);
+const openingRest = actor('wolf', 8, 'rest', 0);
+const openingStart = openingLine(0);
+const openingEnd = openingLine(1);
+function openingLine(u) {
 	const size = 51;
-	if (u === 0 || u === 1)
-		return (
-			txt(0, 0, u ? '头的角色' : '我的角色', 110, ink) +
-			txt(
-				0,
-				88,
-				u ? 'All the Parts Tito Plays' : 'All the Parts I Play',
-				size,
-				blue,
-			)
-		);
+	// Translate whole runs, keeping their text origins fixed for subpixel motion.
+	const run = (x, ...args) => group(`translate(${x} 0)`, txt(0, ...args));
 	const exit = ease(0.075, 0.655, u);
 	const enter = ease(0.135, 0.84, u);
 	// These are both full-em glyphs. Give the incoming stroke a little air.
@@ -5763,7 +5801,7 @@ function openingLine(t) {
 	const chinese =
 		rollingGlyph(-165 - gap / 2, 0, '我', 110, ink, -exit) +
 		rollingGlyph(-165 - gap / 2, 0, '头', 110, ink, 1 - enter) +
-		txt(55 + gap / 2, 0, '的角色', 110, ink);
+		run(55 + gap / 2, 0, '的角色', 110, ink);
 	const prefix = 5.5845 * size;
 	const space = 0.2705 * size;
 	const play = 1.9673 * size;
@@ -5780,7 +5818,7 @@ function openingLine(t) {
 	const left = -(prefix + 2 * space + nameWidth + play + tail) * 0.5;
 	let cursor = left + prefix + space;
 	let english =
-		txt(left, 88, 'All the Parts', size, blue, 'start') +
+		run(left, 88, 'All the Parts', size, blue, 'start') +
 		rollingGlyph(cursor + cap / 2, 88, 'I', size, blue, -exit);
 	for (const [i, { phase, advance }] of letters.entries()) {
 		english += rollingGlyph(
@@ -5795,7 +5833,7 @@ function openingLine(t) {
 		cursor += advance;
 	}
 	english +=
-		txt(cursor + space, 88, 'Play', size, blue, 'start') +
+		run(cursor + space, 88, 'Play', size, blue, 'start') +
 		rollingGlyph(
 			cursor + space + play + tail / 2,
 			88,
@@ -5806,9 +5844,9 @@ function openingLine(t) {
 			tail / (0.5146 * size),
 		);
 	const clip = `<defs><clipPath id="intro-cn">${rect(-278, -106, 556, 131, paper)}</clipPath><clipPath id="intro-en">${rect(-340, 38, 680, 68, paper)}</clipPath></defs>`;
-	return `${clip}<g clip-path="url(#intro-cn)">${chinese}</g><g clip-path="url(#intro-en)">${english}</g>`;
+	return `<g text-rendering="geometricPrecision">${clip}<g clip-path="url(#intro-cn)">${chinese}</g><g clip-path="url(#intro-en)">${english}</g></g>`;
 }
-function before(n, p, t, w, cover = false) {
+function before(n, p, t, w) {
 	const a = w * 0.5;
 	const wide = w > 880;
 	const z = Math.min(1, w / 550);
@@ -5833,10 +5871,15 @@ function before(n, p, t, w, cover = false) {
 		const heroX = wide
 			? Math.max(w * 0.75, centre + 313 * k + 79 * heroSize)
 			: w * 0.56;
+		const roll = clamp((t - 9.18) / 1.29);
+		const title =
+			roll === 0 ? openingStart : roll === 1 ? openingEnd : openingLine(roll);
 		const hero = at(
 			heroX,
 			wide ? 856 - 46 * rise : 1008 - 134 * rise,
-			actor('wolf', 8 - 18 * rise + breath * 1.7, 'rest', t),
+			t <= 10.27
+				? openingRest
+				: actor('wolf', 8 - 18 * rise + breath * 1.7, 'rest', t),
 			heroSize,
 			0,
 			ease(10.27, 12.58, t),
@@ -5846,8 +5889,7 @@ function before(n, p, t, w, cover = false) {
 			at(
 				centre,
 				y,
-				openingLine(cover ? 0 : t) +
-					fade(txt(0, 188, credits, 27), ease(0.18, 0.32, p)),
+				title + fade(txt(0, 188, credits, 27), ease(0.18, 0.32, p)),
 				k,
 				0,
 				name,
@@ -6253,7 +6295,7 @@ const animationNotes = {
 		method: [
 			'本片的所有画面均用纯代码绘制。',
 			'图形由 SVG 路径和多边形构成，|动画由 JavaScript 驱动。',
-			'插画仅作参考。',
+			'角色参考由 Tito 转述的角色特征实现。',
 		],
 		media: '未使用 AI 生成的图片、音频、|视频或其他媒体素材。',
 	},
@@ -6262,7 +6304,7 @@ const animationNotes = {
 		method: [
 			'本片的所有畫面均以純程式碼繪製。',
 			'圖形由 SVG 路徑和多邊形構成，|動畫由 JavaScript 驅動。',
-			'插畫僅供參考。',
+			'角色參考由 Tito 轉述的角色特徵實現。',
 		],
 		media: '未使用 AI 生成的圖片、音訊、|影片或其他媒體素材。',
 	},
@@ -6271,7 +6313,7 @@ const animationNotes = {
 		method: [
 			'すべての絵をコードだけで描きました。',
 			'SVG のパスと多角形で形を作り、|JavaScript で動かしました。',
-			'イラストは参考資料としてのみ使用。',
+			'Tito の説明からキャラクターを描きました。',
 		],
 		media: '画像・音声・映像など、AI で生成した|素材は一切使用していません。',
 	},
@@ -6280,7 +6322,7 @@ const animationNotes = {
 		method: [
 			'All visuals were drawn in code| with SVG paths and polygons,',
 			'then animated with JavaScript.',
-			'Artwork was used only as reference.',
+			'Characters drawn from Tito’s descriptions.',
 		],
 		media: 'No AI-generated images, audio,| video or other media were used.',
 	},
@@ -6372,7 +6414,7 @@ function outro(p, w, locale) {
 	);
 }
 
-function paintAt(time, w, cover = false, locale = 'zh-cn') {
+function paintAt(time, w, locale = 'zh-cn') {
 	const t = Math.max(0, Math.min(200.75, time));
 	let n = 1;
 	while (n < 32 && t >= cuts[n]) n++;
@@ -6381,9 +6423,9 @@ function paintAt(time, w, cover = false, locale = 'zh-cn') {
 	const p = dt / (cuts[n] - cuts[n - 1]);
 	if ([7, 10, 14, 18, 19, 20, 21, 22, 23, 24, 25, 26, 28, 29].includes(n))
 		return scene(n, p, w);
-	const art = n < 18 ? before(n, p, dt, w, cover) : finish(n, p, dt, w, locale);
+	const art = n < 18 ? before(n, p, dt, w) : finish(n, p, dt, w, locale);
 	return (
-		rect(0, 0, w, 900, bg) +
+		(n === 1 ? '' : rect(0, 0, w, 900, bg)) +
 		(n === 6
 			? art
 			: n < 7
@@ -6849,12 +6891,59 @@ export function mountFilm(stage, entry, signal) {
 			alpha: 1,
 			shown: false,
 		};
-		let pending = false;
-		let failed = false;
+		// Decode only our own SVG. Keep the original vector path active until the
+		// complete sheet is ready. Cancel stale work after a seek, resize or exit.
+		function rasterize(svg, W, H, ready) {
+			const img = new Image();
+			img.onload = () => {
+				if (signal.aborted) return;
+				const sheet = document.createElement('canvas');
+				sheet.width = W;
+				sheet.height = H;
+				const brush = sheet.getContext('2d');
+				if (!brush) return;
+				brush.drawImage(img, 0, 0);
+				ready(sheet);
+			};
+			img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+			return () => {
+				img.onload = null;
+				img.removeAttribute('src');
+			};
+		}
+		let pending;
+		let pendingPaper;
 		let viewWidth = 0;
+		layer.preparePaper = () => {
+			if (pendingPaper || layer.paper) return;
+			// Include the parts just outside the viewport that fly back into it.
+			const span = 388 * portraitZoom(width, 3.25);
+			const left = (width - span) / 2;
+			const top = 450 - span * 0.375;
+			const pixels = Math.min(
+				1800,
+				Math.ceil(
+					span *
+						Math.max(1, (filmHeight * (window.devicePixelRatio || 1)) / 900),
+				),
+			);
+			const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${pixels}" height="${pixels}" viewBox="${left} ${top} ${span} ${span}">${badge(1, width)}</svg>`;
+			pendingPaper = rasterize(svg, pixels, pixels, (sheet) => {
+				layer.paper = { sheet, left, top, span, ctx };
+				pendingPaper = null;
+			});
+		};
+		layer.releasePaper = () => {
+			pendingPaper?.();
+			pendingPaper = null;
+			if (!layer.paper) return;
+			layer.paper.sheet.width = layer.paper.sheet.height = 1;
+			layer.paper = null;
+			canvas.width = canvas.height = 1;
+			viewWidth = 0;
+		};
 		layer.prepare = () => {
-			if (pending || failed || layer.ready) return;
-			pending = true;
+			if (pending || layer.ready) return;
 			const columns = Math.ceil(Math.sqrt(itemCount));
 			const rows = Math.ceil(itemCount / columns);
 			const W = slot * columns;
@@ -6877,28 +6966,13 @@ export function mountFilm(stage, entry, signal) {
 					size / (2 * half),
 				);
 			}
-			const img = new Image();
-			img.onerror = () => {
-				failed = true;
-				pending = false;
-			};
-			img.onload = () => {
-				const sheet = document.createElement('canvas');
-				sheet.width = W;
-				sheet.height = H;
-				const brush = sheet.getContext('2d');
-				if (!brush) {
-					img.onerror();
-					return;
-				}
-				brush.drawImage(img, 0, 0);
+			pending = rasterize(`${svg}</svg>`, W, H, (sheet) => {
 				layer.sheet = sheet;
 				layer.ready = true;
-				pending = false;
-			};
-			img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(`${svg}</svg>`)}`;
+				pending = null;
+			});
 		};
-		layer.begin = (cx, cy, zoom, _focus, radius) => {
+		layer.beginFrame = () => {
 			layer.used = true;
 			if (viewWidth !== width) {
 				viewWidth = width;
@@ -6913,6 +6987,9 @@ export function mountFilm(stage, entry, signal) {
 			}
 			ctx.setTransform(canvas.width / width, 0, 0, canvas.height / 900, 0, 0);
 			ctx.globalAlpha = 1;
+		};
+		layer.begin = (cx, cy, zoom, _focus, radius) => {
+			layer.beginFrame();
 			const sky = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
 			sky.addColorStop(0, '#fff9e4');
 			sky.addColorStop(1, '#64cdd2');
@@ -6931,9 +7008,12 @@ export function mountFilm(stage, entry, signal) {
 			layer.shown = layer.used;
 		};
 		layer.resize = () => {
+			layer.releasePaper();
 			viewWidth = 0;
 		};
 		layer.release = () => {
+			pending?.();
+			pending = null;
 			if (!layer.ready) return;
 			layer.ready = false;
 			layer.sheet.width = layer.sheet.height = 1;
@@ -6950,22 +7030,36 @@ export function mountFilm(stage, entry, signal) {
 		const local = pos - cuts[25];
 		if (layer) {
 			if (local >= -9 && local < 17.69) layer.prepare();
+			else layer.release();
+			if (pos >= cuts[18] - 4 && pos < cuts[19]) layer.preparePaper();
+			else layer.releasePaper();
 			layer.used = false;
 			layer.under = '';
 			layer.alpha = 1;
 		}
 		const render = layer?.ready && local >= burstAt && local < 17.69;
-		const markup = render
-			? memory(local, width, layer)
-			: paintAt(pos, width, false, entry);
+		const cachedPaper = layer?.paper && pos > cuts[18] && pos < cuts[19];
+		let markup;
+		if (cachedPaper) {
+			layer.beginFrame();
+			layer.ctx.fillStyle = bg;
+			layer.ctx.fillRect(0, 0, width, 900);
+			markup = scatter(
+				(pos - cuts[18]) / (cuts[19] - cuts[18]),
+				width,
+				null,
+				layer.paper,
+			);
+		} else {
+			markup = render
+				? memory(local, width, layer)
+				: paintAt(pos, width, entry);
+		}
 		// Scatter owns its live nodes and updates their transforms independently.
 		if (!emptyFilm || markup)
-			paintFilm(markup, pos <= cuts[18] || pos >= cuts[19]);
+			paintFilm(markup, !!cachedPaper || pos <= cuts[18] || pos >= cuts[19]);
 		emptyFilm = !markup;
-		if (layer) {
-			layer.present();
-			if (local >= 18 || local < -9) layer.release();
-		}
+		layer?.present();
 	}
 
 	let paperNodes = null;
@@ -6974,6 +7068,7 @@ export function mountFilm(stage, entry, signal) {
 	let width = 1600;
 	let loop = 0;
 	let last = -1;
+	let primedWidth = 0;
 	const limit = () =>
 		Number.isFinite(audio.duration) && audio.duration > 0
 			? audio.duration
@@ -6982,55 +7077,55 @@ export function mountFilm(stage, entry, signal) {
 		[Math.floor(s / 60), Math.floor(s % 60)]
 			.map((n) => String(n).padStart(2, '0'))
 			.join(':');
-	// Pace frame submission with display timestamps. Sample the song for every
-	// pose, but don't let rounding at a 30 Hz audio boundary cause a short/long alternation.
+	// Use the audio clock for the pose. On slower devices, give the browser
+	// a frame to breathe after repeated missed refreshes, then try full rate again.
 	let nextPaint = 0;
-	let period = 0;
+	let lastStamp = 0;
+	let misses = 0;
+	let slowUntil = 0;
 	function draw(force = false, stamp = 0) {
 		if (stage.classList.contains('cover')) return;
-		const time = audio.currentTime || 0;
-		const pos = time;
+		const pos = audio.currentTime || 0;
 		const shredding = pos > cuts[18] && pos < cuts[19];
-		// Keep a finer cadence on the shatter, the catch and the cached flight.
-		const local = pos - cuts[25];
-		const flying =
-			flightLayer?.ready &&
-			local >= burstAt &&
-			local < 17.69 &&
-			montage.some(
-				([start, draw], i) =>
-					draw === flight &&
-					local >= start + (i ? 0.19 : 0.15) &&
-					local < (montage[i + 1]?.[0] ?? 16.29),
-			);
-		const fast =
-			shredding || flying || (pos >= skyStart && pos < beatTime + 0.25);
-		const interval = 1000 / (fast ? 60 : 30);
+		if (force) {
+			lastStamp = nextPaint = misses = slowUntil = 0;
+		} else {
+			const gap = stamp - lastStamp;
+			lastStamp = stamp;
+			if (stamp >= slowUntil && gap > 22 && gap < 100) {
+				if (++misses >= 4) {
+					slowUntil = stamp + 2000;
+					misses = 0;
+				}
+			} else misses = 0;
+		}
 		showCaption(pos);
 		if (!force && pos === last) return;
-		if (!force && stamp && interval === period && stamp < nextPaint - 1.5)
-			return;
-		// Skip missed refreshes, never queue catch-up work. A seek starts a fresh cadence.
-		if (force || !stamp || period !== interval || stamp - nextPaint >= interval)
-			nextPaint = stamp;
-		period = interval;
-		nextPaint += interval;
+		if (!force && stamp < nextPaint - 1.5) return;
+		const interval = 1000 / (stamp < slowUntil ? 30 : 60);
+		if (stamp - nextPaint >= interval) nextPaint = stamp;
+		nextPaint = stamp ? nextPaint + interval : 0;
 		last = pos;
-		if (shredding && paperNodes && meshWidth === width) {
+		stage.classList.toggle('opening', pos < cuts[1]);
+		stage.classList.toggle('light-frame', pos < cuts[1] || pos >= cuts[31]);
+		const primed = pos === 0 && primedWidth === width;
+		primedWidth = 0;
+		if (shredding && !flightLayer?.paper && paperNodes && meshWidth === width) {
 			scatter((pos - cuts[18]) / (cuts[19] - cuts[18]), width, paperNodes);
-		} else {
+		} else if (!primed) {
 			drawFilm(pos);
-			paperNodes = shredding
-				? screenArt.querySelector?.('#paper-flight')?.children
-				: null;
+			paperNodes =
+				shredding && !flightLayer?.paper
+					? screenArt.querySelector?.('#paper-flight')?.children
+					: null;
 			meshWidth = width;
 		}
-		const when = clock(audio.ended ? Math.round(limit()) : time);
+		const when = clock(audio.ended ? Math.round(limit()) : pos);
 		if (el('now').textContent !== when) {
 			el('now').textContent = when;
 			range.setAttribute('aria-valuetext', when);
 		}
-		if (force || !body.classList.contains('sleep')) syncRange(time);
+		if (force || !body.classList.contains('sleep')) syncRange(pos);
 	}
 	function syncRange(time) {
 		range.value = String(time);
@@ -7048,6 +7143,11 @@ export function mountFilm(stage, entry, signal) {
 			),
 		);
 		screenArt.setAttribute('viewBox', `0 0 ${width} 900`);
+		if (stage.classList.contains('cover')) {
+			if (primedWidth !== width) paintFilm(paintAt(0, width, entry));
+			primedWidth = width;
+			return;
+		}
 		draw(true);
 	}
 	function tick(stamp) {
@@ -7097,6 +7197,7 @@ export function mountFilm(stage, entry, signal) {
 		() => {
 			stop();
 			resize.disconnect();
+			flightLayer?.releasePaper();
 			flightLayer?.release();
 		},
 		{ once: true },

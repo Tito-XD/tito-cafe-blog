@@ -117,8 +117,8 @@ const blogHref = localizePath('/blog', locale);
 
 		{
 			show('comments') && (
-				<div class="post-comments">
-					<Comments locale={locale} />
+				<div class="post-comments" id="comments" tabindex="-1">
+					<Comments locale={locale} thread={Astro.props.hidden ? undefined : Astro.props.translationKey ?? Astro.props.slug ?? Astro.params.slug} />
 				</div>
 			)
 		}
