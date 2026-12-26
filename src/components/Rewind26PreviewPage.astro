@@ -6,6 +6,7 @@ import RewindFilmstrip, {
 } from '~/components/RewindFilmstrip.astro';
 import RewindPhotoCluster from '~/components/RewindPhotoCluster.astro';
 import { getMessages } from '~/i18n/messages';
+import { filmText } from '~/i18n/rewindFilm';
 import ScaffoldLayout from '~/layouts/ScaffoldLayout.astro';
 import {
 	type RewindLocale,
@@ -260,12 +261,15 @@ const alternatePaths = preview
 								id="role"
 								class="rw-role"
 								href={filmPath(locale)}
+								aria-label={`${bundle.roleQuestion} · ${filmText[locale].play}`}
 								data-astro-reload
 							>
-								<svg viewBox="0 0 20 22" fill="currentColor" aria-hidden="true">
-									<path d="M2 1 19 11 2 21 5 11Z" />
-									<path d="M2 1 19 11H5Z" fill="#bad7fc" />
-								</svg>
+								<span class="rw-play" aria-hidden="true">
+									<svg viewBox="0 0 20 22" fill="currentColor">
+										<path d="M2 1 19 11 2 21 5 11Z" />
+										<path d="M2 1 19 11H5Z" fill="#bad7fc" />
+									</svg>
+								</span>
 								<span>{bundle.roleQuestion}</span>
 							</a>
 						)}
@@ -294,6 +298,26 @@ const alternatePaths = preview
 		</article>
 	</RewindFilmstrip>
 </ScaffoldLayout>
+
+<script>
+	// Start the tap when the reader reaches the end of the article.
+	document.addEventListener('astro:page-load', () => {
+		const link = document.querySelector('.rw-role');
+		if (!link || !('IntersectionObserver' in window)) return;
+		const observer = new IntersectionObserver(
+			([entry]) => {
+				if (entry.intersectionRatio < 0.75) return;
+				link.setAttribute('data-hint', '');
+				observer.disconnect();
+			},
+			{ threshold: 0.75 },
+		);
+		observer.observe(link);
+		document.addEventListener('astro:before-swap', () => observer.disconnect(), {
+			once: true,
+		});
+	});
+</script>
 
 <style>
 	.rw-header {
@@ -396,7 +420,7 @@ const alternatePaths = preview
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		gap: var(--gap-component);
+		gap: 0.8em;
 		width: fit-content;
 		max-width: 100%;
 		min-height: 3.5rem;
@@ -407,7 +431,7 @@ const alternatePaths = preview
 		background-color: #244f88;
 		background-image: var(--paper-grain),
 			linear-gradient(160deg, #3164a6, #1c406f);
-		box-shadow: inset 0 1px 0 #ffffff40, 0 5px 14px -6px #17385f66;
+		box-shadow: inset 0 1px 0 #ffffff40, 0 3px 0 #15365f, 0 7px 14px -6px #17385f66;
 		color: #fffdf8;
 		font: 520 clamp(1rem, 2.8vw, 1.15rem) / 1.45 var(--font-ui);
 		text-align: center;
@@ -416,25 +440,70 @@ const alternatePaths = preview
 		scroll-margin-top: 32svh;
 	}
 
-	.rw-role svg {
-		width: 1em;
+	@media (max-width: 350px) {
+		.rw-role {
+			gap: 0.6em;
+			padding-inline: 0.95rem;
+		}
+	}
+
+	.rw-play {
+		position: relative;
+		display: grid;
+		place-items: center;
 		flex: none;
+		width: 1.65em;
+		aspect-ratio: 1;
+		border: 1px solid #deedff96;
+		border-radius: 50%;
+		background: #deedff12;
+	}
+
+	.rw-play svg {
+		width: 0.9em;
+		margin-left: 0.1em;
+	}
+
+	.rw-role:active {
+		box-shadow: inset 0 2px 4px #132e5466, 0 1px 0 #15365f;
+	}
+
+	.rw-role:is(:hover, :focus-visible, :active) .rw-play {
+		background: #deedff38;
+		border-color: currentColor;
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
 		.rw-role {
+			--tap-cycle: 5.4s;
 			transition: transform var(--motion-lift);
 		}
 
-		.rw-role:is(:hover, :focus-visible) {
+		.rw-role:hover:not(:active) {
 			transform: translateY(-2px);
 		}
 
 		.rw-role:active {
-			transform: scale(0.98);
+			transform: translateY(3px) scale(0.97);
+			transition-duration: 70ms;
 		}
 
-		.rw-role::after {
+		.rw-role[data-hint]:not(:hover, :active) {
+			animation: rw-tap var(--tap-cycle) ease-in-out 2;
+		}
+
+		.rw-role[data-hint]:not(:hover, :active) .rw-play::before {
+			content: '';
+			position: absolute;
+			inset: -1px;
+			border-radius: inherit;
+			border: 2px solid #e1efff;
+			pointer-events: none;
+			animation: rw-ripple var(--tap-cycle) ease-out 2;
+			opacity: 0;
+		}
+
+		.rw-role[data-hint]::after {
 			content: '';
 			position: absolute;
 			inset: 0;
@@ -447,8 +516,20 @@ const alternatePaths = preview
 				#e0efff12 55%,
 				transparent 70%
 			);
-			animation: rw-glint 5.4s ease-in-out infinite;
+			animation: rw-glint var(--tap-cycle) ease-in-out infinite;
 		}
+	}
+
+	@keyframes rw-tap {
+		0%, 6%, 18%, 100% { transform: none; }
+		9% { transform: translateY(3px) scale(0.967); }
+		13% { transform: translateY(-1px) scale(1.008); }
+	}
+
+	@keyframes rw-ripple {
+		0%, 8% { opacity: 0; transform: scale(0.7); }
+		10% { opacity: 0.9; transform: scale(1); }
+		21%, 100% { opacity: 0; transform: scale(1.92); }
 	}
 
 	@keyframes rw-glint {

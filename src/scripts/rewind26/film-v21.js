@@ -765,6 +765,7 @@ function ribbon(x1, y1, x2, y2, width, c, d) {
 }
 function spirit(spec) {
 	const { kind, side, gap, scale: s, lean, phase, alpha, hug, t } = spec;
+	const shoulderY = spec.shoulderY ?? 0;
 	const [c, d, h] = coats[kind];
 	const cat = kind === 'tiger';
 	const spotted = ['hyena', 'brown'].includes(kind);
@@ -847,7 +848,7 @@ function spirit(spec) {
 		at(0, 0, brush, 1, 3 * sin(3 * t)) +
 		heel(-1) +
 		heel(1) +
-		at(0, 0, coatArt + head, 1, lean);
+		at(0, shoulderY, coatArt + head, 1, lean);
 	const file = spec.folder
 		? at(
 				hand[0] + 11,
@@ -882,7 +883,7 @@ function spirit(spec) {
 			: '';
 	const arm = at(
 		0,
-		0,
+		shoulderY,
 		file + sleeve(shoulder, elbow, hand, kind) + badge + strap,
 		1,
 		lean,
@@ -902,22 +903,23 @@ function spirit(spec) {
 		group(transform, arm, alpha),
 	];
 }
+// Let the last pair arrive together, then give all three a shared breath.
+const groupExhale = 16.84;
 // Relaxed stance, feet pointing the same way. Only the visitors reach forward.
-function tito(t) {
-	const nod = ease(15.85, 16.91, t) - ease(17.48, 18.3, t);
-	const listen =
-		sin((t - 12.01) * 3.9) * ease(12, 12.84, t) * (1 - ease(15.3, 16, t));
-	const settle = sin(PI * ease(16.41, 17.16, t));
+function tito(t, listen) {
+	const release = ease(17.48, 18.3, t);
+	const nod = ease(15.85, 16.62, t) - release;
+	const settle = ease(groupExhale, 17.28, t) - release;
 	const lean = nod * 3.6 + 0.86 * settle;
 	return at(
 		-nod * 3,
-		2 * nod,
+		2 * nod + 2.4 * settle,
 		facing(
 			t * 0.59,
 			listen * 3.6 - 7 * nod - 1.7 * settle,
 			false,
 			'wolf',
-			-0.6 * nod - 0.45 * listen,
+			-0.6 * nod + 0.35 * listen,
 		),
 		1,
 		-lean,
@@ -947,21 +949,26 @@ function approach(t, narrow, entry) {
 		opacity,
 	] = entry;
 	if (t <= start || t >= end) return [];
-	const advance = ease(start, touch, t) + 0.016 * rebound(t - touch);
+	const advance = ease(start, touch, t);
 	const dissolve = ease(leave, end, t);
 	const from = far - 64 * narrow;
 	const gap =
 		mix(from, near, advance) - (kind === 'hyena' ? near : 18) * dissolve;
 	const alpha = opacity * ease(start, start + 0.32, t) * (1 - dissolve);
-	const hug = ease(touch - 0.53, touch + 0.08, t);
-	const settle = 1.35 * sin(PI * ease(touch - 0.14, leave, t));
+	// Raise the shoulders before contact. Hold the pose, then exhale with feet planted.
+	const hug = ease(touch - 0.53, touch, t);
+	const lift = ease(touch - 0.4, touch - 0.12, t);
+	const squeeze = ease(touch - 0.19, touch, t);
+	const pair = kind === 'tiger' || kind === 'hyena';
+	const relax = ease(pair ? groupExhale : touch + 0.1, leave, t);
 	const phase = ((from - gap) * PI) / 92 - 0.5;
 	const [body, arm] = spirit({
 		kind,
 		side,
 		gap,
 		scale,
-		lean: lean + sin(phase) * (1 - hug) + settle,
+		lean: lean + sin(phase) * (1 - hug) + 1.6 * squeeze - 1.1 * relax,
+		shoulderY: -3 * lift + 5 * relax,
 		phase,
 		alpha: 1,
 		hug,
@@ -1030,7 +1037,7 @@ function summit(t, w, lensWidth = w) {
 	);
 	const cluster =
 		visitors.map((a) => a[0]).join('') +
-		silhouette(tito(t)) +
+		silhouette(tito(t, -pan)) +
 		at(0, 0, flecks, 1, 0, acceptance * 0.8) +
 		visitors.map((a) => a[1]).join('');
 	const wind = ease(10.2, 12.85, t);
@@ -1601,20 +1608,51 @@ function guestHead(k) {
 	if (special) return special;
 	if (k === 'patch') {
 		const [ivory, cool, pale] = coats[k];
+		const copper = '#ef8451';
+		const charcoal = '#3d3132';
 		const ear =
 			poly(
 				ivory,
 				'-23,6 -25,-3 -22,-15 -15,-23 -6,-26 6,-26 17,-20 23,-10 24,4 18,16 5,23 -9,22 -18,16',
 			) + poly(cool, '-14,1 -14,-7 -7,-15 4,-16 13,-11 15,-4 14,5 3,13 -6,11');
+		const stripes =
+			poly(copper, '5,-26 12,-23 -3,-6 -9,-10') +
+			poly(copper, '16,-20 20,-15 7,1 1,-2') +
+			poly(copper, '23,-10 24,-3 14,9 10,5');
+		const stud =
+			poly('#124768', '-8,0 -5,-6 2,-8 8,-3 8,3 3,8 -4,7') +
+			poly('#0da6c6', '-5,-1 -2,-5 4,-5 6,0 2,5 -4,4') +
+			poly('#9decf2', '-1,-4 3,-4 3,-1 0,0');
+		const nearEar =
+			ear +
+			poly(copper, '8,-25 14,-22 9,-13 3,-16') +
+			poly(copper, '-22,-15 -18,-20 -12,-13 -16,-8') +
+			circle(-4, -19, 2.3, '#0aaeb6') +
+			circle(-10, -16, 2.1, '#0aaeb6') +
+			at(-22, 1, stud);
+		// Foreshorten the far stripes, keeping the orange V visible during the hug.
+		const brow =
+			poly(copper, '2,-41 12,-36 26,-36 31,-40 19,-19 16,-19') +
+			poly(charcoal, '10,-33 24,-33 18,-23 16,-23') +
+			poly(copper, '-5,-32 11,-14 -7,-22 0,-21') +
+			poly(copper, '34,-30 24,-15 36,-23 32,-22');
+		const cheek =
+			poly(copper, '-7,1 2,2 -13,14') +
+			poly(copper, '-44,4 -21,15 -44,14') +
+			poly(charcoal, '-45,6 -24,15 -39,13') +
+			poly(copper, '-34,19 -14,22 -26,27') +
+			poly(charcoal, '-34,20 -18,23 -28,28');
 		return (
-			at(29, -44, ear, 0.84) +
+			at(29, -44, ear + stripes, 0.84) +
 			poly(
 				ivory,
 				'-58,-11 -52,-31 -39,-44 -25,-51 -5,-56 16,-53 34,-44 45,-29 50,-13 63,-9 69,-2 68,11 61,20 46,27 29,34 22,57 -35,60 -44,34 -56,21 -60,8',
 			) +
 			poly(pale, '-56,21 -48,-1 -34,22 -3,37 31,32 20,57 -35,60 -44,34') +
 			poly(cool, '-44,34 -29,45 20,57 -35,60') +
-			at(-37, -41, ear)
+			brow +
+			cheek +
+			at(-37, -41, nearEar)
 		);
 	}
 	const [f, d, h] = coats[k];
@@ -2424,13 +2462,10 @@ function runningLook(
 	sw,
 	upright,
 	tear,
-	neckTilt,
-	nearArm,
-	bob = 2.4 * sin(2 * tau * elapsed * 2.07 - 0.6),
-	orb = '',
+	{ neckTilt, nearArm, bob, orb = '', hem },
 ) {
 	const tilt = neckTilt ?? -16 + 2 * sw - 6 * upright;
-	let shirt = jacket(elapsed);
+	let shirt = hem == null ? jacket() : group(`rotate(${hem} 0 -130)`, jacket());
 	let neck = collar();
 	let head = profile(elapsed, tilt);
 	let arm = nearArm ?? limb(-26, -117, -12 + sw * 43, 60 + sw * 49, -1);
@@ -2547,12 +2582,16 @@ function sprint(t, w, role = 'wolf') {
 	// One camera and one continuous running cycle, even across the edit at 180.8.
 	const impact = 6.36;
 	const after = Math.max(0, t - impact);
-	const elapsed =
-		Math.min(t, impact) +
-		0.112 * after +
-		0.198 * (1 - Math.exp(-after / 0.223));
+	const coast = (time) => {
+		const dt = Math.max(0, time - impact);
+		return (
+			Math.min(time, impact) + 0.112 * dt + 0.198 * (1 - Math.exp(-dt / 0.223))
+		);
+	};
+	const elapsed = coast(t);
 	const through = 1 - Math.exp(-after * 0.86);
-	const upright = ease(6.37, 9.52, t);
+	const leanIn = ease(5.87, 6.27, t) * (1 - ease(6.27, 6.57, t));
+	const upright = ease(impact + 0.22, 9.52, t);
 	const ph = elapsed * 2.07;
 	const sw = sin(ph * tau);
 	const zoom = chaseZoom(w);
@@ -2561,8 +2600,20 @@ function sprint(t, w, role = 'wolf') {
 	const legs =
 		leg(9, 0, far.x, far.y, 1, true, far.toe) +
 		leg(-9, 0, near.x, near.y, 1, false, near.toe);
-	const lower = legs + tail(elapsed * 0.47, 0.09 * sw);
-	const top = runningLook(role, elapsed, sw, upright, tear);
+	// Keep the stride on the song clock. Fabric follows the shoulders, then the tail.
+	const follow = ease(launchTime, launchTime + 0.38, t);
+	const clothTime = coast(t - 0.055 * follow);
+	const tailTime = coast(t - 0.1 * follow);
+	const settle = (delay) => {
+		const dt = Math.max(0, after - delay);
+		return sin(dt * 8) * Math.exp(-dt * 3.6);
+	};
+	const recoil = settle(0.055);
+	const hem = 1.15 * follow * sin(clothTime * 2.07 * tau) - 4.2 * recoil;
+	const sway = 0.09 * sin(tailTime * 2.07 * tau) - 1.85 * settle(0.1);
+	const lower = legs + tail(tailTime * 0.47, sway);
+	const bob = 2.4 * sin(2 * tau * ph - 0.6) + 6 * recoil;
+	const top = runningLook(role, elapsed, sw, upright, tear, { hem, bob });
 	const cross = ease(5.55, 6.76, t);
 	const split = ease(6.33, 7.26, t);
 	const still = elapsed;
@@ -2577,7 +2628,7 @@ function sprint(t, w, role = 'wolf') {
 			0.87,
 		),
 	);
-	const angle = 28 - 11 * upright;
+	const angle = 28 + 1.8 * leanIn - 11 * upright;
 	const runZoom = zoom * (1 - 0.076 * through);
 	const offset = 187 * sin(angle * rad) + 5;
 	const torso = at(
@@ -2708,21 +2759,28 @@ function scatter(p, w, live = null, portrait = null) {
 				const u = rand(n + 43);
 				const h = rand(n + 15);
 				const r = rand(n + 7);
-				const start =
-					0.018 + 0.29 * (1 - i / 8) + 0.094 * r + 0.15 * (1 - j / 9);
-				const q = clamp((p - start) / (0.42 + 0.057 * h));
-				const s = ease(0, 1, q);
+				// Two corners of the sleeve lift first. The gust crosses the chest
+				// around 1:50, then the heavier folds drift out after the light ones.
+				const corner = i === 5 && (j === 5 || j === 6) && k === 1;
+				const start = corner
+					? 0.055 + (6 - j) * 0.067
+					: 0.215 + 0.165 * (1 - i / 7) + 0.09 * (1 - j / 8) + 0.048 * r;
+				const duration = corner ? 0.44 : 0.19 + 0.225 * h;
+				const q = clamp((p - start) / duration);
+				const curl = sin(PI * ease(start - 0.045, start + 0.062, p));
+				const travel = ease(0, 1, q);
+				const s = travel + (corner ? -0.36 : 0.62) * travel * (1 - travel);
 				const air = sin(PI * s);
-				const drift = s * (0.8 + 0.2 * s);
-				const dx = (w * 0.41 + 240 + 220 * u) * drift + air * (113 * r - 72);
+				const dx = (w * 0.41 + 240 + 220 * u) * s + air * (113 * r - 72);
 				const dy =
-					-drift * (232 + 443 * h) +
+					-s * (232 + 443 * h) +
 					air * (159 * sin(n * 7) - 84) +
-					65 * sin(2 * PI * s) * u;
+					65 * sin(2 * PI * s) * u -
+					6 * curl;
 				const dim = 1 - ease(0.58, 1, q);
 				const shrink = 1 - 0.61 * s;
-				const angle = s * (u * 235 - 101) + air * (r - 0.5) * 58;
-				const sy = shrink * (1 - 0.71 * air * h);
+				const angle = s * (u * 235 - 101) + air * (r - 0.5) * 58 - 5 * curl;
+				const sy = shrink * (1 - 0.71 * air * h - 0.11 * curl);
 				if (portrait) {
 					if (!dim) continue;
 					const { ctx, sheet, left, top, span } = portrait;
@@ -2751,7 +2809,7 @@ function scatter(p, w, live = null, portrait = null) {
 			}
 		}
 	for (let i = 0; i < 67; i++) {
-		const q = ease(0.11 + 0.41 * rand(i + 4), 0.63 + 0.35 * rand(i + 57), p);
+		const q = ease(0.18 + 0.24 * rand(i + 4), 0.59 + 0.27 * rand(i + 57), p);
 		const a = 2.4 * i + q * 2.2;
 		const x =
 			w / 2 + (rand(i + 62) - 0.5) * 369 + q * (0.41 * w + 56) + sin(a) * 84;
@@ -2763,10 +2821,10 @@ function scatter(p, w, live = null, portrait = null) {
 		);
 	}
 	const z = portraitZoom(w, 3.21);
-	const last = ease(0.69, 0.99, p);
+	const last = ease(0.62, 0.974, p);
 	add(
 		`translate(${w / 2 + 6 * z + sin(PI * last) * w * 0.108} ${419 - 42 * z - 121 * (1 - last)}) rotate(${51 - 119 * (1 - last)}) scale(${0.72 * z})`,
-		ease(0.66, 0.88, p),
+		ease(0.6, 0.77, p),
 		live ? '' : petal(blues),
 	);
 	if (portrait) return parts.join('');
@@ -2777,29 +2835,32 @@ function scatter(p, w, live = null, portrait = null) {
 // The lone petal drops into a ripple. Pools of light reveal the next close-up.
 function resolvePaper(p, w) {
 	const z = portraitZoom(w, 3.21);
-	const fall = mix(ease(0, 0.33, p), gather(0, 0.33, p), 0.45);
+	const contact = 0.302; // 1:58.31
+	const fall = mix(ease(0, contact, p), gather(0, contact, p), 0.45);
 	const ox = w * 0.32;
-	const oy = 684;
+	const oy = 640;
 	const last = at(
 		mix(w / 2 + 6 * z, ox, fall) + sin(2 * PI * fall) * z * 37,
 		mix(419 - 42 * z, oy, fall),
 		at(0, 0, petal(blues), 0.72, 51 + fall * 306),
 		z,
 		0,
-		1 - ease(0.28, 0.35, p),
+		1 - ease(contact - 0.018, contact + 0.018, p),
 	);
 	let mask = '';
 	let drops = '';
 
 	for (let i = 0; i < 4; i++) {
-		const k = ease(0.285 + 0.046 * i, 0.62 + 0.046 * i, p);
+		const age = p - contact - 0.046 * i;
+		const k = mix(ease(0, 0.335, age), glideOut(0, 0.335, age), 0.54);
+		const radius = 7 + 492 * k;
 		drops += at(
 			ox,
 			oy,
-			group('scale(1 .24)', ring(7 + 492 * k, blue, 6 - 4 * k)),
+			`<ellipse rx="${radius}" ry="${radius * 0.24}" fill="none" stroke="${blue}" stroke-width="${3.8 - 2.2 * k}"/>`,
 			1,
 			0,
-			0.62 * sin(k * PI),
+			0.74 * glideOut(0, 0.046, age) * (1 - ease(0.19, 1, k)),
 		);
 	}
 	for (let i = 0; i < 45; i++) {
@@ -4442,7 +4503,7 @@ const arm3 = (c, d) =>
 function coffee3(t, w) {
 	const a = w / 2;
 	const r = Math.min(1.82, w / 496);
-	const q = ease(0, 1.7, t);
+	const q = ease(0, 1.34, t);
 	const x = 76 + 14 * sin(4.8 * t - 0.55 * sin(t * 3));
 	const kettle =
 		poly('#415565', '-42,-54 24,-49 58,24 37,56 -54,53 -78,27') +
@@ -4491,7 +4552,7 @@ const mapleTrees = Array.from(
 function maple3(t, w) {
 	const a = w / 2;
 	const r = Math.min(1.54, w / 562);
-	const q = ease(0, 1.92, t);
+	const q = ease(0, 1.34, t);
 	const walk = sin(t * 5);
 	const sky3 =
 		rect(0, 0, w, 900, '#b6d6d7') +
@@ -4562,10 +4623,13 @@ function maple3(t, w) {
 		)
 	);
 }
+const printZoom = (w) => Math.min(1.45, w / 545);
+const candleLight = glint('#fff4bb');
 function birthday3(t, w) {
 	const a = w / 2;
-	const z = Math.min(1.45, w / 545);
-	const v = ease(0, 1.72, t);
+	const z = printZoom(w);
+	const v = ease(0, 1.56, t);
+	const spark = ease(1.56, 1.92, t);
 	return (
 		rect(0, 0, w, 900, '#b27d55') +
 		at(
@@ -4578,7 +4642,7 @@ function birthday3(t, w) {
 				at(
 					0,
 					21 - 9 * sin(PI * v),
-					snap(4),
+					snap(4) + at(94, 23, candleLight, spark, 5, spark),
 					0.92 + 0.15 * v,
 					9 - 14 * v - 2.4 * sin(PI * ease(0.31, 1.29, t)),
 				) +
@@ -4592,10 +4656,18 @@ function birthday3(t, w) {
 function toast3(t, w) {
 	const a = w / 2;
 	const r = Math.min(2, w / 474);
+	const z = printZoom(w);
+	// The right rim starts on the middle candle throughout the dissolve.
+	// Pivot both glasses on their inside lip so they meet without crossing.
 	const f =
-		ease(0.11, 0.85, t) -
-		0.056 * rebound((t - 0.85) * 2.2) -
-		0.4 * ease(0.98, 1.71, t);
+		0.7 * ease(0.35, 1, t) +
+		0.3 * gather(0.35, 1, t) -
+		0.05 * sin(PI * ease(0.19, 0.5, t)) -
+		0.075 * Math.abs(rebound((t - 1) * 1.65)) -
+		0.36 * ease(1.36, 1.98, t);
+	const x = 102.35 * z * (1 - f);
+	const y = mix(457 + 36.75 * z, 427 - 105 * r, f);
+	const spark = 1 - ease(0.19, 0.61, t);
 	const out =
 		rect(0, 0, w, 900, '#3c2f37') +
 		repeat(35, (i) =>
@@ -4611,31 +4683,31 @@ function toast3(t, w) {
 		group(
 			`scale(${i ? -1 : 1} 1)`,
 			at(
-				-72 - 103 * (1 - f),
-				31 + 95 * (1 - f),
-				at(0, -37, beer, 1.27, 13) +
-					paw3(i ? '#88c9bd' : ink, i ? '#609d99' : lit) +
-					at(-12, 5, arm3(i ? paper : denim, i ? '#a3c4c5' : navy), 1, 12),
-				1.23,
+				-x,
+				y,
+				at(
+					-75,
+					113.5,
+					at(0, -37, beer, 1.27, 13) +
+						paw3(i ? '#88c9bd' : ink, i ? '#609d99' : lit) +
+						at(-12, 5, arm3(i ? paper : denim, i ? '#a3c4c5' : navy), 1, 12),
+				),
+				1.23 * r,
 				2 * f,
 			),
 		),
 	);
 	return (
 		out +
+		at(a, 0, hands) +
+		at(a + x, y, candleLight, 1.07 * z * spark, 0, spark) +
 		at(
 			a,
-			427,
-			hands +
-				at(
-					0,
-					-111,
-					glint('#fff4bb'),
-					1.34,
-					0,
-					ease(0.67, 0.87, t) * (1 - ease(1, 1.42, t)),
-				),
-			r,
+			427 - 105 * r,
+			candleLight,
+			1.34 * r,
+			0,
+			ease(0.95, 1.04, t) * (1 - ease(1.16, 1.49, t)),
 		)
 	);
 }
@@ -4644,11 +4716,11 @@ function toast3(t, w) {
 const montage = [
 	[burstAt, flight],
 	[6.05, coffee3],
-	[7.68, flight],
-	[9.44, maple3],
-	[11.31, flight],
-	[13.04, birthday3],
-	[14.57, toast3],
+	[7.38, flight],
+	[9.37, maple3],
+	[10.71, flight],
+	[12.21, birthday3],
+	[14.13, toast3],
 	[16.09, flight],
 ];
 // Stagger the sparks on the beat. Each leaves the seam in the ball's local frame.
@@ -5533,10 +5605,7 @@ function carry(t, w, orb = '') {
 		sw,
 		0,
 		run ? sprintTear(t - runStart) : '',
-		neck,
-		arm,
-		bob,
-		orb,
+		{ neckTilt: neck, nearArm: arm, bob, orb },
 	);
 	const legs =
 		leg(9, 0, far.x, far.y, 1, true, far.toe) +
@@ -5868,14 +5937,17 @@ function before(n, p, t, w) {
 		const rise = ease(10.14, 16.88, t);
 		const name = ease(0.045, 0.24, p);
 		const k = Math.min(1, w / 802);
-		const centre = wide
-			? mix(a, Math.max(309, w * 0.305), ease(8.95, 12.54, t))
-			: a;
-		const y = wide ? 390 : 318 - 132 * rise;
+		// Let the name turn halfway before the title makes room for Tito.
+		const move = wide ? ease(9.91, 12.63, t) : ease(10.14, 14.4, t);
+		const slide = move + 0.42 * move * (1 - move);
+		const endX = Math.max(309, w * 0.305);
+		const centre = wide ? mix(a, endX, slide) : a;
+		const y = wide ? 390 : 318 - 132 * slide;
 		const heroSize = wide ? Math.min(2.24, w / 625) : Math.min(1.76, w / 289);
-		// Keep the wolf's ear and muzzle clear of the credit line as the text shifts.
+		// Ease both endpoints so the muzzle never hits a hard stop mid-slide.
+		const clearOfTitle = (x) => Math.max(w * 0.75, x + 313 * k + 79 * heroSize);
 		const heroX = wide
-			? Math.max(w * 0.75, centre + 313 * k + 79 * heroSize)
+			? mix(clearOfTitle(a), clearOfTitle(endX), slide)
 			: w * 0.56;
 		const roll = clamp((t - 9.18) / 1.29);
 		const title =
