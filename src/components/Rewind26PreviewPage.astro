@@ -468,9 +468,22 @@ const alternatePaths = preview
 		box-shadow: inset 0 2px 4px #132e5466, 0 1px 0 #15365f;
 	}
 
-	.rw-role:is(:hover, :focus-visible, :active) .rw-play {
+	.rw-role:is(:hover, :active) .rw-play {
 		background: #deedff38;
 		border-color: currentColor;
+	}
+
+	/* Returning to #role focuses the link. Highlight the play icon inside it. */
+	@media (forced-colors: none) {
+		.rw-role:focus-visible {
+			outline-color: transparent;
+		}
+
+		.rw-role:focus-visible .rw-play {
+			background: #fffdf8;
+			border-color: #fffdf8;
+			color: #244f88;
+		}
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
