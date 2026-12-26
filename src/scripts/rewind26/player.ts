@@ -23,8 +23,8 @@ export function mountRewind(page: HTMLElement) {
 	const controller = new AbortController();
 	const { signal } = controller;
 	const options = { signal };
-	const film = mountFilm(stage, locale, signal);
 	const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+	const film = mountFilm(stage, locale, signal, syncInvitation);
 	let timer = 0;
 	let dragging = false;
 	const label = (button: HTMLButtonElement, text: string) => {
@@ -46,15 +46,37 @@ export function mountRewind(page: HTMLElement) {
 		label(sound, audio.muted ? t.unmute : t.mute);
 		wake();
 	}
-	const resetEnd = () => {
-		if (after.hidden) return;
-		window.scrollTo({ top: 0, behavior: 'instant' });
-		page.append(heart);
-		after.hidden = true;
-		page.classList.remove('ended');
-	};
+	// The last five seconds remain playable. Only the actual ended event
+	// switches the controls to replay or records completion.
+	function revealInvitation(smooth: boolean) {
+		requestAnimationFrame(() => {
+			if (signal.aborted || after.hidden) return;
+			const target = document.fullscreenElement === page ? page : window;
+			target.scrollTo({
+				top: Math.min(
+					after.offsetHeight,
+					Math.max(52, Math.round(innerHeight * 0.15)),
+				),
+				behavior: smooth && !reduced.matches ? 'smooth' : 'instant',
+			});
+		});
+	}
+	function syncInvitation(time: number, duration: number) {
+		const visible = time >= duration - 5;
+		if (visible === !after.hidden) return;
+		after.hidden = !visible;
+		page.classList.toggle('inviting', visible);
+		if (visible) {
+			after.querySelector('.heart-home')?.append(heart);
+			revealInvitation(!audio.seeking);
+		} else {
+			page.append(heart);
+			page.scrollTo({ top: 0, behavior: 'instant' });
+			window.scrollTo({ top: 0, behavior: 'instant' });
+		}
+	}
 	function play() {
-		resetEnd();
+		page.classList.remove('ended');
 		if (audio.error) audio.load();
 		if (audio.ended) audio.currentTime = 0;
 		error.hidden = true;
@@ -71,7 +93,7 @@ export function mountRewind(page: HTMLElement) {
 		else audio.pause();
 	}
 	function seek(seconds: number) {
-		resetEnd();
+		page.classList.remove('ended');
 		audio.currentTime = Math.max(
 			0,
 			Math.min(audio.duration || 200.75, seconds),
@@ -83,16 +105,17 @@ export function mountRewind(page: HTMLElement) {
 		if (document.fullscreenElement)
 			void document.exitFullscreen().catch(() => {});
 		else
-			void stage.requestFullscreen?.().catch(() => {
+			void page.requestFullscreen?.().catch(() => {
 				full.hidden = true;
 			});
 	}
 	function syncScreen() {
 		const large = !!document.fullscreenElement;
 		stage.classList.toggle('full', large);
+		if (!after.hidden) revealInvitation(false);
 		label(full, large ? t.exit : t.full);
 	}
-	full.hidden = !stage.requestFullscreen || !document.fullscreenEnabled;
+	full.hidden = !page.requestFullscreen || !document.fullscreenEnabled;
 	document.addEventListener('fullscreenchange', syncScreen, options);
 	page.querySelector('header a')?.setAttribute('data-astro-reload', '');
 	for (const element of [start, again, error])
@@ -126,25 +149,12 @@ export function mountRewind(page: HTMLElement) {
 		'ended',
 		async () => {
 			update();
-			if (document.fullscreenElement === stage)
+			if (document.fullscreenElement === page)
 				await document.exitFullscreen().catch(() => {});
 			if (signal.aborted || !audio.ended) return;
 			page.classList.add('ended');
-			after.hidden = false;
-			after.querySelector('.heart-home')?.append(heart);
-			requestAnimationFrame(() => {
-				if (signal.aborted || after.hidden) return;
-				const distance = Math.min(
-					after.offsetHeight,
-					Math.max(52, Math.round(innerHeight * 0.15)),
-				);
-				window.scrollTo({
-					top: distance,
-					behavior: reduced.matches ? 'instant' : 'smooth',
-				});
-				if (stage.contains(document.activeElement))
-					again.focus({ preventScroll: true });
-			});
+			if (stage.contains(document.activeElement))
+				again.focus({ preventScroll: true });
 		},
 		options,
 	);

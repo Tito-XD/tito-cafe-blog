@@ -4284,14 +4284,12 @@ function skyTravel(t, w) {
 // moves on its own path. After contact the screen carries the ball with it.
 function catchPose(t, w) {
 	const c = deviceCue;
-	const scale = Math.min(1.1, w / 650);
+	// Leave room for the outer corner to sweep around the fixed centre hinge.
+	const scale = Math.min(1.1, w / 740);
 	const pivot = 115;
 	const impact = t - c.land;
 	const age = Math.max(0, impact);
 	const rise = ease(c.enter, c.hinge + 0.07, t);
-	// The lid swings about a stationary hinge. Allocate room to the left for
-	// the outside corner once, rather than zooming out and back during the turn.
-	const room = Math.max(19, 380 - w / (2 * scale));
 	const angle = -180 * (1 - ease(c.hinge, c.open, t));
 	const zoom = ease(3.25, 4.27, t);
 	const d = mix(scale, Math.max(2, w / 580), zoom);
@@ -4305,7 +4303,7 @@ function catchPose(t, w) {
 		impact < 0
 			? mix(35, -height, reach)
 			: -height * (1 - clamp(age / 0.141)) ** 3;
-	const cx = w * 0.5 + scale * room * rise * (1 - ease(0.05, 1, lift));
+	const cx = w * 0.5;
 	const cy = mix(mix(1230, rest + offset * scale, rise), 450, zoom);
 	const targetY = rest - (height + 24) * scale;
 	const fall = clamp((t - c.drop) / (c.land - c.drop));
@@ -4351,6 +4349,9 @@ function fall3(t, w) {
 		pivot,
 	} = catchPose(t, w);
 	const digitize = ease(-0.015, 0.096, impact);
+	// Finish the contact glint before the camera pushes through the display.
+	const glintAge = clamp(impact / 0.54);
+	const glintLight = ease(0, 0.085, impact) * (1 - ease(0.085, 0.54, impact));
 	const title = ease(-0.032, 0.225, impact) * (1 - ease(3.4, 3.87, t));
 	const beat = t - burstAt;
 	const light = ease(-0.35, 0.035, beat);
@@ -4368,9 +4369,9 @@ function fall3(t, w) {
 					repeat(10, (i) =>
 						at(0, 0, rect(-3, -96, 6, 9, '#bae0fc'), 1, 36 * i),
 					),
-					0.77 + 0.1 * ease(0, 0.18, impact),
+					0.64 + 0.44 * (1 - (1 - glintAge) ** 2),
 					0,
-					digitize * (1 - zoom),
+					glintLight,
 				) +
 				screenGlass,
 		);
@@ -5777,13 +5778,16 @@ function workday(t, p, w, x, k, watches) {
 
 // Both scripts share one roll. Advance widths follow the letters as they
 // turn into view, so Play stays beside the name throughout the change.
+// Use the same Allo Medium for the two titles, rolling letters and credits.
+const titleText = (x, y, text, size, color, anchor) =>
+	txt(x, y, text, size, color, anchor, faceFont, 500);
 function rollingGlyph(x, y, text, size, color, turn, span = 1) {
 	// Keep both sides mounted even when edge-on. A glyph entering or leaving
 	// the roll must not replace the other letters or restart text layout.
 	const face = Math.abs(turn) >= 1 ? 0 : cos(turn * PI * 0.5);
 	const folded = group(
 		`scale(${span} ${face})`,
-		txt(0, size * 0.34, text, size, color),
+		titleText(0, size * 0.34, text, size, color),
 	);
 	return at(x, y - size * 0.34 + size * 0.79 * turn, folded, 1, 0, face * face);
 }
@@ -5793,7 +5797,7 @@ const openingEnd = openingLine(1);
 function openingLine(u) {
 	const size = 51;
 	// Translate whole runs, keeping their text origins fixed for subpixel motion.
-	const run = (x, ...args) => group(`translate(${x} 0)`, txt(0, ...args));
+	const run = (x, ...args) => group(`translate(${x} 0)`, titleText(0, ...args));
 	const exit = ease(0.075, 0.655, u);
 	const enter = ease(0.135, 0.84, u);
 	// These are both full-em glyphs. Give the incoming stroke a little air.
@@ -5802,11 +5806,11 @@ function openingLine(u) {
 		rollingGlyph(-165 - gap / 2, 0, '我', 110, ink, -exit) +
 		rollingGlyph(-165 - gap / 2, 0, '头', 110, ink, 1 - enter) +
 		run(55 + gap / 2, 0, '的角色', 110, ink);
-	const prefix = 5.5845 * size;
-	const space = 0.2705 * size;
-	const play = 1.9673 * size;
-	const cap = 0.2578 * size;
-	const widths = [0.627, 0.2319, 0.3398, 0.5928].map((w) => w * size);
+	const prefix = 5.79182 * size;
+	const space = 0.26098 * size;
+	const play = 2.02556 * size;
+	const cap = 0.26695 * size;
+	const widths = [0.64696, 0.24604, 0.34963, 0.60911].map((w) => w * size);
 	const letters = widths.map((w, i) => {
 		const phase = ease(0.135 + 0.05 * i, 0.84 + 0.05 * i, u);
 		const advance = mix(i === 0 ? cap : 0, w, sin(phase * PI * 0.5));
@@ -5814,7 +5818,7 @@ function openingLine(u) {
 	});
 	const nameWidth = letters.reduce((sum, g) => sum + g.advance, 0);
 	const suffix = ease(0.285, 0.99, u);
-	const tail = 0.5146 * size * sin(suffix * PI * 0.5);
+	const tail = 0.5354 * size * sin(suffix * PI * 0.5);
 	const left = -(prefix + 2 * space + nameWidth + play + tail) * 0.5;
 	let cursor = left + prefix + space;
 	let english =
@@ -5841,7 +5845,7 @@ function openingLine(u) {
 			size,
 			blue,
 			1 - suffix,
-			tail / (0.5146 * size),
+			tail / (0.5354 * size),
 		);
 	const clip = `<defs><clipPath id="intro-cn">${rect(-278, -106, 556, 131, paper)}</clipPath><clipPath id="intro-en">${rect(-340, 38, 680, 68, paper)}</clipPath></defs>`;
 	return `<g text-rendering="geometricPrecision">${clip}<g clip-path="url(#intro-cn)">${chinese}</g><g clip-path="url(#intro-en)">${english}</g></g>`;
@@ -5864,7 +5868,9 @@ function before(n, p, t, w) {
 		const rise = ease(10.14, 16.88, t);
 		const name = ease(0.045, 0.24, p);
 		const k = Math.min(1, w / 802);
-		const centre = wide ? w * (0.5 - 0.195 * ease(8.95, 12.54, t)) : a;
+		const centre = wide
+			? mix(a, Math.max(309, w * 0.305), ease(8.95, 12.54, t))
+			: a;
 		const y = wide ? 390 : 318 - 132 * rise;
 		const heroSize = wide ? Math.min(2.24, w / 625) : Math.min(1.76, w / 289);
 		// Keep the wolf's ear and muzzle clear of the credit line as the text shifts.
@@ -5889,7 +5895,7 @@ function before(n, p, t, w) {
 			at(
 				centre,
 				y,
-				title + fade(txt(0, 188, credits, 27), ease(0.18, 0.32, p)),
+				title + fade(titleText(0, 188, credits, 27), ease(0.18, 0.32, p)),
 				k,
 				0,
 				name,
@@ -6179,7 +6185,7 @@ function windowFrame(p, w) {
 		sinceTurn <= 0
 			? ''
 			: fade(
-					txt(
+					titleText(
 						17 + small * 5,
 						bar * 0.5 + 0.35 * point,
 						closingTitles[0][0],
@@ -6198,14 +6204,14 @@ function windowFrame(p, w) {
 		enter,
 	);
 }
-// Advances are in ems for the embedded Allo and Clear Han fonts.
+// Shaped em advances at Allo 500 (102% size-adjust) and full-width Han.
 const closingTitles = [
 	[
 		'REWIND 2026',
 		83,
 		[
-			0.6338, 0.6138, 0.9731, 0.2578, 0.7397, 0.7144, 0.2705, 0.5957, 0.6167,
-			0.5957, 0.5967,
+			0.65095, 0.62455, 1.01353, 0.26695, 0.75753, 0.72864, 0.26098, 0.61409,
+			0.64348, 0.61409, 0.61559,
 		],
 	],
 	['最大化自我', 81, [1, 1, 1, 1, 1]],
@@ -6213,20 +6219,20 @@ const closingTitles = [
 		'Maximize Myself',
 		74,
 		[
-			0.8862, 0.5513, 0.5391, 0.2319, 0.855, 0.2319, 0.5386, 0.5723, 0.2705,
-			0.8862, 0.5483, 0.5146, 0.5723, 0.2319, 0.3613,
+			0.91342, 0.56877, 0.56379, 0.24604, 0.88403, 0.24604, 0.53988, 0.5877,
+			0.26098, 0.91989, 0.57674, 0.5354, 0.5877, 0.24604, 0.37752,
 		],
 	],
 ];
 const signatures = [
-	['Tito', 67, [0.627, 0.2319, 0.3398, 0.5928]],
+	['Tito', 67, [0.64696, 0.24604, 0.34963, 0.60911]],
 	['头头', 55, [1, 1]],
 	[
 		'yours truly',
 		53,
 		[
-			0.5483, 0.5928, 0.5806, 0.3706, 0.5146, 0.2705, 0.3398, 0.3706, 0.5806,
-			0.2319, 0.5483,
+			0.55582, 0.60911, 0.60264, 0.38848, 0.5354, 0.26098, 0.37951, 0.38848,
+			0.60264, 0.25251, 0.57674,
 		],
 	],
 ];
@@ -6237,13 +6243,14 @@ function flipRow(rows, p, signature) {
 	const elapsed =
 		(progressTime - [0, lastReel.firstTurn, 0.355][state]) * 15.95;
 	const dye = signature ? blue : ink;
-	const byWidth = signature ? 55 * 1.1562 + 19 : 0;
+	const byWidth = signature ? 55 * 1.18137 + 19 : 0;
 	const length = ([, size, ems]) => ems.reduce((a, b) => a + b) * size;
-	const by = (x) => (signature ? txt(x - 19, 0, 'by', 55, ink, 'end') : '');
+	const by = (x) =>
+		signature ? titleText(x - 19, 0, 'by', 55, ink, 'end') : '';
 	const current = rows[state];
 	if (!state || elapsed < 0 || elapsed >= 0.98) {
 		const x = (byWidth - length(current)) * 0.5;
-		return by(x) + txt(x, 0, current[0], current[1], dye, 'start');
+		return by(x) + titleText(x, 0, current[0], current[1], dye, 'start');
 	}
 	const prev = rows[state - 1];
 	// Recenter the live line as the new letters roll in. The signature prefix
@@ -6338,11 +6345,11 @@ function animationCredit(locale, w) {
 	const gap = compact ? 26.5 : 31;
 	const scale = Math.min(1, (w * 0.7) / (compact ? 413 : 788));
 	const row = (text, index) =>
-		txt(0, 37 + gap * index, text, compact ? 18.6 : 19.5, denim);
+		titleText(0, 37 + gap * index, text, compact ? 18.6 : 19.5, denim);
 	return at(
 		0,
 		compact ? 555 : 567,
-		txt(0, 0, note.title, compact ? 23 : 25, blue) +
+		titleText(0, 0, note.title, compact ? 23 : 25, blue) +
 			method.map(row).join('') +
 			at(
 				0,
@@ -6382,7 +6389,8 @@ function outro(p, w, locale) {
 				);
 	const s = Math.min(1.01, (w * 0.7) / 419);
 	const creditLine = (y, key, value) =>
-		txt(-16, y, key, 26, denim, 'end') + txt(16, y, value, 30, ink, 'start');
+		titleText(-16, y, key, 26, denim, 'end') +
+		titleText(16, y, value, 30, ink, 'start');
 	const lines =
 		creditLine(0, 'Music', 'ChiliChill 乐团') +
 		creditLine(56, 'Vocals', '宴宁 / 鹿喑kana') +
@@ -6393,7 +6401,7 @@ function outro(p, w, locale) {
 			: at(
 					center,
 					small ? 295 : 292,
-					txt(0, 0, 'credits', 74, blue) + at(-46, 89, lines),
+					titleText(0, 0, 'credits', 74, blue) + at(-46, 89, lines),
 					s,
 					0,
 					ease(credits, credits + 0.056, p),
@@ -6437,7 +6445,7 @@ function paintAt(time, w, locale = 'zh-cn') {
 }
 
 /** Mount the V21 drawing engine on the site's own playback surface. */
-export function mountFilm(stage, entry, signal) {
+export function mountFilm(stage, entry, signal, syncInvitation) {
 	const el = (id) => stage.querySelector(`#${id}`);
 	const audio = el('music');
 	const screenArt = el('film');
@@ -6445,6 +6453,7 @@ export function mountFilm(stage, entry, signal) {
 	const body = stage;
 
 	// Cues are keyed to the audio clock, including seeks and replays.
+	// [start, end, simplified, English, Japanese, traditional, optional original language]
 	const lyrics = [
 		[
 			21.6,
@@ -6622,6 +6631,7 @@ export function mountFilm(stage, entry, signal) {
 			'These are all my names, all my names',
 			'みんな僕の名前 僕の名前',
 			'這些都是我的名字 我的名字',
+			'en',
 		],
 		[
 			99,
@@ -6647,6 +6657,7 @@ export function mountFilm(stage, entry, signal) {
 			'Pieces of my life',
 			'僕の日々のかけら',
 			'生活的碎片',
+			'en',
 		],
 		[
 			109,
@@ -6756,11 +6767,11 @@ export function mountFilm(stage, entry, signal) {
 		[180.8, 184.8, '每一刻', 'Every single moment', 'どの瞬間も', '每一刻'],
 	];
 	const captions = el('captions');
-	const chinese = el('caption-zh');
+	const original = el('caption-original');
 	const translation = el('caption-translation');
-	chinese.lang = entry === 'zh-tw' ? 'zh-TW' : 'zh-CN';
-	translation.lang = entry === 'ja' ? 'ja' : 'en';
-	const captionPair = el('caption-pair');
+	const traditional = entry === 'zh-tw';
+	const zh = traditional ? 'zh-TW' : 'zh-CN';
+	const zhColumn = traditional ? 5 : 2;
 	const quietCaptions = window.matchMedia?.('(prefers-reduced-motion: reduce)');
 	// Short breaths keep the same backdrop. Only the sung intervals contain text.
 	const captionBeats = lyrics.map((cue, i) => {
@@ -6771,12 +6782,21 @@ export function mountFilm(stage, entry, signal) {
 			cue,
 			start,
 			end,
-			enter: Math.min(0.17, (end - start) * 0.09),
-			exit: Math.min(0.12, (end - start) * 0.065),
+			enter: Math.min(0.245, (end - start) * 0.12),
+			exit: Math.min(0.18, (end - start) * 0.09),
 			open: start - before > 0.7,
 			close: after - end > 0.7,
 		};
 	});
+	// Each line turns around its own centre, driven entirely by the playhead.
+	// Keep the stagger inside this cue so a seek never leaves an old line behind.
+	function turnLine(line, incoming, outgoing) {
+		const turn = incoming - outgoing;
+		line.style.opacity = String(1 - Math.max(incoming, outgoing));
+		line.style.transform = turn
+			? `perspective(820px) translateY(${turn * 5}px) rotateX(${turn * 78}deg)`
+			: 'none';
+	}
 	let currentCue = null;
 	let steadyCue = null;
 	function showCaption(time) {
@@ -6794,8 +6814,13 @@ export function mountFilm(stage, entry, signal) {
 		} else steadyCue = null;
 		if (cue !== currentCue) {
 			currentCue = cue;
-			chinese.textContent = cue ? (entry === 'zh-tw' ? cue[5] : cue[2]) : '';
-			translation.textContent = cue ? (entry === 'ja' ? cue[4] : cue[3]) : '';
+			const english = cue?.[6] === 'en';
+			const lead = english ? 3 : zhColumn;
+			const second = entry === 'ja' ? 4 : english ? zhColumn : 3;
+			original.lang = english ? 'en' : zh;
+			translation.lang = entry === 'ja' ? 'ja' : english ? zh : 'en';
+			original.textContent = cue?.[lead] ?? '';
+			translation.textContent = cue?.[second] ?? '';
 		}
 		if (captions.hidden !== hidden) captions.hidden = hidden;
 		if (!active) {
@@ -6803,23 +6828,21 @@ export function mountFilm(stage, entry, signal) {
 			return;
 		}
 
-		// One text layer, sampled directly from the playhead. No queued transitions,
-		// outgoing copies or timers can survive a pause, a backwards seek or replay.
 		const still = quietCaptions?.matches;
-		const incoming = still ? 0 : clamp(1 - (time - beat.start) / beat.enter);
-		const outgoing = still ? 0 : clamp(1 - (beat.end - time) / beat.exit);
-		const rise = incoming * incoming;
-		const lift = outgoing * outgoing;
-		const angle = rise * 16 - lift * 12;
-		const shift = rise * 13 - lift * 10;
-		const opacity = 1 - 0.82 * rise - 0.89 * lift;
-		const backdrop = beat.open ? 1 - rise : 1;
-		const shade = beat.close ? backdrop * (1 - lift) : backdrop;
-		captionPair.style.opacity = String(opacity);
-		captionPair.style.transform = shift
-			? `perspective(960px) translateY(${shift}%) rotateX(${angle}deg)`
-			: 'none';
-		captions.style.opacity = String(shade);
+		const elapsed = time - beat.start;
+		const left = beat.end - time;
+		const lag = Math.min(0.045, beat.enter * 0.22, beat.exit * 0.25);
+		const entering = (delay) =>
+			still ? 0 : 1 - ease(delay, beat.enter - lag + delay, elapsed);
+		const leaving = (delay) =>
+			still ? 0 : 1 - ease(delay, beat.exit - lag + delay, left);
+		const firstIn = entering(0);
+		const lastOut = leaving(0);
+		turnLine(original, firstIn, leaving(lag));
+		turnLine(translation, entering(lag), lastOut);
+		captions.style.opacity = String(
+			1 - (beat.open ? firstIn : 0) - (beat.close ? lastOut : 0),
+		);
 	}
 
 	// Keep the last SVG tree while the camera, colours and pose change. Only
@@ -7106,6 +7129,7 @@ export function mountFilm(stage, entry, signal) {
 		if (stamp - nextPaint >= interval) nextPaint = stamp;
 		nextPaint = stamp ? nextPaint + interval : 0;
 		last = pos;
+		syncInvitation(pos, limit());
 		stage.classList.toggle('opening', pos < cuts[1]);
 		stage.classList.toggle('light-frame', pos < cuts[1] || pos >= cuts[31]);
 		const primed = pos === 0 && primedWidth === width;
