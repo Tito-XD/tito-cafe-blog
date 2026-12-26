@@ -491,22 +491,6 @@ export function loadRewind26Preview(
 		});
 
 		const numStr = String(idx + 1).padStart(2, '0');
-		let storyHtml = renderParagraphsHtml(clusterStory, locale);
-		if (cluster.id === '49-yearly-playlist') {
-			const triggerPattern =
-				locale === 'en'
-					? /click here/i
-					: locale === 'ja'
-						? /こちら/
-						: locale === 'zh-tw'
-							? /點這裡/
-							: /点这里/;
-			storyHtml = storyHtml.replace(
-				triggerPattern,
-				(matched) =>
-					`<button type="button" class="rw-cf-counter-link" data-cf-playlist-btn data-locale="${locale}">${matched}</button><span class="rw-cf-counter-status" data-cf-playlist-status aria-live="polite"></span>`,
-			);
-		}
 		return {
 			id: cluster.id,
 			anchorId: `cluster-${numStr}-${cluster.id}`,
@@ -515,7 +499,7 @@ export function loadRewind26Preview(
 			chapterHint,
 			monthKey,
 			title: clusterTitle,
-			storyHtml,
+			storyHtml: renderParagraphsHtml(clusterStory, locale),
 			aspectRatio,
 			layoutMode,
 			items,

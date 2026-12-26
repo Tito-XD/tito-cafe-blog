@@ -295,91 +295,6 @@ const alternatePaths = preview
 	</RewindFilmstrip>
 </ScaffoldLayout>
 
-<script>
-	const CF_PLAYLIST_API = 'https://rewind26-counter.tito-xd.workers.dev/playlist';
-	const CF_STORAGE_KEY = 'rewind26_playlist_voted';
-
-	function formatCounterCopy(
-		locale: string,
-		count: number,
-		voted: boolean,
-	): string {
-		if (locale === 'en') {
-			return voted
-				? ` (Counted! ${count} waiting for Dec 26~)`
-				: ` (${count} waiting)`;
-		}
-		if (locale === 'ja') {
-			return voted
-				? `（カウント済み！${count} 人が 12/26 を待機中〜）`
-				: `（現在 ${count} 人が待機中）`;
-		}
-		if (locale === 'zh-tw') {
-			return voted
-				? `（已記下！已有 ${count} 人想看網易雲年終，12/26 見～）`
-				: `（已有 ${count} 人想看）`;
-		}
-		return voted
-			? `（已记下！已有 ${count} 人想看网易云年终，12/26 见～）`
-			: `（已有 ${count} 人想看）`;
-	}
-
-	function setupPlaylistCounter() {
-		const btn = document.querySelector<HTMLButtonElement>(
-			'[data-cf-playlist-btn]',
-		);
-		const status = document.querySelector<HTMLElement>(
-			'[data-cf-playlist-status]',
-		);
-		if (!btn || !status || btn.dataset.bound === 'true') return;
-		btn.dataset.bound = 'true';
-
-		const locale = btn.dataset.locale ?? 'zh-cn';
-		let voted = false;
-		try {
-			voted = window.localStorage.getItem(CF_STORAGE_KEY) === '1';
-		} catch {}
-		if (voted) btn.dataset.voted = 'true';
-
-		fetch(CF_PLAYLIST_API, { method: 'GET' })
-			.then((r) => (r.ok ? r.json() : null))
-			.then((data: { count?: number } | null) => {
-				const count = Number(data?.count ?? 0);
-				if (count > 0) {
-					status.textContent = formatCounterCopy(locale, count, voted);
-				}
-			})
-			.catch(() => {});
-
-		btn.addEventListener('click', async () => {
-			if (btn.disabled) return;
-			btn.disabled = true;
-			try {
-				const method = voted ? 'GET' : 'POST';
-				const res = await fetch(CF_PLAYLIST_API, { method });
-				if (res.ok) {
-					const data = (await res.json()) as { count?: number };
-					const count = Number(data.count ?? 1);
-					voted = true;
-					btn.dataset.voted = 'true';
-					try {
-						window.localStorage.setItem(CF_STORAGE_KEY, '1');
-					} catch {}
-					status.textContent = formatCounterCopy(locale, count, true);
-				}
-			} catch {
-				// Ignore transient network errors
-			} finally {
-				btn.disabled = false;
-			}
-		});
-	}
-
-	document.addEventListener('astro:page-load', setupPlaylistCounter);
-	setupPlaylistCounter();
-</script>
-
-
 <style>
 	.rw-header {
 		padding-bottom: var(--gap-component);
@@ -587,35 +502,5 @@ const alternatePaths = preview
 		background: var(--color-surface);
 		color: var(--color-leather-ink);
 		font-size: 0.78rem;
-	}
-
-	:global(.rw-cf-counter-link) {
-		display: inline;
-		padding: 0;
-		border: 0;
-		background: transparent;
-		font: inherit;
-		color: var(--color-accent);
-		text-decoration: underline;
-		text-decoration-thickness: 1px;
-		text-underline-offset: 0.2em;
-		cursor: pointer;
-		transition: color var(--motion-gentle);
-	}
-
-	:global(.rw-cf-counter-link:hover) {
-		color: var(--color-leather-ink);
-	}
-
-	:global(.rw-cf-counter-link[data-voted='true']) {
-		color: var(--color-leather-ink);
-		text-decoration-style: dotted;
-	}
-
-	:global(.rw-cf-counter-status) {
-		font-family: var(--font-ui);
-		font-size: 0.82rem;
-		color: var(--color-muted);
-		font-variant-numeric: tabular-nums;
 	}
 </style>
