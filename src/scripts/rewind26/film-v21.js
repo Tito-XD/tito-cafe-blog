@@ -6769,6 +6769,8 @@ export function mountFilm(stage, entry, signal, syncInvitation) {
 	const captions = el('captions');
 	const original = el('caption-original');
 	const translation = el('caption-translation');
+	const leadText = original.firstElementChild;
+	const secondText = translation.firstElementChild;
 	const traditional = entry === 'zh-tw';
 	const zh = traditional ? 'zh-TW' : 'zh-CN';
 	const zhColumn = traditional ? 5 : 2;
@@ -6782,21 +6784,12 @@ export function mountFilm(stage, entry, signal, syncInvitation) {
 			cue,
 			start,
 			end,
-			enter: Math.min(0.245, (end - start) * 0.12),
-			exit: Math.min(0.18, (end - start) * 0.09),
+			enter: Math.min(0.19, (end - start) * 0.1),
+			exit: Math.min(0.145, (end - start) * 0.08),
 			open: start - before > 0.7,
 			close: after - end > 0.7,
 		};
 	});
-	// Each line turns around its own centre, driven entirely by the playhead.
-	// Keep the stagger inside this cue so a seek never leaves an old line behind.
-	function turnLine(line, incoming, outgoing) {
-		const turn = incoming - outgoing;
-		line.style.opacity = String(1 - Math.max(incoming, outgoing));
-		line.style.transform = turn
-			? `perspective(820px) translateY(${turn * 5}px) rotateX(${turn * 78}deg)`
-			: 'none';
-	}
 	let currentCue = null;
 	let steadyCue = null;
 	function showCaption(time) {
@@ -6819,8 +6812,8 @@ export function mountFilm(stage, entry, signal, syncInvitation) {
 			const second = entry === 'ja' ? 4 : english ? zhColumn : 3;
 			original.lang = english ? 'en' : zh;
 			translation.lang = entry === 'ja' ? 'ja' : english ? zh : 'en';
-			original.textContent = cue?.[lead] ?? '';
-			translation.textContent = cue?.[second] ?? '';
+			leadText.textContent = cue?.[lead] ?? '';
+			secondText.textContent = cue?.[second] ?? '';
 		}
 		if (captions.hidden !== hidden) captions.hidden = hidden;
 		if (!active) {
@@ -6828,20 +6821,19 @@ export function mountFilm(stage, entry, signal, syncInvitation) {
 			return;
 		}
 
+		// One playhead for both lines. Only the text moves inside each window.
 		const still = quietCaptions?.matches;
-		const elapsed = time - beat.start;
-		const left = beat.end - time;
-		const lag = Math.min(0.045, beat.enter * 0.22, beat.exit * 0.25);
-		const entering = (delay) =>
-			still ? 0 : 1 - ease(delay, beat.enter - lag + delay, elapsed);
-		const leaving = (delay) =>
-			still ? 0 : 1 - ease(delay, beat.exit - lag + delay, left);
-		const firstIn = entering(0);
-		const lastOut = leaving(0);
-		turnLine(original, firstIn, leaving(lag));
-		turnLine(translation, entering(lag), lastOut);
+		const incoming = still ? 0 : clamp(1 - (time - beat.start) / beat.enter);
+		const outgoing = still ? 0 : clamp(1 - (beat.end - time) / beat.exit);
+		const rise = incoming ** 2;
+		const lift = outgoing ** 2;
+		const shift = 58 * rise - 65 * lift;
+		const move = shift ? `translateY(${shift}%)` : 'none';
+		const opacity = String(1 - rise - lift);
+		leadText.style.transform = secondText.style.transform = move;
+		leadText.style.opacity = secondText.style.opacity = opacity;
 		captions.style.opacity = String(
-			1 - (beat.open ? firstIn : 0) - (beat.close ? lastOut : 0),
+			1 - (beat.open ? rise : 0) - (beat.close ? lift : 0),
 		);
 	}
 
