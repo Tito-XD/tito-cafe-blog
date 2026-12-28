@@ -82,7 +82,7 @@ const rows = [
 				<div class="landing-paper">
 					<div class="wordmark landing-logo">
 						<span class="wordmark-en" lang="en">{SiteBrand.enText}</span>
-						<span class="wordmark-zh">{SiteBrand.zhText}</span>
+						<span class="wordmark-zh" lang="zh-CN">{SiteBrand.zhText}</span>
 					</div>
 					<h1 class="landing-heading">今日点单</h1>
 					<div class="landing-subtitle" lang="en">Encounter Receipt</div>
@@ -91,6 +91,7 @@ const rows = [
 							<li class="landing-entry" data-service={id}>
 								<a
 									class="landing-row"
+									data-account={account}
 									href={href}
 									rel="noreferrer"
 									aria-label={[platform, account ?? label, trial].filter(Boolean).join('，')}
@@ -120,25 +121,69 @@ const rows = [
 					<div class="landing-farewell" lang="en">A little happiness, on the house</div>
 					<script is:inline>
 						(() => {
+							const copy = {
+								"zh-CN": {"heading":"今日点单","blog":"博客首页","qq":"加好友","red":"个人主页","redPlatform":"小红书","trial":"唤起待验证","separator":"，"},
+								"zh-Hant": {"heading":"今日點單","blog":"部落格首頁","qq":"加好友","red":"個人主頁","redPlatform":"小紅書","trial":"喚起待驗證","separator":"，"},
+								"ja": {"heading":"本日のご注文","blog":"ブログトップ","qq":"友だち追加","red":"プロフィール","redPlatform":"小紅書","trial":"起動未確認","separator":"、"},
+								"en": {"heading":"Today's Order","blog":"Blog home","qq":"Add friend","red":"Profile","redPlatform":"Xiaohongshu","trial":"Launch untested","separator":", "},
+							};
 							const greetings = [
-								["愿你今天也有小小的好运","A little luck for your day"],
-								["把今天的好心情打包带走吧","Take a little joy to go"],
-								["愿我们总有空再见","May our paths cross again"],
-								["希望你刚好遇见一点快乐","Hope you find a little joy"],
-								["今日份快乐，已为你打包！","Your daily dose of joy, to go!"],
-								["附赠一份好心情，不另收费","A little happiness, on the house"],
-								["叮！收获一只头头","Ding! You found a Tito"],
-								["小票请收好，好运也请带走","Keep the receipt, and the luck!"],
-								["今天的阳光和咖啡都分你一点","A little sunshine and coffee for you"],
-								["这里总有一个位置留给你","There’s always a seat for you here"],
-								["祝你有个甜甜的余味","May your day end on a sweet note"],
+								{"zh-CN":"愿你今天也有小小的好运","zh-Hant":"願你今天也有小小的好運","ja":"今日も小さな幸運がありますように","en":"A little luck for your day"},
+								{"zh-CN":"把今天的好心情打包带走吧","zh-Hant":"把今天的好心情打包帶走吧","ja":"今日のごきげんもお持ち帰りください","en":"Take a little joy to go"},
+								{"zh-CN":"愿我们总有空再见","zh-Hant":"願我們總有空再見","ja":"またゆっくり会えますように","en":"May our paths cross again"},
+								{"zh-CN":"希望你刚好遇见一点快乐","zh-Hant":"希望你剛好遇見一點快樂","ja":"ふとした瞬間に小さな幸せを見つけられますように","en":"Hope you find a little joy"},
+								{"zh-CN":"今日份快乐，已为你打包！","zh-Hant":"今日份快樂，已為你打包！","ja":"今日の幸せ、お持ち帰りのご用意ができました！","en":"Your daily dose of joy, to go!"},
+								{"zh-CN":"附赠一份好心情，不另收费","zh-Hant":"附贈一份好心情，不另收費","ja":"ごきげんをひとつ、サービスです","en":"A little happiness, on the house"},
+								{"zh-CN":"叮！收获一只头头","zh-Hant":"叮！收穫一隻頭頭","ja":"ピンポン！Titoをゲット","en":"Ding! You found a Tito"},
+								{"zh-CN":"小票请收好，好运也请带走","zh-Hant":"收據請收好，好運也請帶走","ja":"レシートも幸運も、お持ち帰りください","en":"Keep the receipt, and the luck!"},
+								{"zh-CN":"今天的阳光和咖啡都分你一点","zh-Hant":"今天的陽光和咖啡都分你一點","ja":"今日の日差しとコーヒーを少しおすそ分け","en":"A little sunshine and coffee for you"},
+								{"zh-CN":"这里总有一个位置留给你","zh-Hant":"這裡總有一個位置留給你","ja":"いつでも、あなたの席を空けておきます","en":"There’s always a seat for you here"},
+								{"zh-CN":"祝你有个甜甜的余味","zh-Hant":"祝你有個甜甜的餘味","ja":"甘い余韻が残る一日になりますように","en":"May your day end on a sweet note"},
 							];
-							const [zh, en] = greetings[Math.floor(Math.random() * greetings.length)];
+							// Select the first supported browser preference (including Chinese scripts/regions).
+							function resolveLocale(preferences) {
+								for (const preference of preferences) {
+									const parts = preference.toLowerCase().replace(/_/g, '-').split('-');
+									if (parts[0] === 'zh') {
+										if (parts.includes('hant')) return 'zh-Hant';
+										if (parts.includes('hans')) return 'zh-CN';
+										if (parts.some(part => ['tw', 'hk', 'mo'].includes(part))) return 'zh-Hant';
+										return 'zh-CN';
+									}
+									if (parts[0] === 'ja') return 'ja';
+									if (parts[0] === 'en') return 'en';
+								}
+								return 'zh-CN';
+							}
+							const locale = resolveLocale(navigator.languages?.length ? navigator.languages : [navigator.language || '']);
+							const ui = copy[locale];
+							document.documentElement.lang = locale;
+							const heading = document.querySelector('.landing-heading');
+							if (heading) heading.textContent = ui.heading;
+							const brand = document.querySelector('.wordmark-en');
+							if (brand) document.title = ui.heading + ' · ' + brand.textContent.trim();
+						
+							for (const entry of document.querySelectorAll('.landing-entry')) {
+								const service = entry.dataset.service;
+								const row = entry.querySelector('.landing-row');
+								const label = entry.querySelector('.landing-label');
+								const trial = entry.querySelector('.landing-trial');
+								if (!row || !label) continue;
+								if (service === 'qq') label.textContent = ui.qq;
+								if (service === 'red') label.textContent = ui.red;
+								if (trial) trial.textContent = ui.trial;
+								const platform = {blog: ui.blog, qq: 'QQ ' + ui.qq, red: ui.redPlatform, bilibili: 'Bilibili', x: 'X'}[service];
+								if (platform) row.setAttribute('aria-label', [platform, row.dataset.account || label.textContent, trial?.textContent].filter(Boolean).join(ui.separator));
+							}
+						
+							// Select exactly one paired farewell per page load (never during the feed).
+							const greeting = greetings[Math.floor(Math.random() * greetings.length)];
 							const thanks = document.querySelector('.landing-thanks');
 							const farewell = document.querySelector('.landing-farewell');
 							if (thanks && farewell) {
-								thanks.textContent = zh;
-								farewell.textContent = en;
+								thanks.textContent = greeting[locale];
+								farewell.textContent = greeting.en;
+								farewell.hidden = locale === 'en';
 							}
 						})();
 					</script>
