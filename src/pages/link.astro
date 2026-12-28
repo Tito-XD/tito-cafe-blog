@@ -1,0 +1,125 @@
+---
+import { Icon } from 'astro-icon/components';
+import { Site, SiteBrand, Socials } from '~/config';
+import { socialConfig } from '~/data/socials';
+import '~/styles/receipt.css';
+
+// Keep the printed handles in sync with the destinations in the blog.
+function profileUrl(href: string, host: string) {
+	const url = new URL(href);
+	if (url.origin !== `https://${host}` || url.username || url.password) {
+		throw new Error(`Unexpected receipt destination for ${host}`);
+	}
+	return url;
+}
+
+const blog = profileUrl(Site, 'tito.cafe');
+const bilibili = profileUrl(Socials.bilibili.url, 'space.bilibili.com');
+const red = profileUrl(Socials.xiaohongshu.url, 'www.xiaohongshu.com');
+const x = profileUrl(Socials.x.url, 'x.com');
+const qq = '1301213540';
+if (!/^[1-9][0-9]{4,11}$/.test(qq)) {
+	throw new Error('Invalid QQ account for receipt');
+}
+
+// Only an explicit tap requests the personal card. The scheme is experimental.
+const rows = [
+	{ id: 'blog', platform: '博客首页', label: blog.hostname, href: blog.href },
+	{
+		id: 'qq',
+		platform: 'QQ 加好友',
+		label: '加好友',
+		account: qq,
+		trial: '唤起待验证',
+		href: `mqqapi://card/show_pslcard?src_type=internal&version=1&uin=${qq}&card_type=person&source=qrcode`,
+	},
+	{
+		id: 'bilibili',
+		platform: 'Bilibili',
+		label: `UID ${bilibili.pathname.split('/')[1]}`,
+		href: bilibili.href,
+	},
+	{ id: 'red', platform: '小红书', label: '个人主页', href: red.href },
+	{
+		id: 'x',
+		platform: 'X',
+		label: `@${x.pathname.split('/')[1]}`,
+		href: x.href,
+	},
+];
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<meta name="referrer" content="no-referrer" />
+		<meta name="format-detection" content="telephone=no" />
+		<title>今日点单 · {SiteBrand.enText}</title>
+		<link rel="icon" href="/favicon-96x96.png" />
+		<link rel="license" href="/licenses/receipt.txt" />
+		<script is:inline>
+			(() => {
+				const system = matchMedia('(prefers-color-scheme: dark)');
+				let mode;
+				try {
+					mode = localStorage.getItem('tito-link-passport.theme');
+				} catch { /* Storage is optional. */ }
+				const apply = () => document.documentElement.classList.toggle(
+					'dark', mode ? mode === 'dark' : system.matches
+				);
+				apply();
+				system.addEventListener('change', apply);
+			})();
+		</script>
+	</head>
+	<body>
+		<main id="landing" class="landing" data-pagefind-ignore="all">
+			<div class="landing-printer" aria-hidden="true"></div>
+			<div class="landing-roll">
+				<div class="landing-paper">
+					<div class="wordmark landing-logo">
+						<span class="wordmark-en" lang="en">{SiteBrand.enText}</span>
+						<span class="wordmark-zh">{SiteBrand.zhText}</span>
+					</div>
+					<h1 class="landing-heading">今日点单</h1>
+					<div class="landing-subtitle" lang="en">Encounter Receipt</div>
+					<ul class="landing-links">
+						{rows.map(({ id, platform, label, account, trial, href }) => (
+							<li class="landing-entry" data-service={id}>
+								<a
+									class="landing-row"
+									href={href}
+									rel="noreferrer"
+									aria-label={[platform, account ?? label, trial].filter(Boolean).join('，')}
+								>
+									{id === 'blog' ? (
+										<img class="landing-icon" src="/favicon-96x96.png" alt="" />
+									) : (
+										<Icon
+											is:inline
+											name={socialConfig[id === 'red' ? 'xiaohongshu' : id].icon}
+											viewBox={id === 'red' ? '-1.4 -1.4 26.8 26.8' : '0 0 24 24'}
+											class="landing-icon"
+											aria-hidden="true"
+										/>
+									)}
+									<span class="landing-label">{label}</span>
+									<span class="leader"></span>
+									{account && (
+										<span class="landing-contact">{account}<span class="landing-trial">{trial}</span></span>
+									)}
+									<span class="landing-open" aria-hidden="true">↗︎</span>
+								</a>
+							</li>
+						))}
+					</ul>
+					<div class="landing-thanks">谢谢今天遇见你！</div>
+					<div class="landing-farewell" lang="en">See you next time.</div>
+				</div>
+			</div>
+		</main>
+	</body>
+</html>
