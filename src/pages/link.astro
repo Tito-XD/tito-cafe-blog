@@ -116,8 +116,32 @@ const rows = [
 							</li>
 						))}
 					</ul>
-					<div class="landing-thanks">谢谢今天遇见你！</div>
-					<div class="landing-farewell" lang="en">See you next time.</div>
+					<div class="landing-thanks">附赠一份好心情，不另收费。</div>
+					<div class="landing-farewell" lang="en">A little happiness, on the house.</div>
+					<script is:inline>
+						(() => {
+							const greetings = [
+								["愿你今天也有小小的好运。","A little luck for your day."],
+								["把今天的好心情打包带走吧。","Take a little joy to go."],
+								["愿我们总有空再见。","May our paths cross again."],
+								["希望你刚好遇见一点快乐。","Hope you find a little joy."],
+								["今日份快乐，已为你打包！","Your daily dose of joy, to go!"],
+								["附赠一份好心情，不另收费。","A little happiness, on the house."],
+								["叮！收获一只头头。","Ding! You found a Tito."],
+								["小票请收好，好运也请带走。","Keep the receipt, and the luck!"],
+								["今天的阳光和咖啡都分你一点。","A little sunshine and coffee for you."],
+								["这里总有一个位置留给你。","There’s always a seat for you here."],
+								["祝你有个甜甜的余味。","May your day end on a sweet note."],
+							];
+							const [zh, en] = greetings[Math.floor(Math.random() * greetings.length)];
+							const thanks = document.querySelector('.landing-thanks');
+							const farewell = document.querySelector('.landing-farewell');
+							if (thanks && farewell) {
+								thanks.textContent = zh;
+								farewell.textContent = en;
+							}
+						})();
+					</script>
 				</div>
 			</div>
 		</main>
